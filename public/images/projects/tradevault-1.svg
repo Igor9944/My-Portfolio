@@ -1,0 +1,35 @@
+<svg width="800" height="450" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f14"/>
+      <stop offset="100%" stop-color="#141d2b"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00b8d4"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect x="44" y="38" width="712" height="374" rx="16" fill="#111820" stroke="#2d3a4d" stroke-width="1.5"/>
+  <rect x="44" y="38" width="712" height="42" rx="16" fill="#1a2330"/>
+  <circle cx="72" cy="59" r="5" fill="#ef4444"/>
+  <circle cx="90" cy="59" r="5" fill="#fbbf24"/>
+  <circle cx="108" cy="59" r="5" fill="#00d47e"/>
+  <text x="400" y="64" font-family="monospace" font-size="13" fill="#94a3b8" text-anchor="middle">TradeVault PRO · Portfolio &amp; Asset Management</text>
+  <rect x="74" y="106" width="205" height="90" rx="12" fill="#0d141d" stroke="#2d3a4d"/>
+  <text x="94" y="136" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">Stack Frontend</text>
+  <text x="94" y="164" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#f0f4f8">React + TypeScript</text>
+  <rect x="297" y="106" width="205" height="90" rx="12" fill="#0d141d" stroke="#2d3a4d"/>
+  <text x="317" y="136" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">Backend &amp; Auth</text>
+  <text x="317" y="164" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#00d47e">Node.js + Supabase</text>
+  <rect x="520" y="106" width="206" height="90" rx="12" fill="#0d141d" stroke="#2d3a4d"/>
+  <text x="540" y="136" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">Déploiement</text>
+  <text x="540" y="164" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#00b8d4">Vercel Production</text>
+  <rect x="74" y="216" width="652" height="168" rx="12" fill="#0d141d" stroke="#2d3a4d"/>
+  <path d="M104 344 L190 318 L276 326 L362 284 L448 296 L534 252 L620 264 L696 234" fill="none" stroke="url(#acc)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="362" cy="284" r="5" fill="#00d47e"/>
+  <circle cx="534" cy="252" r="5" fill="#00b8d4"/>
+  <circle cx="696" cy="234" r="5" fill="#8b5cf6"/>
+  <text x="104" y="252" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#f0f4f8">TradeVault PRO</text>
+  <text x="104" y="274" font-family="monospace" font-size="12" fill="#94a3b8">Application fullstack collaborative · Suivi d'actifs &amp; sessions sécurisées</text>
+</svg>

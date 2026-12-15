@@ -1,0 +1,43 @@
+<svg width="800" height="450" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f14"/>
+      <stop offset="100%" stop-color="#141d2b"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00d47e"/>
+      <stop offset="100%" stop-color="#00b8d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g stroke="#00d47e" stroke-opacity="0.07" stroke-width="1">
+    <path d="M0 75H800M0 150H800M0 225H800M0 300H800M0 375H800"/>
+    <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/>
+  </g>
+  <rect x="44" y="38" width="712" height="374" rx="16" fill="#111820" stroke="#2d3a4d" stroke-width="1.5"/>
+  <rect x="44" y="38" width="712" height="42" rx="16" fill="#1a2330"/>
+  <circle cx="72" cy="59" r="5" fill="#ef4444"/>
+  <circle cx="90" cy="59" r="5" fill="#fbbf24"/>
+  <circle cx="108" cy="59" r="5" fill="#00d47e"/>
+  <text x="400" y="64" font-family="monospace" font-size="13" fill="#94a3b8" text-anchor="middle">TOGO-SHIELD · Threat Detection Console</text>
+  <rect x="74" y="106" width="210" height="278" rx="12" fill="#0d141d" stroke="#2d3a4d"/>
+  <path d="M179 134l38 15v28c0 27-16 50-38 59-22-9-38-32-38-59v-28l38-15z" fill="#00d47e" fill-opacity="0.14" stroke="url(#acc)" stroke-width="2.5"/>
+  <path d="M164 176l10 10 20-20" fill="none" stroke="#00d47e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="179" y="258" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#f0f4f8" text-anchor="middle">TOGO-SHIELD</text>
+  <text x="179" y="280" font-family="monospace" font-size="12" fill="#00d47e" text-anchor="middle">STATUS: PRODUCTION</text>
+  <rect x="104" y="304" width="150" height="24" rx="12" fill="#00d47e" fill-opacity="0.15"/>
+  <text x="179" y="320" font-family="monospace" font-size="11" fill="#00d47e" text-anchor="middle">Telegram Alerts: ON</text>
+  <rect x="306" y="106" width="420" height="128" rx="12" fill="#0d141d" stroke="#2d3a4d"/>
+  <text x="328" y="136" font-family="monospace" font-size="13" fill="#00b8d4">URL &amp; IOC Enrichment Pipeline</text>
+  <rect x="328" y="154" width="175" height="56" rx="8" fill="#141d2b" stroke="#2d3a4d"/>
+  <text x="342" y="177" font-family="system-ui, sans-serif" font-size="12" fill="#f0f4f8" font-weight="600">VirusTotal + URLhaus</text>
+  <text x="342" y="196" font-family="monospace" font-size="11" fill="#94a3b8">Reputation &amp; IOC Check</text>
+  <rect x="522" y="154" width="182" height="56" rx="8" fill="#141d2b" stroke="#2d3a4d"/>
+  <text x="536" y="177" font-family="system-ui, sans-serif" font-size="12" fill="#f0f4f8" font-weight="600">Tesseract OCR</text>
+  <text x="536" y="196" font-family="monospace" font-size="11" fill="#94a3b8">File &amp; Payload Inspect</text>
+  <rect x="306" y="252" width="420" height="132" rx="12" fill="#0d141d" stroke="#2d3a4d"/>
+  <text x="328" y="282" font-family="monospace" font-size="13" fill="#00d47e">FastAPI · PostgreSQL · React / Vite</text>
+  <text x="328" y="310" font-family="monospace" font-size="12" fill="#94a3b8">[INFO] Scan engine initialized · Rate-limit guard active</text>
+  <text x="328" y="334" font-family="monospace" font-size="12" fill="#00d47e">[OK]   IOC correlation &amp; Telegram bot webhook ready</text>
+  <text x="328" y="358" font-family="monospace" font-size="12" fill="#fbbf24">[ALERT] Real-time threat notification dispatched</text>
+</svg>

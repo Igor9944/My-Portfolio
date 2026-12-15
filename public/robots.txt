@@ -1,0 +1,15 @@
+# *
+User-agent: *
+Allow: /
+
+# *
+User-agent: *
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+
+# Host
+Host: https://dylan-adigbli.dev
+
+# Sitemaps
+Sitemap: https://dylan-adigbli.dev/sitemap.xml

@@ -1,0 +1,32 @@
+<svg width="800" height="450" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f14"/>
+      <stop offset="100%" stop-color="#141d2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect x="44" y="38" width="712" height="374" rx="16" fill="#111820" stroke="#2d3a4d" stroke-width="1.5"/>
+  <rect x="44" y="38" width="712" height="42" rx="16" fill="#1a2330"/>
+  <circle cx="72" cy="59" r="5" fill="#ef4444"/>
+  <circle cx="90" cy="59" r="5" fill="#fbbf24"/>
+  <circle cx="108" cy="59" r="5" fill="#00d47e"/>
+  <text x="400" y="64" font-family="monospace" font-size="13" fill="#94a3b8" text-anchor="middle">SIEM Lite · Log Correlation &amp; MITRE ATT&amp;CK</text>
+  <rect x="74" y="106" width="316" height="128" rx="12" fill="#0d141d" stroke="#2d3a4d"/>
+  <text x="96" y="136" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#f0f4f8">SIEM Lite</text>
+  <text x="96" y="160" font-family="monospace" font-size="12" fill="#00b8d4">Python · SQLite · JSON Logs</text>
+  <text x="96" y="190" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">Collecte multi-sources &amp; règles regex</text>
+  <text x="96" y="210" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">Alertes priorisées pour équipe SOC</text>
+  <rect x="410" y="106" width="316" height="128" rx="12" fill="#0d141d" stroke="#2d3a4d"/>
+  <text x="432" y="136" font-family="monospace" font-size="13" fill="#00d47e">MITRE ATT&amp;CK Mapping</text>
+  <rect x="432" y="154" width="130" height="28" rx="6" fill="#ef4444" fill-opacity="0.16"/>
+  <text x="497" y="172" font-family="monospace" font-size="11" fill="#f87171" text-anchor="middle">T1110 Brute Force</text>
+  <rect x="574" y="154" width="130" height="28" rx="6" fill="#fbbf24" fill-opacity="0.16"/>
+  <text x="639" y="172" font-family="monospace" font-size="11" fill="#fbbf24" text-anchor="middle">T1046 Port Scan</text>
+  <rect x="432" y="192" width="130" height="28" rx="6" fill="#00d47e" fill-opacity="0.16"/>
+  <text x="497" y="210" font-family="monospace" font-size="11" fill="#00d47e" text-anchor="middle">T1078 Valid Accts</text>
+  <rect x="74" y="254" width="652" height="130" rx="12" fill="#0d141d" stroke="#2d3a4d"/>
+  <text x="96" y="286" font-family="monospace" font-size="12" fill="#ef4444">[HIGH]   5+ failed SSH logins from 185.x.x.x -> Rule: SSH-BF-01</text>
+  <text x="96" y="314" font-family="monospace" font-size="12" fill="#fbbf24">[MEDIUM] Firewall port sweep detected on DMZ -> Rule: FW-SCAN-04</text>
+  <text x="96" y="342" font-family="monospace" font-size="12" fill="#00d47e">[INFO]   Normalized 4,820 syslog events into SQLite store</text>
+</svg>

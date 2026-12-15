@@ -1,0 +1,24 @@
+<svg width="800" height="450" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f14"/>
+      <stop offset="100%" stop-color="#141d2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect x="44" y="38" width="712" height="374" rx="16" fill="#111820" stroke="#2d3a4d" stroke-width="1.5"/>
+  <rect x="44" y="38" width="712" height="42" rx="16" fill="#1a2330"/>
+  <circle cx="72" cy="59" r="5" fill="#ef4444"/>
+  <circle cx="90" cy="59" r="5" fill="#fbbf24"/>
+  <circle cx="108" cy="59" r="5" fill="#00d47e"/>
+  <text x="400" y="64" font-family="monospace" font-size="13" fill="#94a3b8" text-anchor="middle">Linux Hardening Lab · CIS Benchmarks &amp; Bash</text>
+  <text x="76" y="118" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#f0f4f8">Linux Hardening Lab</text>
+  <text x="76" y="142" font-family="monospace" font-size="12" fill="#00d47e">Bash · Ubuntu / Debian · nftables · auditd · SSH Hardening</text>
+  <rect x="76" y="164" width="648" height="218" rx="12" fill="#0a0f14" stroke="#2d3a4d"/>
+  <text x="98" y="198" font-family="monospace" font-size="13" fill="#00d47e">[PASS] CIS 5.2.10 · PermitRootLogin disabled in /etc/ssh/sshd_config</text>
+  <text x="98" y="230" font-family="monospace" font-size="13" fill="#00d47e">[PASS] CIS 5.2.11 · PasswordAuthentication no (ED25519 keys enforced)</text>
+  <text x="98" y="262" font-family="monospace" font-size="13" fill="#00d47e">[PASS] CIS 3.5.1  · nftables default drop policy active on wan0</text>
+  <text x="98" y="294" font-family="monospace" font-size="13" fill="#00d47e">[PASS] CIS 4.1.1  · auditd service enabled · monitoring /etc/passwd &amp; sudo</text>
+  <text x="98" y="326" font-family="monospace" font-size="13" fill="#00b8d4">[PASS] CIS 2.2.x  · Unused network services disabled · unattended-upgrades OK</text>
+  <text x="98" y="360" font-family="monospace" font-size="12" fill="#94a3b8">Hardening Score: 94% · Automated check &amp; remediation scripts</text>
+</svg>

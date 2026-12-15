@@ -1,0 +1,24 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f14"/>
+      <stop offset="100%" stop-color="#1a2330"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00d47e"/>
+      <stop offset="100%" stop-color="#00b8d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <rect x="48" y="48" width="704" height="504" rx="18" fill="#111820" stroke="url(#accentGrad)" stroke-width="2"/>
+  <rect x="68" y="68" width="664" height="464" rx="12" fill="#1e3a5f" fill-opacity="0.22" stroke="#2d3a4d"/>
+  <circle cx="400" cy="136" r="28" fill="#00b8d4" fill-opacity="0.14" stroke="#00b8d4" stroke-width="2"/>
+  <path d="M388 136l8 8 16-16" fill="none" stroke="#00b8d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="200" font-family="system-ui, sans-serif" font-size="26" fill="#f0f4f8" text-anchor="middle" font-weight="700">Cisco Networking Academy</text>
+  <text x="400" y="236" font-family="monospace" font-size="15" fill="#00b8d4" text-anchor="middle" font-weight="600">CERTIFICATE OF COMPLETION</text>
+  <text x="400" y="302" font-family="system-ui, sans-serif" font-size="30" fill="#f0f4f8" text-anchor="middle" font-weight="700">Networking Basics</text>
+  <text x="400" y="348" font-family="system-ui, sans-serif" font-size="18" fill="#94a3b8" text-anchor="middle">Décerné à <tspan fill="#f0f4f8" font-weight="600">Dylan ADIGBLI</tspan></text>
+  <text x="400" y="388" font-family="monospace" font-size="14" fill="#00d47e" text-anchor="middle">OSI / TCP-IP · IP Addressing · Routing &amp; Switching</text>
+  <rect x="330" y="422" width="140" height="3" fill="url(#accentGrad)" rx="1.5"/>
+  <text x="400" y="468" font-family="system-ui, sans-serif" font-size="15" fill="#94a3b8" text-anchor="middle">Juillet 2026 · ESGIS-Togo</text>
+</svg>
