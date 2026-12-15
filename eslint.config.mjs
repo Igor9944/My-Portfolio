@@ -2,7 +2,7 @@ import tseslint from 'typescript-eslint';
 import nextPlugin from '@next/eslint-plugin-next';
 
 export default tseslint.config(
-  { ignores: ['.next/', 'node_modules/', 'out/', '*.config.*'] },
+  { ignores: ['.next/', 'node_modules/', 'out/', '*.config.*', 'next-env.d.ts'] },
   ...tseslint.configs.recommended,
   {
     plugins: {

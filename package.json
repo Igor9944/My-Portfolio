@@ -2,11 +2,14 @@
   "name": "dylan-adigbli-portfolio",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev",
-    "build": "next build && next-sitemap",
+    "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "type-check": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -20,7 +23,7 @@
     "clsx": "^2.1.0",
     "lucide-react": "^0.475.0",
     "motion": "^12.0.0",
-    "next": "15.0.0",
+    "next": "15.5.29",
     "next-themes": "^0.4.6",
     "react": "19.0.0",
     "react-dom": "19.0.0",
@@ -38,12 +41,15 @@
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",
     "eslint": "^9.0.0",
-    "eslint-config-next": "15.0.0",
+    "eslint-config-next": "15.5.29",
     "next-sitemap": "^4.2.3",
-    "postcss": "^8.4.0",
+    "postcss": "8.5.35",
     "prettier": "^3.3.0",
     "prettier-plugin-tailwindcss": "^0.6.0",
     "typescript": "^5.6.0",
     "typescript-eslint": "^8.75.0"
+  },
+  "overrides": {
+    "postcss": "8.5.35"
   }
 }

@@ -9,9 +9,6 @@ module.exports = {
       { userAgent: '*', allow: '/' },
       { userAgent: '*', disallow: ['/api/', '/_next/', '/static/'] },
     ],
-    additionalSitemaps: [
-      `${process.env.NEXT_PUBLIC_SITE_URL || 'https://dylan-adigbli.dev'}/sitemap.xml`,
-    ],
   },
   transform: async (config, path) => {
     const priorityMap = {

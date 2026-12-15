@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { contactFormSchema, type ContactFormData } from '@/lib/validations';
+import { contactFormSchema } from '@/lib/validations';
 import { siteConfig } from '@/lib/config';
 
 function escapeHtml(text: string): string {
@@ -13,9 +13,27 @@ function escapeHtml(text: string): string {
 
 export async function POST(request: NextRequest) {
   try {
-    const body: ContactFormData = await request.json();
+    let body: unknown;
 
-    if (body.honeypot && body.honeypot.trim().length > 0) {
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'Le corps de la requête doit être un JSON valide.',
+        },
+        { status: 400 }
+      );
+    }
+
+    if (
+      typeof body === 'object' &&
+      body !== null &&
+      'honeypot' in body &&
+      typeof body.honeypot === 'string' &&
+      body.honeypot.trim().length > 0
+    ) {
       return NextResponse.json({
         success: true,
         message: 'Message envoyé avec succès !',
