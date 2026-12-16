@@ -42,7 +42,7 @@ export const siteConfig: SiteConfig = {
     ],
     description:
       "Étudiant en Licence 3 Informatique à l'ESGIS-Togo et Lead UNIV-ACAN. J’oriente mon parcours vers la défense des systèmes, l’analyse réseau, la détection des menaces et le support IT.",
-    avatar: '/images/avatar.svg',
+    avatar: '/images/dylan-adigbli.jpg',
     availability: 'available',
     ctaPrimary: { label: 'Découvrir mon parcours', href: '#about' },
     ctaSecondary: { label: 'Télécharger mon CV', href: '/cv/dylan-adigbli-cv.pdf' },
@@ -62,7 +62,7 @@ export const siteConfig: SiteConfig = {
       { label: 'Domaines de compétence', value: '3' },
       { label: 'Langues parlées', value: '3' },
     ],
-    avatar: '/images/avatar.svg',
+    avatar: '/images/dylan-adigbli.jpg',
     education: {
       institution: 'ESGIS-Togo Campus Adidogomé',
       degree: 'Licence 3 Informatique',
