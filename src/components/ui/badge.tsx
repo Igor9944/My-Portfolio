@@ -14,11 +14,11 @@ const badgeStyles = {
   base: 'inline-flex items-center gap-1.5 font-medium rounded-full transition-colors',
   variants: {
     default: 'bg-bg-tertiary text-text-primary border border-border-color',
-    primary: 'bg-accent-primary/15 text-accent-primary border border-accent-primary/30',
-    secondary: 'bg-accent-secondary/15 text-accent-secondary border border-accent-secondary/30',
-    success: 'bg-emerald-500/15 text-emerald-700 dark:text-green-400 border border-emerald-500/30',
-    warning: 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30',
-    danger: 'bg-red-500/15 text-red-700 dark:text-red-400 border border-red-500/30',
+    primary: 'bg-accent-primary text-text-inverse border border-accent-primary',
+    secondary: 'bg-accent-secondary text-text-inverse border border-accent-secondary',
+    success: 'bg-emerald-500 text-slate-950 border border-emerald-500',
+    warning: 'bg-amber-500 text-slate-950 border border-amber-500',
+    danger: 'bg-red-500 text-slate-950 border border-red-500',
     outline: 'bg-transparent text-text-secondary border border-border-color',
   },
   sizes: {

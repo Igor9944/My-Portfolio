@@ -23,11 +23,18 @@ const typeLabels: Record<Experience['type'], string> = {
   stage: 'Stage',
 };
 
+const typeBadgeVariants: Record<Experience['type'], 'primary' | 'secondary' | 'success' | 'warning'> = {
+  internship: 'primary',
+  leadership: 'secondary',
+  freelance: 'success',
+  stage: 'warning',
+};
+
 const typeColors: Record<Experience['type'], string> = {
-  internship: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/25',
-  leadership: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/25',
-  freelance: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25',
-  stage: 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25',
+  internship: 'border-accent-primary/30 bg-accent-primary/10',
+  leadership: 'border-accent-secondary/30 bg-accent-secondary/10',
+  freelance: 'border-green-500/30 bg-green-500/10',
+  stage: 'border-amber-500/30 bg-amber-500/10',
 };
 
 export function Experience() {
@@ -108,7 +115,7 @@ export function Experience() {
                     <Card variant="glass" className="h-full transition-all duration-300 hover:border-accent-primary/35">
                       <CardContent className="p-6">
                         <div className="flex flex-wrap items-center gap-2 mb-3">
-                          <Badge variant="outline" size="sm" className={cn(typeColors[exp.type])}>
+                          <Badge variant={typeBadgeVariants[exp.type]} size="sm">
                             <Icon className="w-3 h-3 mr-1" aria-hidden="true" />
                             {typeLabels[exp.type]}
                           </Badge>

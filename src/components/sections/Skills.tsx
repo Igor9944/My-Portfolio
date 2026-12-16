@@ -37,17 +37,17 @@ const categoryStyles: Record<
 
 const levelConfig = {
   pratique: {
-    badgeClass: 'bg-accent-primary/15 text-accent-primary border-accent-primary/30',
+    variant: 'primary' as const,
     icon: CheckCircle,
     label: 'Pratique sur projets',
   },
   'intermédiaire': {
-    badgeClass: 'bg-accent-secondary/15 text-accent-secondary border-accent-secondary/30',
+    variant: 'secondary' as const,
     icon: AlertCircle,
     label: 'Niveau intermédiaire',
   },
   notions: {
-    badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30',
+    variant: 'warning' as const,
     icon: Info,
     label: 'Notions & apprentissage',
   },
@@ -132,11 +132,7 @@ export function Skills() {
                           >
                             <div className="flex items-start justify-between gap-2">
                               <span className="font-medium text-text-primary leading-snug">{skill.name}</span>
-                              <Badge
-                                variant="outline"
-                                size="sm"
-                                className={cn('shrink-0', lvl.badgeClass)}
-                              >
+                              <Badge variant={lvl.variant} size="sm" className="shrink-0">
                                 <LevelIcon className="w-3 h-3 mr-1" aria-hidden="true" />
                                 {lvl.label}
                               </Badge>
@@ -175,7 +171,7 @@ export function Skills() {
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 {Object.entries(levelConfig).map(([key, config]) => (
-                  <Badge key={key} variant="outline" size="sm" className={config.badgeClass}>
+                  <Badge key={key} variant={config.variant} size="sm">
                     <config.icon className="w-3 h-3 mr-1" aria-hidden="true" />
                     {config.label}
                   </Badge>

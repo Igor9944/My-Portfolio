@@ -29,12 +29,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dylan-adigbli.dev'),
-  title: {
-    default: 'Dylan Igor Yao Mawuenyegan ADIGBLI | Cybersécurité SOC / Blue Team | Support IT',
-    template: '%s | Dylan ADIGBLI',
-  },
-  description:
-    "Étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l'ESGIS-Togo et Lead UNIV-ACAN. Recherche un stage en SOC / Blue Team ou Support IT / Sécurité.",
+  title: 'Dylan Igor Yao Mawuenyegan ADIGBLI | Cybersécurité SOC / Blue Team | Support IT',
+  description: "Étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l’ESGIS-Togo et Lead UNIV-ACAN. Recherche un stage en SOC / Blue Team ou Support IT / Sécurité.",
   keywords: [
     'cybersécurité',
     'SOC',
@@ -66,8 +62,7 @@ export const metadata: Metadata = {
     url: 'https://dylan-adigbli.dev',
     siteName: 'Dylan ADIGBLI - Portfolio',
     title: 'Dylan Igor Yao Mawuenyegan ADIGBLI | Cybersécurité SOC / Blue Team | Support IT',
-    description:
-      'Portfolio de Dylan Igor Yao Mawuenyegan ADIGBLI, étudiant en Licence 3 Informatique à l’ESGIS-Togo et Lead UNIV-ACAN. Recherche un stage SOC / Blue Team ou Support IT / Sécurité.',
+    description: 'Portfolio de Dylan Igor Yao Mawuenyegan ADIGBLI, étudiant en Licence 3 Informatique à l’ESGIS-Togo et Lead UNIV-ACAN. Recherche un stage SOC / Blue Team ou Support IT / Sécurité.',
     images: [
       {
         url: '/images/og-image.svg',
@@ -80,8 +75,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Dylan ADIGBLI | Cybersecurity Portfolio',
-    description:
-      'Étudiant en Licence 3 Informatique à l’ESGIS-Togo - Cybersécurité SOC / Blue Team | Support IT',
+    description: 'Étudiant en Licence 3 Informatique à l’ESGIS-Togo - Cybersécurité SOC / Blue Team | Support IT',
     images: ['/images/og-image.svg'],
     creator: '@dylan_adigbli',
   },
@@ -121,7 +115,7 @@ export default function RootLayout({
               '@type': 'Person',
               name: 'Dylan ADIGBLI',
               url: 'https://dylan-adigbli.dev',
-              image: 'https://dylan-adigbli.dev/images/avatar.svg',
+              image: 'https://dylan-adigbli.dev/images/dylan-adigbli.jpg',
               sameAs: [
                 'https://github.com/Igor9944',
                 'https://linkedin.com/in/dylan-adigbli',
