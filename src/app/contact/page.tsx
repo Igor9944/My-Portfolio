@@ -6,11 +6,11 @@ import { Footer } from '@/components/layout/Footer';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Contactez Dylan ADIGBLI pour des opportunités de stage, alternance ou premier emploi en cybersécurité (SOC / Blue Team) et Support IT.',
+    'Contactez Dylan ADIGBLI pour un stage en cybersécurité SOC / Blue Team ou en Support IT / Sécurité.',
   openGraph: {
     title: 'Contact | Dylan ADIGBLI',
     description:
-      'Disponible pour stage, alternance ou premier emploi en cybersécurité (SOC / Blue Team) et Support IT.',
+      'À la recherche d’un stage en cybersécurité SOC / Blue Team ou en Support IT / Sécurité.',
     type: 'website',
   },
 };

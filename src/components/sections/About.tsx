@@ -26,7 +26,7 @@ const focusAreas = [
   {
     icon: Network,
     title: 'Analyse Réseau & Logs',
-    description: 'Wireshark, Nmap, analyse de trafic, corrélation d\'événements',
+    description: 'Scapy, filtres BPF, Nmap et analyse de journaux',
     iconClass: 'text-accent-secondary bg-accent-secondary/10 border-accent-secondary/20',
   },
   {
@@ -38,19 +38,19 @@ const focusAreas = [
   {
     icon: Layers,
     title: 'Infrastructure & Systèmes',
-    description: 'Linux, virtualisation, durcissement système, Active Directory',
+    description: 'TCP/IP, administration Linux et Windows Server, support utilisateur',
     iconClass: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
   },
   {
     icon: BookOpen,
     title: 'Veille & Apprentissage Continu',
-    description: 'Labs pratiques, certifications Cisco, threat intelligence',
+    description: 'Certifications Cisco Networking Academy et Threat Intelligence',
     iconClass: 'text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/20',
   },
   {
     icon: GraduationCap,
     title: 'Formation & Partage',
-    description: 'Mentorat, ateliers sensibilisation, leadership étudiant',
+    description: 'Animation communautaire, leadership étudiant et partage de connaissances',
     iconClass: 'text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20',
   },
 ];

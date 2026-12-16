@@ -73,7 +73,7 @@ export function Hero() {
                     {siteConfig.hero.name}
                   </p>
                   <p className="text-xs text-text-secondary truncate">
-                    {siteConfig.location} · Remote / Relocation
+                    {siteConfig.location}
                   </p>
                 </div>
               </div>
@@ -144,7 +144,7 @@ export function Hero() {
               </div>
               <div className="flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-amber-500 dark:text-amber-400" aria-hidden="true" />
-                <span>Python / Bash / Linux</span>
+                <span>Python / Bash / PowerShell</span>
               </div>
             </div>
 

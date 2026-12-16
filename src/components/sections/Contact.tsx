@@ -106,7 +106,7 @@ export function Contact() {
       label: 'Localisation',
       value: siteConfig.contact.location,
       href: null,
-      description: 'Disponible pour stage, alternance ou premier emploi',
+      description: 'À la recherche d’un stage en cybersécurité ou Support IT / Sécurité',
       iconBoxClass: 'bg-accent-secondary/10 border-accent-secondary/25 text-accent-secondary',
     },
     {
@@ -209,7 +209,7 @@ export function Contact() {
                     Disponibilités
                   </h4>
                   <div className="flex flex-wrap gap-2">
-                    {(siteConfig.availabilityTags ?? ['Stage', 'Alternance', 'Premier emploi', 'Remote', 'Relocation']).map((tag) => (
+                    {(siteConfig.availabilityTags ?? ['Stage', 'SOC / Blue Team', 'Support IT / Sécurité']).map((tag) => (
                       <Badge key={tag} variant="primary" size="sm">
                         {tag}
                       </Badge>
