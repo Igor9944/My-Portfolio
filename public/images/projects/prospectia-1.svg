@@ -1,0 +1,70 @@
+<svg width="800" height="450" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f14"/>
+      <stop offset="100%" stop-color="#141d2b"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g stroke="#22d3ee" stroke-opacity="0.07" stroke-width="1">
+    <path d="M0 75H800M0 150H800M0 225H800M0 300H800M0 375H800"/>
+    <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/>
+  </g>
+  <rect x="44" y="38" width="712" height="374" rx="16" fill="#111820" stroke="#2d3a4d" stroke-width="1.5"/>
+  <rect x="44" y="38" width="712" height="42" rx="16" fill="#1a2330"/>
+  <circle cx="72" cy="59" r="5" fill="#ef4444"/>
+  <circle cx="90" cy="59" r="5" fill="#fbbf24"/>
+  <circle cx="108" cy="59" r="5" fill="#22d3ee"/>
+  <text x="400" y="64" font-family="monospace" font-size="13" fill="#94a3b8" text-anchor="middle">PROSPECTiA · CRM de prospection commerciale</text>
+
+  <!-- colonnes pipeline -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="76" y="104" width="196" height="180" rx="10" fill="#0d141d" stroke="#233243"/>
+    <text x="94" y="130" font-size="12" font-weight="700" fill="#22d3ee">LEADS</text>
+    <rect x="94" y="144" width="160" height="30" rx="6" fill="#152230"/>
+    <text x="106" y="163" font-size="11" fill="#cbd5e1">Acme SARL · Nouveau</text>
+    <rect x="94" y="182" width="160" height="30" rx="6" fill="#152230"/>
+    <text x="106" y="201" font-size="11" fill="#cbd5e1">Delta Import · Web</text>
+    <rect x="94" y="220" width="160" height="30" rx="6" fill="#152230"/>
+    <text x="106" y="239" font-size="11" fill="#cbd5e1">Kara Logistics · Réf.</text>
+    <rect x="94" y="258" width="160" height="14" rx="6" fill="#101a24"/>
+
+    <rect x="302" y="104" width="196" height="180" rx="10" fill="#0d141d" stroke="#233243"/>
+    <text x="320" y="130" font-size="12" font-weight="700" fill="#38bdf8">CONTACTS</text>
+    <rect x="320" y="144" width="160" height="30" rx="6" fill="#152230"/>
+    <text x="332" y="163" font-size="11" fill="#cbd5e1">Appel de découverte</text>
+    <rect x="320" y="182" width="160" height="30" rx="6" fill="#152230"/>
+    <text x="332" y="201" font-size="11" fill="#cbd5e1">Démo produit · RDV</text>
+    <rect x="320" y="220" width="160" height="30" rx="6" fill="#152230"/>
+    <text x="332" y="239" font-size="11" fill="#cbd5e1">Relance email ×2</text>
+    <rect x="320" y="258" width="160" height="14" rx="6" fill="#101a24"/>
+
+    <rect x="528" y="104" width="196" height="180" rx="10" fill="#0d141d" stroke="#233243"/>
+    <text x="546" y="130" font-size="12" font-weight="700" fill="#34e39a">OPPORTUNITÉS</text>
+    <rect x="546" y="144" width="160" height="30" rx="6" fill="#152230"/>
+    <text x="558" y="163" font-size="11" fill="#cbd5e1">Contrat annuel · 70%</text>
+    <rect x="546" y="182" width="160" height="30" rx="6" fill="#152230"/>
+    <text x="558" y="201" font-size="11" fill="#cbd5e1">Pilote Négocié · 45%</text>
+    <rect x="546" y="220" width="160" height="30" rx="6" fill="#152230"/>
+    <text x="558" y="239" font-size="11" fill="#cbd5e1">Devis envoyé · 30%</text>
+    <rect x="546" y="258" width="160" height="14" rx="6" fill="#101a24"/>
+  </g>
+
+  <!-- bandeau rôles + stack -->
+  <g font-family="monospace" font-size="12">
+    <rect x="76" y="304" width="648" height="44" rx="8" fill="#0d141d" stroke="#233243"/>
+    <text x="96" y="331" fill="#22d3ee">rôles : Admin · Commercial · Manager</text>
+    <text x="470" y="331" fill="#94a3b8">démo seedée</text>
+    <text x="76" y="376" fill="#34e39a">FastAPI · React · GitHub Pages · Render API</text>
+    <text x="76" y="398" fill="#64748b" font-size="11">Demos comptes : admin / commercial / manager</text>
+  </g>
+
+  <g>
+    <rect x="606" y="420" width="150" height="22" rx="11" fill="#0a0f14" fill-opacity="0.9" stroke="#64748b" stroke-width="1"/>
+    <text x="681" y="435" font-family="monospace" font-size="10" fill="#94a3b8" text-anchor="middle">ILLUSTRATION</text>
+  </g>
+</svg>

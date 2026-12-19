@@ -32,4 +32,8 @@
   <circle cx="696" cy="234" r="5" fill="#8b5cf6"/>
   <text x="104" y="252" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#f0f4f8">TradeVault PRO</text>
   <text x="104" y="274" font-family="monospace" font-size="12" fill="#94a3b8">Application fullstack collaborative · Suivi d'actifs &amp; sessions sécurisées</text>
+  <g>
+    <rect x="606" y="420" width="150" height="22" rx="11" fill="#0a0f14" fill-opacity="0.9" stroke="#64748b" stroke-width="1"/>
+    <text x="681" y="435" font-family="monospace" font-size="10" fill="#94a3b8" text-anchor="middle">ILLUSTRATION</text>
+  </g>
 </svg>

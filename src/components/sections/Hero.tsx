@@ -1,232 +1,196 @@
 'use client';
 
-import dynamic from 'next/dynamic';
-import { motion, AnimatePresence } from 'motion/react';
-import { ArrowDown, Download, Mail, Github, Linkedin, Shield, Network, Terminal } from 'lucide-react';
+import { useRef } from 'react';
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react';
+import { Github, Linkedin, Mail, FileText, ArrowDown, Radar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Avatar } from '@/components/ui/avatar';
-import { GridBackground } from '@/components/effects/GridBackground';
-import { TerminalDecorator } from '@/components/effects/TerminalDecorator';
+import { Reveal, MaskText } from '@/components/ui/reveal';
 import { siteConfig } from '@/lib/config';
 import { scrollToSection } from '@/lib/utils';
-import { useState, useEffect } from 'react';
+import { socState } from '@/lib/soc/soc-state';
+import type { ScreenId } from '@/lib/soc/soc-screens';
 
-const Hero3DScene = dynamic(
-  () => import('@/components/effects/Hero3DScene').then((mod) => mod.Hero3DScene),
-  { ssr: false }
-);
+/**
+ * Scène 1 — Entrée du SOC : panneau d'identité sur la salle 3D.
+ * DYLAN ADIGBLI · CYBERSECURITY | SOC / BLUE TEAM | FULL STACK DEVELOPER
+ * + intro courte + 2 CTA + accès direct aux 6 écrans (sans WebGL).
+ */
+
+function ConsoleButton({ id, label }: { id: ScreenId; label: string }) {
+  return (
+    <button
+      type="button"
+      onClick={() => socState.openScreen?.(id)}
+      className="rounded-full border border-cyan-400/25 bg-cyan-400/5 px-3 py-1.5 font-mono text-[11px] text-cyan-200/90 transition-all duration-200 hover:border-cyan-300/60 hover:bg-cyan-400/15 hover:text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+    >
+      {label}
+    </button>
+  );
+}
 
 export function Hero() {
-  const handleCtaClick = (href: string) => {
-    if (href.startsWith('#')) {
-      scrollToSection(href);
-    } else {
-      window.open(href, '_blank', 'noopener,noreferrer');
-    }
-  };
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const heroOpacity = useMotionValue(1);
+  const heroY = useMotionValue(0);
+  const hintOpacity = useMotionValue(1);
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start start', 'end start'],
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    const opacity = Math.max(0, Math.min(1, 1 - Math.max(0, (v - 0.75) / 0.25)));
+    heroOpacity.set(opacity);
+    heroY.set(-70 * Math.min(1, v / 0.75));
+    hintOpacity.set(Math.max(0, opacity - 0.2));
+  });
 
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-20 pb-16"
-      aria-labelledby="hero-title"
+      ref={ref}
+      className="relative flex min-h-[100svh] items-center overflow-hidden py-20"
+      aria-label="Présentation"
     >
-      <GridBackground
-        color="var(--accent-primary)"
-        opacity={0.08}
-        speed={0.2}
-        density={50}
-      />
-
+      {/* voile léger derrière le texte pour la lisibilité sur la scène 3D */}
       <div
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--accent-primary)_0%,_transparent_70%)] opacity-15 pointer-events-none"
-        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-full max-w-[820px]"
+        style={{
+          background: 'linear-gradient(90deg, rgba(4,7,11,0.88) 0%, rgba(4,7,11,0.72) 55%, rgba(4,7,11,0) 100%)',
+        }}
+        aria-hidden
       />
 
-      <Hero3DScene className="absolute inset-0 z-0 pointer-events-none opacity-65" />
-
-      <div className="relative mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-8 lg:py-16 z-10">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-5 lg:order-2 flex flex-col items-center lg:items-end">
-            <div className="w-full max-w-md space-y-6">
-              <div className="flex items-center gap-4 p-4 rounded-2xl bg-bg-card/85 backdrop-blur-md border border-border-color shadow-lg">
-                <div className="relative shrink-0">
-                  <Avatar
-                    src={siteConfig.hero.avatar}
-                    alt={siteConfig.hero.name}
-                    name={siteConfig.hero.name}
-                    size="xl"
-                    shape="circle"
-                    status={siteConfig.hero.availability === 'available' ? 'online' : siteConfig.hero.availability}
-                    statusPosition="bottom-right"
-                  />
-                  <div
-                    className="absolute -inset-2 bg-gradient-to-r from-accent-primary/25 to-accent-secondary/25 rounded-full blur-xl -z-10"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="min-w-0 text-left">
-                  <p className="text-xs font-mono uppercase tracking-wider text-accent-primary">
-                    SOC / Blue Team · ESGIS-Togo
-                  </p>
-                  <p className="font-display font-bold text-lg text-text-primary truncate">
-                    {siteConfig.hero.name}
-                  </p>
-                  <p className="text-xs text-text-secondary truncate">
-                    {siteConfig.location}
-                  </p>
-                </div>
-              </div>
-
-              <TerminalDecorator
-                className="w-full shadow-xl"
-                height="300px"
-              />
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 lg:order-1 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-primary/10 border border-accent-primary/30 text-accent-primary text-xs sm:text-sm font-medium mb-6">
-              <span className="w-2 h-2 rounded-full bg-accent-primary animate-pulse" aria-hidden="true" />
-              <span>{siteConfig.availability}</span>
-            </div>
-
-            <h1
-              id="hero-title"
-              className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.12] tracking-tight mb-6"
-            >
-              <span className="block text-text-primary mb-2">
-                {siteConfig.hero.name}
+      <div className="relative z-10 mx-auto w-full px-4 sm:px-6 lg:px-8">
+        <motion.div style={{ opacity: heroOpacity, y: heroY }}>
+          <motion.div
+            initial={reduced ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-3xl"
+          >
+            {/* badge disponibilité */}
+            <Reveal direction="up" delay={0.05}>
+              <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" aria-hidden />
+                {siteConfig.availability}
               </span>
-              <span className="block text-2xl sm:text-3xl lg:text-4xl xl:text-[2.75rem]">
-                <AnimatedTitles />
-              </span>
-            </h1>
+            </Reveal>
 
-            <p className="text-base sm:text-lg lg:text-xl text-text-secondary max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
-              {siteConfig.hero.description}
-            </p>
+            {/* identité */}
+            <MaskText
+              text="DYLAN ADIGBLI"
+              className="font-display text-5xl leading-[0.95] font-black tracking-tight text-foreground sm:text-6xl lg:text-7xl"
+              delay={0.15}
+              stagger={0.08}
+              wordClassName="inline-block"
+            />
 
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-10">
-              <Button
-                size="lg"
-                onClick={() => handleCtaClick(siteConfig.hero.ctaPrimary.href)}
-                leftIcon={<ArrowDown className="w-5 h-5" />}
-              >
-                {siteConfig.hero.ctaPrimary.label}
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                onClick={() => handleCtaClick(siteConfig.hero.ctaSecondary.href)}
-                leftIcon={<Download className="w-5 h-5" />}
-              >
-                {siteConfig.hero.ctaSecondary.label}
-              </Button>
-              <Button
-                variant="ghost"
-                size="lg"
-                onClick={() => handleCtaClick(siteConfig.hero.ctaTertiary.href)}
-                leftIcon={<Mail className="w-5 h-5" />}
-              >
-                {siteConfig.hero.ctaTertiary.label}
-              </Button>
-            </div>
+            {/* ligne SOC / BLUE TEAM / FULL STACK */}
+            <Reveal direction="up" delay={0.5}>
+              <p className="mt-4 font-mono text-xs font-semibold tracking-[0.22em] text-cyan-300/90 sm:text-sm">
+                CYBERSECURITY | SOC / BLUE TEAM | FULL STACK DEVELOPER
+              </p>
+            </Reveal>
 
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-sm text-text-secondary">
-              <div className="flex items-center gap-2">
-                <Shield className="w-4 h-4 text-accent-primary" aria-hidden="true" />
-                <span>SOC / Blue Team</span>
+            {/* intro courte */}
+            <Reveal direction="up" delay={0.62}>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                {siteConfig.hero.description}
+              </p>
+            </Reveal>
+
+            {/* CTA — accès direct au contenu */}
+            <Reveal direction="up" delay={0.75}>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Button size="lg" onClick={() => scrollToSection('projects')}>
+                  Explorer mes projets
+                  <ArrowDown className="ml-2 h-4 w-4" aria-hidden />
+                </Button>
+                <a
+                  href={siteConfig.hero.ctaSecondary.href}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-lg border-2 border-border-color px-7 py-3.5 text-lg font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-primary hover:bg-accent-primary/10 hover:shadow-[0_0_28px_-12px_var(--accent-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+                >
+                  <FileText className="h-4 w-4" aria-hidden />
+                  Consulter mon CV
+                </a>
               </div>
-              <div className="flex items-center gap-2">
-                <Network className="w-4 h-4 text-accent-secondary" aria-hidden="true" />
-                <span>Analyse de logs & Réseau</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-amber-500 dark:text-amber-400" aria-hidden="true" />
-                <span>Python / Bash / PowerShell</span>
-              </div>
-            </div>
+            </Reveal>
 
-            <div className="mt-8 flex items-center justify-center lg:justify-start gap-4">
-              <a
-                href={siteConfig.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center w-11 h-11 rounded-xl bg-bg-tertiary border border-border-color text-text-secondary hover:text-accent-primary hover:border-accent-primary/50 transition-all duration-200"
-                aria-label="GitHub"
-              >
-                <Github className="w-5 h-5" aria-hidden="true" />
-              </a>
-              <a
-                href={siteConfig.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center w-11 h-11 rounded-xl bg-bg-tertiary border border-border-color text-text-secondary hover:text-accent-secondary hover:border-accent-secondary/50 transition-all duration-200"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-5 h-5" aria-hidden="true" />
-              </a>
-              <a
-                href={siteConfig.social.email}
-                className="flex items-center justify-center w-11 h-11 rounded-xl bg-bg-tertiary border border-border-color text-text-secondary hover:text-accent-primary hover:border-accent-primary/50 transition-all duration-200"
-                aria-label="Email"
-              >
-                <Mail className="w-5 h-5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+            {/* accès direct aux écrans du SOC (sans WebGL / mobile) */}
+            <Reveal direction="up" delay={0.88}>
+              <div className="mt-8">
+                <p className="mb-2.5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                  <Radar className="h-3.5 w-3.5 text-cyan-400" aria-hidden />
+                  Écrans du SOC — vue détaillée
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <ConsoleButton id="dashboard" label="Dashboard" />
+                  <ConsoleButton id="network" label="Réseau" />
+                  <ConsoleButton id="threat" label="Menaces" />
+                  <ConsoleButton id="alerts" label="Alertes" />
+                  <ConsoleButton id="terminal" label="Terminal" />
+                  <ConsoleButton id="analytics" label="Analytics" />
+                </div>
+              </div>
+            </Reveal>
 
-      <div className="relative z-10 mt-4 flex justify-center">
-        <button
-          type="button"
-          onClick={() => scrollToSection('#about')}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-bg-card/80 backdrop-blur-sm border border-border-color text-text-secondary hover:text-text-primary hover:border-accent-primary/50 transition-all cursor-pointer"
-          aria-label="Descendre vers la section À propos"
+            {/* réseaux */}
+            <Reveal direction="up" delay={1.0}>
+              <div className="mt-8 flex items-center gap-4">
+                <a
+                  href={siteConfig.social.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="rounded-full border border-white/15 p-2.5 text-muted-foreground transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                >
+                  <Github className="h-5 w-5" aria-hidden />
+                </a>
+                <a
+                  href={siteConfig.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="rounded-full border border-white/15 p-2.5 text-muted-foreground transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                >
+                  <Linkedin className="h-5 w-5" aria-hidden />
+                </a>
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  aria-label="Email"
+                  className="rounded-full border border-white/15 p-2.5 text-muted-foreground transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                >
+                  <Mail className="h-5 w-5" aria-hidden />
+                </a>
+              </div>
+            </Reveal>
+          </motion.div>
+        </motion.div>
+
+        {/* indicateur de scroll */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.4, duration: 0.8 }}
+          className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex"
+          style={{ opacity: hintOpacity }}
         >
-          <ArrowDown className="w-4 h-4 animate-bounce" aria-hidden="true" />
-          <span className="text-xs font-medium">Descendre</span>
-        </button>
+          <span className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">Scroll</span>
+          <span className="flex h-10 w-6 justify-center rounded-full border border-muted-foreground/30 pt-2">
+            <motion.span
+              animate={reduced ? {} : { y: [0, 12, 0], opacity: [1, 0.3, 1] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+              className="h-2 w-1 rounded-full bg-cyan-400"
+            />
+          </span>
+        </motion.div>
       </div>
     </section>
-  );
-}
-
-function AnimatedTitles() {
-  const titles = siteConfig.hero.animatedTitles;
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex(prev => (prev + 1) % titles.length);
-    }, 3200);
-    return () => clearInterval(interval);
-  }, [titles.length]);
-
-  return (
-    <span className="inline-flex items-center min-h-[1.35em] overflow-hidden align-middle">
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={titles[index]}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -16 }}
-          transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="inline-flex items-center bg-gradient-to-r from-accent-primary to-accent-secondary bg-clip-text text-transparent"
-        >
-          {titles[index]}
-          <motion.span
-            className="ml-1.5 text-accent-primary"
-            animate={{ opacity: [1, 0, 1] }}
-            transition={{ duration: 1, repeat: Infinity }}
-            aria-hidden="true"
-          >
-            _
-          </motion.span>
-        </motion.span>
-      </AnimatePresence>
-    </span>
   );
 }

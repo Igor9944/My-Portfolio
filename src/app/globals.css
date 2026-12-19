@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme inline {
   /* Dynamic theme-aware colors */
@@ -131,7 +131,7 @@
     font-family: var(--font-family-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     overflow-x: hidden;
   }
 
@@ -221,23 +221,45 @@
   }
 
   @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
   @keyframes slideUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   @keyframes slideDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   @keyframes scaleIn {
-    from { opacity: 0; transform: scale(0.95); }
-    to { opacity: 1; transform: scale(1); }
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
 
   .grid-pattern {
@@ -247,7 +269,338 @@
     background-size: 60px 60px;
   }
 
-  .font-sans { font-family: var(--font-family-sans); }
-  .font-display { font-family: var(--font-family-display); }
-  .font-mono { font-family: var(--font-family-mono); }
+  .font-sans {
+    font-family: var(--font-family-sans);
+  }
+  .font-display {
+    font-family: var(--font-family-display);
+  }
+  .font-mono {
+    font-family: var(--font-family-mono);
+  }
+}
+
+/* --------------------------------------------------------------- */
+/* Motion design : fonds vivants (désactivés par prefers-reduced-    */
+/* motion via la règle globale plus haut)                            */
+/* --------------------------------------------------------------- */
+
+@keyframes orb-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(30px, -26px, 0) scale(1.06);
+  }
+}
+
+@keyframes orb-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 22px, 0) scale(1.05);
+  }
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+
+.orb-drift-a {
+  animation: orb-drift-a 16s ease-in-out infinite;
+}
+
+.orb-drift-b {
+  animation: orb-drift-b 21s ease-in-out infinite;
+}
+
+.halo-breathe {
+  animation: halo-breathe 7s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------- */
+/* Curseur personnalisé (desktop, pointeur fin uniquement) —         */
+/* le curseur natif reste visible                                    */
+/* --------------------------------------------------------------- */
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary) 75%, transparent);
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1.5px solid color-mix(in srgb, var(--accent-primary) 55%, transparent);
+  transition:
+    opacity 0.25s ease,
+    width 0.25s ease,
+    height 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+  will-change: transform;
+}
+
+.cursor-ring[data-active='true'] {
+  width: 52px;
+  height: 52px;
+  border-color: color-mix(in srgb, var(--accent-secondary) 85%, transparent);
+  background-color: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+}
+
+.cursor-ring[data-pressed='true'] {
+  width: 26px;
+  height: 26px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SCÈNE SOC 3D — couches fixes, hotspots, voiles de sections
+   ═══════════════════════════════════════════════════════════ */
+
+.soc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 560px at 50% 32%, rgba(34, 211, 238, 0.07), transparent 62%),
+    radial-gradient(900px 520px at 82% 72%, rgba(16, 185, 129, 0.05), transparent 62%),
+    radial-gradient(700px 420px at 12% 68%, rgba(56, 189, 248, 0.05), transparent 62%),
+    linear-gradient(180deg, #04070b 0%, #060b11 55%, #04070b 100%);
+}
+
+.soc-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.soc-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.soc-webgl-note {
+  position: fixed;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  z-index: 5;
+  pointer-events: none;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--text-secondary) 65%, transparent);
+}
+
+/* Le contenu principal flotte au-dessus de la scène : le fond reste
+   interactif (hotspots), les zones non interactives laissent passer
+   la souris/le tactile vers la scène et le défilement. */
+.soc-root {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.soc-root a,
+.soc-root button,
+.soc-root input,
+.soc-root textarea,
+.soc-root select,
+.soc-root label,
+.soc-root form,
+.soc-root [role='button'],
+.soc-root [role='tab'],
+.soc-root [role='dialog'],
+.soc-root [data-interactive] {
+  pointer-events: auto;
+}
+
+/* Voiles de lisibilité par-dessus la scène 3D */
+#about {
+  background: linear-gradient(180deg, rgba(6, 10, 15, 0) 0%, rgba(6, 10, 15, 0.87) 150px, rgba(6, 10, 15, 0.87) 100%);
+}
+
+#skills,
+#projects,
+#experience,
+#engagement,
+#formation,
+#certifications,
+#langues,
+#contact {
+  background: rgba(6, 10, 15, 0.87);
+}
+
+/* — Hotspots projetés sur les écrans 3D (desktop) — */
+.soc-hotspot-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.soc-hotspot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 160px;
+  height: 90px;
+  transform-origin: center;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  border-radius: 10px;
+  background: rgba(8, 16, 24, 0.22);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.28s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+  will-change: transform, opacity;
+}
+
+.soc-hotspot:hover,
+.soc-hotspot:focus-visible {
+  border-color: rgba(125, 249, 255, 0.95);
+  background: rgba(10, 24, 34, 0.42);
+  box-shadow:
+    0 0 22px rgba(34, 211, 238, 0.45),
+    inset 0 0 18px rgba(34, 211, 238, 0.18);
+  outline: none;
+}
+
+.soc-hotspot-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 1.5px solid rgba(125, 249, 255, 0.9);
+  border-radius: 9999px;
+  animation: soc-ring-pulse 2.2s ease-out infinite;
+}
+
+.soc-hotspot-label {
+  position: absolute;
+  left: 50%;
+  bottom: -1.4rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(186, 230, 253, 0.92);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes soc-ring-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* Pas de hotspots sur tactile / petits écrans : les boutons HTML
+   de la section d'entrée prennent le relais. */
+@media (max-width: 767px), (pointer: coarse) {
+  .soc-hotspot-layer {
+    display: none;
+  }
+}
+
+/* — Modale détail écran — */
+.soc-modal-panel {
+  animation: soc-modal-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes soc-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* — Halo holographique (scène 6 : expérience / certifications) — */
+.holo-frame {
+  position: relative;
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  box-shadow:
+    0 0 34px rgba(34, 211, 238, 0.07),
+    inset 0 0 24px rgba(34, 211, 238, 0.04);
+}
+
+.holo-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.75), transparent);
+  animation: holo-scan 4.5s linear infinite;
+}
+
+@keyframes holo-scan {
+  0% {
+    top: 0;
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 1px);
+    opacity: 0.25;
+  }
+}
+
+/* Scène 7 : transition lumineuse finale */
+.soc-closing-glow {
+  box-shadow:
+    0 0 60px rgba(34, 211, 238, 0.14),
+    0 0 120px rgba(52, 227, 154, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soc-hotspot-ring,
+  .holo-frame::before {
+    animation: none;
+  }
 }

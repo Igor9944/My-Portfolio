@@ -5,6 +5,7 @@ import { Award, ExternalLink, CheckCircle, ChevronLeft, ChevronRight, X, Shield 
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { SectionHeading } from '@/components/ui/reveal';
 import { siteConfig } from '@/lib/config';
 import { formatDate } from '@/lib/utils';
 import { staggerContainer, staggerItem } from '@/lib/animations';
@@ -12,19 +13,22 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
 
 export function Certifications() {
-  const [selectedCert, setSelectedCert] = useState<typeof siteConfig.certifications[0] | null>(null);
+  const [selectedCert, setSelectedCert] = useState<(typeof siteConfig.certifications)[0] | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const certifications = siteConfig.certifications;
 
-  const openCert = useCallback((cert: typeof certifications[0]) => {
-    lastFocusedRef.current = document.activeElement as HTMLElement | null;
-    setSelectedCert(cert);
-    setCurrentIndex(certifications.findIndex(c => c.id === cert.id));
-    document.body.style.overflow = 'hidden';
-  }, [certifications]);
+  const openCert = useCallback(
+    (cert: (typeof certifications)[0]) => {
+      lastFocusedRef.current = document.activeElement as HTMLElement | null;
+      setSelectedCert(cert);
+      setCurrentIndex(certifications.findIndex((c) => c.id === cert.id));
+      document.body.style.overflow = 'hidden';
+    },
+    [certifications],
+  );
 
   const closeCert = useCallback(() => {
     setSelectedCert(null);
@@ -38,13 +42,16 @@ export function Certifications() {
     }
   }, [selectedCert]);
 
-  const navigateCert = useCallback((direction: number) => {
-    setCurrentIndex(prev => {
-      const next = (prev + direction + certifications.length) % certifications.length;
-      setSelectedCert(certifications[next]);
-      return next;
-    });
-  }, [certifications]);
+  const navigateCert = useCallback(
+    (direction: number) => {
+      setCurrentIndex((prev) => {
+        const next = (prev + direction + certifications.length) % certifications.length;
+        setSelectedCert(certifications[next]);
+        return next;
+      });
+    },
+    [certifications],
+  );
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -65,48 +72,35 @@ export function Certifications() {
         aria-labelledby="certifications-title"
       >
         <div className="mx-auto max-w-7xl">
-          <motion.div
-            className="text-center mb-12"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Badge variant="outline" className="mb-4" size="lg">
-              <Award className="w-4 h-4 mr-2" aria-hidden="true" />
-              Certifications & Formations
-            </Badge>
-            <h2 id="certifications-title" className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-              <span className="text-text-primary">Mes </span>
-              <span className="bg-gradient-to-r from-accent-primary to-accent-secondary bg-clip-text text-transparent">
-                Certifications
-              </span>
-            </h2>
-            <p className="text-lg text-text-secondary max-w-3xl mx-auto leading-relaxed">
-              {siteConfig.certificationsDescription}
-            </p>
-          </motion.div>
+          <SectionHeading
+            id="certifications-title"
+            badge={
+              <Badge variant="outline" size="lg">
+                <Award className="w-4 h-4 mr-2" aria-hidden="true" />
+                Certifications &amp; Formations
+              </Badge>
+            }
+            title="Mes Certifications"
+            highlight="Certifications"
+            description={siteConfig.certificationsDescription}
+          />
 
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.1 }}
             variants={staggerContainer}
-            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            className="holo-frame grid sm:grid-cols-2 lg:grid-cols-3 gap-6 rounded-2xl p-4"
             role="list"
             aria-label="Liste des certifications"
           >
             {certifications.map((cert) => (
-              <motion.div
-                key={cert.id}
-                variants={staggerItem}
-                role="listitem"
-              >
+              <motion.div key={cert.id} variants={staggerItem} role="listitem">
                 <article className="group h-full">
                   <Card
                     variant="glass"
                     padding="none"
-                    className="h-full overflow-hidden transition-all duration-300 hover:border-accent-primary/40 hover:shadow-lg hover:shadow-accent-primary/10 hover:-translate-y-1 flex flex-col"
+                    className="h-full overflow-hidden transition-all duration-300 hover:border-accent-primary/50 hover:shadow-[0_22px_48px_-24px_var(--accent-primary)] hover:-translate-y-1.5 flex flex-col"
                   >
                     <button
                       type="button"
@@ -157,9 +151,7 @@ export function Certifications() {
                         </button>
                       </h3>
                       <p className="text-xs font-medium text-text-tertiary mb-3">{cert.provider}</p>
-                      <p className="text-sm text-text-secondary leading-relaxed mb-4 flex-1">
-                        {cert.description}
-                      </p>
+                      <p className="text-sm text-text-secondary leading-relaxed mb-4 flex-1">{cert.description}</p>
                       <div className="flex flex-wrap gap-1.5" aria-label="Compétences validées">
                         {cert.skills.slice(0, 4).map((skill) => (
                           <Badge key={skill} variant="outline" size="sm" className="text-xs">
@@ -189,12 +181,10 @@ export function Certifications() {
             <Card variant="bordered" className="max-w-2xl mx-auto">
               <CardContent className="p-6">
                 <Award className="w-8 h-8 text-accent-primary mx-auto mb-3" aria-hidden="true" />
-                <h3 className="text-lg font-semibold text-text-primary mb-2">
-                  Cisco Networking Academy
-                </h3>
+                <h3 className="text-lg font-semibold text-text-primary mb-2">Cisco Networking Academy</h3>
                 <p className="text-text-secondary text-sm leading-relaxed mb-4">
-                  Toutes ces certifications ont été obtenues via Cisco Networking Academy,
-                  référence mondiale en formation réseaux et cybersécurité.
+                  Toutes ces certifications ont été obtenues via Cisco Networking Academy, référence mondiale en
+                  formation réseaux et cybersécurité.
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
                   {['Cybersécurité', 'Réseaux', 'Python', 'Packet Tracer', 'IT Essentials'].map((skill) => (
