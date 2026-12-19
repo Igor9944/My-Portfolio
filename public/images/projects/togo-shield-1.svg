@@ -40,4 +40,8 @@
   <text x="328" y="310" font-family="monospace" font-size="12" fill="#94a3b8">[INFO] Scan engine initialized · Rate-limit guard active</text>
   <text x="328" y="334" font-family="monospace" font-size="12" fill="#00d47e">[OK]   IOC correlation &amp; Telegram bot webhook ready</text>
   <text x="328" y="358" font-family="monospace" font-size="12" fill="#fbbf24">[ALERT] Real-time threat notification dispatched</text>
+  <g>
+    <rect x="606" y="420" width="150" height="22" rx="11" fill="#0a0f14" fill-opacity="0.9" stroke="#64748b" stroke-width="1"/>
+    <text x="681" y="435" font-family="monospace" font-size="10" fill="#94a3b8" text-anchor="middle">ILLUSTRATION</text>
+  </g>
 </svg>

@@ -1,13 +1,27 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { Mail, Phone, MapPin, Linkedin, Github, Send, CheckCircle, AlertCircle, MessageSquare, FileText, ExternalLink, Download } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Linkedin,
+  Github,
+  Send,
+  CheckCircle,
+  AlertCircle,
+  MessageSquare,
+  FileText,
+  ExternalLink,
+  Download,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input, Textarea } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/components/ui/toast';
+import { SectionHeading, Reveal } from '@/components/ui/reveal';
 import { siteConfig } from '@/lib/config';
 import { cn } from '@/lib/utils';
 import { staggerContainer, staggerItem } from '@/lib/animations';
@@ -130,31 +144,47 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 lg:py-32 px-4 sm:px-6 lg:px-8"
+      className="relative overflow-hidden py-20 lg:py-32 px-4 sm:px-6 lg:px-8"
       aria-labelledby="contact-title"
     >
-      <div className="mx-auto max-w-7xl">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Badge variant="outline" className="mb-4" size="lg">
-            <Mail className="w-4 h-4 mr-2" aria-hidden="true" />
-            Me contacter
-          </Badge>
-          <h2 id="contact-title" className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            <span className="text-text-primary">Travaillons </span>
-            <span className="bg-gradient-to-r from-accent-primary to-accent-secondary bg-clip-text text-transparent">
-              ensemble
+      {/* Fond vivant mais discret : halos en dérive lente */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="orb-drift-a absolute -top-24 left-[15%] w-72 h-72 rounded-full bg-accent-primary/[0.07] blur-3xl" />
+        <div className="orb-drift-b absolute bottom-0 right-[10%] w-80 h-80 rounded-full bg-accent-secondary/[0.06] blur-3xl" />
+        <div className="orb-drift-a absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] rounded-full bg-violet-500/[0.04] blur-3xl" />
+      </div>
+
+      <div className="mx-auto max-w-7xl relative">
+        {/* Halo derrière le titre */}
+        <div
+          className="halo-breathe pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-[28rem] h-40 rounded-full bg-accent-primary/[0.08] blur-3xl"
+          aria-hidden="true"
+        />
+
+        <SectionHeading
+          id="contact-title"
+          badge={
+            <Badge variant="outline" size="lg">
+              <Mail className="w-4 h-4 mr-2" aria-hidden="true" />
+              Me contacter
+            </Badge>
+          }
+          title="Travaillons ensemble"
+          highlight="ensemble"
+          description={siteConfig.contactDescription}
+        />
+
+        {/* Panneau final — transition lumineuse de clôture (scène 7) */}
+        <Reveal direction="up" delay={0.12}>
+          <p className="soc-closing-glow mx-auto mt-8 mb-2 max-w-3xl rounded-2xl border border-cyan-400/25 bg-[#071018]/85 px-6 py-5 text-center">
+            <span className="font-display text-lg font-black tracking-[0.08em] text-transparent sm:text-2xl bg-gradient-to-r from-cyan-300 via-emerald-200 to-cyan-300 bg-clip-text">
+              LET&apos;S BUILD A MORE SECURE DIGITAL WORLD.
             </span>
-          </h2>
-          <p className="text-lg text-text-secondary max-w-3xl mx-auto leading-relaxed">
-            {siteConfig.contactDescription}
+            <span className="mt-2 block font-mono text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
+              GitHub · LinkedIn · Email · CV
+            </span>
           </p>
-        </motion.div>
+        </Reveal>
 
         <motion.div
           className="grid lg:grid-cols-2 gap-8 lg:gap-12"
@@ -166,17 +196,16 @@ export function Contact() {
           <motion.div variants={staggerItem}>
             <Card variant="glass" className="h-full">
               <CardContent className="p-6 sm:p-8">
-                <h3 className="font-display text-2xl font-bold text-text-primary mb-6">
-                  Informations de contact
-                </h3>
+                <h3 className="font-display text-2xl font-bold text-text-primary mb-6">Informations de contact</h3>
                 <div className="space-y-5" role="list" aria-label="Moyens de contact">
                   {contactInfo.map((item) => (
-                    <div
-                      key={item.label}
-                      className="flex items-start gap-4"
-                      role="listitem"
-                    >
-                      <div className={cn('w-11 h-11 rounded-xl border flex items-center justify-center shrink-0', item.iconBoxClass)}>
+                    <div key={item.label} className="group flex items-start gap-4" role="listitem">
+                      <div
+                        className={cn(
+                          'w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:shadow-[0_0_20px_-6px_currentColor]',
+                          item.iconBoxClass,
+                        )}
+                      >
                         <item.icon className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -209,11 +238,13 @@ export function Contact() {
                     Disponibilités
                   </h4>
                   <div className="flex flex-wrap gap-2">
-                    {(siteConfig.availabilityTags ?? ['Stage', 'SOC / Blue Team', 'Support IT / Sécurité']).map((tag) => (
-                      <Badge key={tag} variant="primary" size="sm">
-                        {tag}
-                      </Badge>
-                    ))}
+                    {(siteConfig.availabilityTags ?? ['Stage', 'SOC / Blue Team', 'Support IT / Sécurité']).map(
+                      (tag) => (
+                        <Badge key={tag} variant="primary" size="sm">
+                          {tag}
+                        </Badge>
+                      ),
+                    )}
                   </div>
                   <div className="pt-2">
                     <a
@@ -251,7 +282,10 @@ export function Contact() {
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium text-text-primary mb-1.5">
-                        Prénom & Nom <span className="text-accent-primary" aria-hidden="true">*</span>
+                        Prénom & Nom{' '}
+                        <span className="text-accent-primary" aria-hidden="true">
+                          *
+                        </span>
                       </label>
                       <Input
                         id="name"
@@ -264,7 +298,10 @@ export function Contact() {
                     </div>
                     <div>
                       <label htmlFor="email" className="block text-sm font-medium text-text-primary mb-1.5">
-                        Email <span className="text-accent-primary" aria-hidden="true">*</span>
+                        Email{' '}
+                        <span className="text-accent-primary" aria-hidden="true">
+                          *
+                        </span>
                       </label>
                       <Input
                         id="email"
@@ -280,7 +317,10 @@ export function Contact() {
 
                   <div>
                     <label htmlFor="subject" className="block text-sm font-medium text-text-primary mb-1.5">
-                      Sujet <span className="text-accent-primary" aria-hidden="true">*</span>
+                      Sujet{' '}
+                      <span className="text-accent-primary" aria-hidden="true">
+                        *
+                      </span>
                     </label>
                     <Input
                       id="subject"
@@ -294,7 +334,10 @@ export function Contact() {
 
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium text-text-primary mb-1.5">
-                      Message <span className="text-accent-primary" aria-hidden="true">*</span>
+                      Message{' '}
+                      <span className="text-accent-primary" aria-hidden="true">
+                        *
+                      </span>
                     </label>
                     <Textarea
                       id="message"
@@ -351,39 +394,29 @@ export function Contact() {
                     {isSubmitting ? 'Envoi en cours...' : 'Envoyer le message'}
                   </Button>
 
-                  <p className="text-center text-xs text-text-tertiary leading-relaxed">
-                    {siteConfig.privacyPolicy}
-                  </p>
+                  <p className="text-center text-xs text-text-tertiary leading-relaxed">{siteConfig.privacyPolicy}</p>
                 </form>
               </CardContent>
             </Card>
           </motion.div>
         </motion.div>
 
-        <motion.div
-          className="mt-14 text-center"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-        >
+        <Reveal direction="up" className="mt-14 text-center">
           <Card variant="bordered" className="max-w-2xl mx-auto">
             <CardContent className="p-6 sm:p-8">
               <Mail className="w-8 h-8 text-accent-primary mx-auto mb-3" aria-hidden="true" />
               <h3 className="text-lg font-semibold text-text-primary mb-2">Préférez-vous un email direct ?</h3>
-              <p className="text-text-secondary text-sm mb-5">
-                Vous pouvez également m'écrire directement à :
-              </p>
+              <p className="text-text-secondary text-sm mb-5">Vous pouvez également m'écrire directement à :</p>
               <a
                 href={`mailto:${siteConfig.email}?subject=Contact%20depuis%20le%20portfolio`}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-accent-primary/10 border border-accent-primary/30 text-accent-primary rounded-xl font-medium hover:bg-accent-primary/20 transition-all break-all"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-accent-primary/10 border border-accent-primary/30 text-accent-primary rounded-xl font-medium hover:bg-accent-primary/20 hover:-translate-y-0.5 hover:shadow-[0_0_32px_-12px_var(--accent-primary)] transition-all break-all"
               >
                 <Mail className="w-5 h-5 shrink-0" aria-hidden="true" />
                 {siteConfig.email}
               </a>
             </CardContent>
           </Card>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

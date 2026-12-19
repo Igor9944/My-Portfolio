@@ -1,19 +1,61 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { Shield, GraduationCap, Target, Code2, Network, Layers, BookOpen, Lightbulb, MapPin, CheckCircle2 } from 'lucide-react';
+import {
+  Shield,
+  GraduationCap,
+  Target,
+  Code2,
+  Network,
+  Layers,
+  BookOpen,
+  Lightbulb,
+  MapPin,
+  CheckCircle2,
+} from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Avatar } from '@/components/ui/avatar';
+import { SectionHeading, Reveal, StaggerGroup, StaggerItem, Parallax } from '@/components/ui/reveal';
 import { siteConfig } from '@/lib/config';
 import { cn } from '@/lib/utils';
 import { staggerContainer, staggerItem } from '@/lib/animations';
 
+/** Ligne décorative qui se dessine à l'entrée dans le champ de vision. */
+function DrawnRule({ className }: { className?: string }) {
+  return (
+    <motion.div
+      className={cn('h-px bg-border-color origin-left', className)}
+      initial={{ scaleX: 0, opacity: 0 }}
+      whileInView={{ scaleX: 1, opacity: 1 }}
+      viewport={{ once: true, amount: 0.6 }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      aria-hidden="true"
+    />
+  );
+}
+
 const statStyles = [
-  { icon: Shield, color: 'text-accent-primary', bg: 'bg-accent-primary/10 border-accent-primary/20' },
-  { icon: GraduationCap, color: 'text-accent-secondary', bg: 'bg-accent-secondary/10 border-accent-secondary/20' },
-  { icon: Target, color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-500/10 border-amber-500/20' },
-  { icon: Lightbulb, color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-500/10 border-emerald-500/20' },
+  {
+    icon: Shield,
+    color: 'text-accent-primary',
+    bg: 'bg-accent-primary/10 border-accent-primary/20',
+  },
+  {
+    icon: GraduationCap,
+    color: 'text-accent-secondary',
+    bg: 'bg-accent-secondary/10 border-accent-secondary/20',
+  },
+  {
+    icon: Target,
+    color: 'text-amber-600 dark:text-amber-400',
+    bg: 'bg-amber-500/10 border-amber-500/20',
+  },
+  {
+    icon: Lightbulb,
+    color: 'text-emerald-600 dark:text-emerald-400',
+    bg: 'bg-emerald-500/10 border-emerald-500/20',
+  },
 ];
 
 const focusAreas = [
@@ -57,35 +99,31 @@ const focusAreas = [
 
 export function About() {
   return (
-    <section
-      id="about"
-      className="py-20 lg:py-32 px-4 sm:px-6 lg:px-8"
-      aria-labelledby="about-title"
-    >
-      <div className="mx-auto max-w-7xl">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Badge variant="outline" className="mb-4" size="lg">
-            <Shield className="w-4 h-4 mr-2" aria-hidden="true" />
-            À propos de moi
-          </Badge>
-          <h2 id="about-title" className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            <span className="text-text-primary">Qui suis-je ? </span>
-            <span className="bg-gradient-to-r from-accent-primary to-accent-secondary bg-clip-text text-transparent">
-              Parcours & Vision
-            </span>
-          </h2>
-          <div className="space-y-4 text-base sm:text-lg text-text-secondary max-w-3xl mx-auto leading-relaxed">
-            {siteConfig.about.description.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
-          </div>
-        </motion.div>
+    <section id="about" className="relative py-20 lg:py-32 px-4 sm:px-6 lg:px-8" aria-labelledby="about-title">
+      <Parallax speed={44} className="pointer-events-none absolute -inset-y-20 inset-x-0 overflow-hidden">
+        <div className="absolute -top-8 left-[12%] w-56 h-56 rounded-full bg-accent-primary/[0.06] blur-3xl" />
+        <div className="absolute top-1/3 right-[6%] w-72 h-72 rounded-full bg-accent-secondary/[0.05] blur-3xl" />
+        <div className="absolute bottom-8 left-[40%] w-40 h-40 rounded-full bg-violet-500/[0.05] blur-3xl" />
+      </Parallax>
+
+      <div className="mx-auto max-w-7xl relative">
+        <SectionHeading
+          id="about-title"
+          badge={
+            <Badge variant="outline" size="lg">
+              <Shield className="w-4 h-4 mr-2" aria-hidden="true" />À propos de moi
+            </Badge>
+          }
+          title="Qui suis-je ? Parcours & Vision"
+          highlight="Parcours & Vision"
+          description={
+            <div className="space-y-4 text-base sm:text-lg">
+              {siteConfig.about.description.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
+          }
+        />
 
         <motion.div
           className="grid lg:grid-cols-12 gap-8 lg:gap-12 mb-16 items-start"
@@ -113,12 +151,8 @@ export function About() {
                       aria-hidden="true"
                     />
                   </div>
-                  <h3 className="font-display text-xl font-bold text-text-primary">
-                    {siteConfig.hero.name}
-                  </h3>
-                  <p className="text-sm font-medium text-accent-primary mt-1">
-                    {siteConfig.title}
-                  </p>
+                  <h3 className="font-display text-xl font-bold text-text-primary">{siteConfig.hero.name}</h3>
+                  <p className="text-sm font-medium text-accent-primary mt-1">{siteConfig.title}</p>
                   <div className="flex items-center gap-1.5 text-xs text-text-tertiary mt-2">
                     <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{siteConfig.location}</span>
@@ -137,9 +171,7 @@ export function About() {
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-4 h-4 text-accent-primary shrink-0 mt-0.5" aria-hidden="true" />
-                    <p className="text-xs text-text-secondary leading-relaxed">
-                      {siteConfig.availability}
-                    </p>
+                    <p className="text-xs text-text-secondary leading-relaxed">{siteConfig.availability}</p>
                   </div>
                 </div>
               </CardContent>
@@ -160,26 +192,19 @@ export function About() {
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-border-color">
-                <h3 className="text-xl font-semibold text-text-primary mb-2">
-                  Orientation professionnelle
-                </h3>
-                <p className="text-text-secondary leading-relaxed">
-                  {siteConfig.about.orientation}
-                </p>
+              <div>
+                <DrawnRule className="mb-6" />
+                <h3 className="text-xl font-semibold text-text-primary mb-2">Orientation professionnelle</h3>
+                <p className="text-text-secondary leading-relaxed">{siteConfig.about.orientation}</p>
               </div>
 
-              <div className="pt-6 border-t border-border-color">
-                <h3 className="text-xl font-semibold text-text-primary mb-3">
-                  Ce qui me motive
-                </h3>
+              <div>
+                <DrawnRule className="mb-6" />
+                <h3 className="text-xl font-semibold text-text-primary mb-3">Ce qui me motive</h3>
                 <ul className="space-y-2.5 text-text-secondary">
                   {siteConfig.about.motivations.map((motivation, index) => (
                     <li key={index} className="flex items-start gap-3">
-                      <span
-                        className="w-2 h-2 rounded-full bg-accent-primary shrink-0 mt-2"
-                        aria-hidden="true"
-                      />
+                      <span className="w-2 h-2 rounded-full bg-accent-primary shrink-0 mt-2" aria-hidden="true" />
                       <span>{motivation}</span>
                     </li>
                   ))}
@@ -209,9 +234,7 @@ export function About() {
                     <div className="font-display text-3xl lg:text-4xl font-bold text-text-primary mb-1">
                       {stat.value}
                     </div>
-                    <div className="text-sm text-text-secondary">
-                      {stat.label}
-                    </div>
+                    <div className="text-sm text-text-secondary">{stat.label}</div>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -219,38 +242,38 @@ export function About() {
           })}
         </motion.div>
 
-        <motion.div
-          className="mt-16"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.5 }}
-        >
+        <Reveal direction="up" className="mt-16">
           <h3 className="font-display text-2xl font-bold text-text-primary text-center mb-10">
-            Domaines d'expertise & Focus
+            Domaines d'expertise &amp; Focus
           </h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <StaggerGroup className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" amount={0.1}>
             {focusAreas.map((area) => (
-              <Card
-                key={area.title}
-                variant="bordered"
-                className="h-full group transition-all duration-300 hover:border-accent-primary/50 hover:shadow-lg hover:shadow-accent-primary/10"
-              >
-                <CardContent className="p-6">
-                  <div className="flex items-start gap-4">
-                    <div className={cn('w-11 h-11 rounded-xl border flex items-center justify-center shrink-0', area.iconClass)}>
-                      <area.icon className="w-5 h-5" aria-hidden="true" />
+              <StaggerItem key={area.title}>
+                <Card
+                  variant="bordered"
+                  className="h-full group transition-all duration-300 hover:border-accent-primary/50 hover:shadow-lg hover:shadow-accent-primary/10 hover:-translate-y-1"
+                >
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div
+                        className={cn(
+                          'w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-0.5',
+                          area.iconClass,
+                        )}
+                      >
+                        <area.icon className="w-5 h-5" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-text-primary mb-1">{area.title}</h4>
+                        <p className="text-sm text-text-secondary leading-relaxed">{area.description}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-semibold text-text-primary mb-1">{area.title}</h4>
-                      <p className="text-sm text-text-secondary leading-relaxed">{area.description}</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </StaggerItem>
             ))}
-          </div>
-        </motion.div>
+          </StaggerGroup>
+        </Reveal>
       </div>
     </section>
   );

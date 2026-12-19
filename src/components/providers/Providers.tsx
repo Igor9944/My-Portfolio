@@ -1,23 +1,16 @@
 'use client';
 
+import { MotionConfig } from 'motion/react';
 import { ThemeProvider } from './ThemeProvider';
 import { ToastProvider } from '@/components/ui/toast';
-import { ThreeProvider } from '@/components/effects/ThreeProvider';
 import type { ReactNode } from 'react';
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="dark"
-      enableSystem
-      disableTransitionOnChange
-    >
-      <ThreeProvider>
-        <ToastProvider>
-          {children}
-        </ToastProvider>
-      </ThreeProvider>
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+        <ToastProvider>{children}</ToastProvider>
+      </ThemeProvider>
+    </MotionConfig>
   );
 }

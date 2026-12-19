@@ -1,20 +1,6 @@
-import type {
-  SiteConfig,
-  SkillCategory,
-  Project,
-  Experience,
-  Certification,
-  Language,
-} from '@/types';
+import type { SiteConfig, SkillCategory, Project, Experience, Certification, Language } from '@/types';
 
-export type {
-  Project,
-  SkillCategory,
-  Experience,
-  Certification,
-  Language,
-  SiteConfig,
-};
+export type { Project, SkillCategory, Experience, Certification, Language, SiteConfig };
 
 const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'igorrose2003@gmail.com';
 
@@ -35,11 +21,7 @@ export const siteConfig: SiteConfig = {
   },
   hero: {
     name: 'Dylan ADIGBLI',
-    animatedTitles: [
-      'Stagiaire Cybersécurité',
-      'SOC / Blue Team',
-      'Support IT',
-    ],
+    animatedTitles: ['Stagiaire Cybersécurité', 'SOC / Blue Team', 'Support IT'],
     description:
       "Étudiant en Licence 3 Informatique à l'ESGIS-Togo et Lead UNIV-ACAN. J’oriente mon parcours vers la défense des systèmes, l’analyse réseau, la détection des menaces et le support IT.",
     avatar: '/images/dylan-adigbli.jpg',
@@ -53,7 +35,7 @@ export const siteConfig: SiteConfig = {
     subtitle: 'Mon parcours professionnel',
     description: [
       "Étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l'ESGIS-Togo (campus Adidogomé), et Lead UNIV-ACAN. Mon parcours est orienté vers la défense des systèmes, l'analyse réseau, la détection des menaces et le support IT.",
-      "J’ai réalisé des projets en Python/FastAPI et Scapy, ainsi qu’en administration Linux/Windows. Je recherche un stage au sein d’une équipe SOC / Blue Team ou en Support IT / Sécurité.",
+      'J’ai réalisé des projets en Python/FastAPI et Scapy, ainsi qu’en administration Linux/Windows. Je recherche un stage au sein d’une équipe SOC / Blue Team ou en Support IT / Sécurité.',
       "En tant que Lead UNIV-ACAN, je contribue à la coordination des activités de l'Académie Numérique sur le campus et au partage de connaissances autour du numérique et de la cybersécurité.",
     ],
     stats: [
@@ -83,7 +65,7 @@ export const siteConfig: SiteConfig = {
     description:
       'Mes compétences sont organisées en trois catégories principales. Les niveaux indiqués sont basés sur la pratique réelle, sans pourcentage artificiel.',
     honestyNote:
-      'Chaque compétence est évaluée selon mon expérience réelle sur projets. Aucun pourcentage de maîtrise n\'est affiché : seuls trois niveaux sont utilisés — Pratique sur projets, Niveau intermédiaire, Notions & apprentissage.',
+      "Chaque compétence est évaluée selon mon expérience réelle sur projets. Aucun pourcentage de maîtrise n'est affiché : seuls trois niveaux sont utilisés — Pratique sur projets, Niveau intermédiaire, Notions & apprentissage.",
     categories: [
       {
         id: 'cybersecurity-soc',
@@ -195,11 +177,11 @@ export const siteConfig: SiteConfig = {
       slug: 'togo-shield',
       name: 'TOGO-SHIELD',
       shortDescription:
-        'Plateforme de cybersécurité en production : détection de phishing, analyse de contenus suspects et scoring des risques.',
+        'Plateforme de cybersécurité en production : détection de phishing, analyse de contenus suspects et scoring des risques de 0 à 100.',
       description:
-        "TOGO-SHIELD est une plateforme de détection de phishing et d'analyse de contenus suspects. Elle propose un moteur de scoring des risques de 0 à 100, l'analyse isolée d'URL avec VirusTotal et URLhaus, ainsi que l'extraction de données par OCR (Tesseract) et le parsing de PDF, DOCX et images. Le projet utilise React/Vite, FastAPI et PostgreSQL, avec des alertes par bot Telegram.",
+        "TOGO-SHIELD est une plateforme de détection de phishing et d'analyse de contenus suspects, adaptée au contexte africain et togolais. Elle propose un moteur de risque transparent (score de 0 à 100), l'analyse d'URL isolée via VirusTotal et URLhaus, l'OCR des images avec Tesseract, l'extraction de texte depuis PDF, TXT et DOCX, une persistance PostgreSQL, un dashboard de suivi des scans et un bot Telegram (@TOGOShieldBot) pour analyser messages, URLs, images et documents.",
       objective:
-        'Détecter le phishing et analyser des contenus suspects grâce au scoring des risques, à des sources de Threat Intelligence et à l’extraction de données depuis des fichiers.',
+        'Détecter le phishing et analyser des contenus suspects grâce au scoring des risques, à la Threat Intelligence et à l’extraction de données depuis des fichiers.',
       technologies: [
         'FastAPI',
         'PostgreSQL',
@@ -216,28 +198,28 @@ export const siteConfig: SiteConfig = {
       statusLabel: 'En production',
       category: 'cybersecurity',
       githubUrl: 'https://github.com/Igor9944/TOGO-SHIELD',
-      demoUrl: 'https://togo-shield-web.vercel.app',
+      demoUrl: 'https://togo-shield.vercel.app',
       screenshots: ['/images/projects/togo-shield-1.svg'],
       featured: true,
       startDate: '2026',
       endDate: undefined,
       highlights: [
-        'Scoring des risques de 0 à 100',
+        'Moteur de scoring des risques de 0 à 100',
         'Analyse d’URL isolée avec VirusTotal et URLhaus',
-        'OCR avec Tesseract et parsing de PDF, DOCX et images',
-        'Interface React/Vite, backend FastAPI et PostgreSQL',
-        'Alertes par bot Telegram',
+        'OCR Tesseract et parsing de PDF, TXT, DOCX et images',
+        'Web React/Vite + backend FastAPI + PostgreSQL',
+        'Bot Telegram d’analyse multi-formats',
       ],
       challenges: [
-        'Intégration de multiples APIs de threat intelligence',
-        'Gestion des taux de requête (rate limiting)',
-        'Sécurisation des données analysées',
-        'Déploiement en production',
+        'Intégration de multiples sources de threat intelligence',
+        'Gestion des taux de requête vers les APIs externes',
+        'Sécurisation des données analysées et de la persistance',
+        'Déploiement en production (Render/Vercel)',
       ],
       learnings: [
-        'Threat intelligence & IOC enrichment',
+        'Threat intelligence & enrichissement d’IOC',
         'Architecture backend FastAPI + PostgreSQL',
-        'Automatisation d\'alertes via Telegram Bot API',
+        'Automatisation d’alertes via Telegram Bot API',
       ],
     },
     {
@@ -247,9 +229,9 @@ export const siteConfig: SiteConfig = {
       shortDescription:
         'Analyseur de paquets réseau en Python et Scapy, réalisé dans le cadre du programme étudiant CodeAlpha.',
       description:
-        'Développement d’un analyseur de paquets réseau en Python et Scapy dans le cadre du programme étudiant CodeAlpha. Le projet permet la capture et l’inspection de trafic IPv4, IPv6, ARP, TCP, UDP, ICMP et DNS, ainsi que l’utilisation de filtres BPF pour isoler des flux.',
+        'Développement d’un analyseur de paquets réseau en Python et Scapy dans le cadre du programme étudiant CodeAlpha (Cyber Security Internship — Task 1). Le projet capture le trafic sur une interface choisie et affiche des résumés lisibles : horodatage, protocole, source/destination, longueur, ports TCP/UDP et requêtes DNS visibles, avec filtres BPF optionnels (--count, tcp, udp, port 53).',
       objective:
-        'Pratiquer la capture et l’analyse de paquets réseau et isoler des flux avec des filtres BPF.',
+        'Pratiquer la capture et l’analyse de paquets réseau et isoler des flux avec des filtres BPF, dans un cadre éthique et autorisé.',
       technologies: ['Python', 'Scapy', 'IPv4', 'IPv6', 'ARP', 'TCP', 'UDP', 'ICMP', 'DNS', 'Filtres BPF'],
       status: 'production',
       statusLabel: 'Terminé (GitHub)',
@@ -261,19 +243,105 @@ export const siteConfig: SiteConfig = {
       startDate: '2026',
       endDate: undefined,
       highlights: [
-        'Développement en Python avec Scapy',
-        'Capture et inspection IPv4, IPv6, ARP, TCP, UDP, ICMP et DNS',
-        'Filtres BPF pour isoler des flux réseau',
+        'Capture sur interface réseau choisie avec Python et Scapy',
+        'Résumés IPv4, IPv6, ARP, TCP, UDP, ICMP et DNS',
+        'Ports source/destination et requêtes DNS visibles',
+        'Filtres BPF (tcp, udp, port 53) et limite --count',
       ],
       challenges: [
-        'Privilèges root/admin requis pour raw sockets',
-        'Fragmentation IP / reassembly TCP',
-        'Performance sur liens haut débit',
+        'Privilèges root/admin requis pour les raw sockets',
+        'Lecture robuste des en-têtes de protocoles variés',
+        'Sortie claire et limitée en mémoire sur flux continu',
       ],
       learnings: [
         'Programmation réseau bas niveau (socket, struct)',
-        'Internes TCP/IP, flags, fenêtre, retransmission',
+        'Internes TCP/IP, flags et ports',
         'Scapy comme abstraction réseau puissante',
+      ],
+    },
+    {
+      id: 'cybersafe-online',
+      slug: 'cybersafe-online',
+      name: 'CyberSafe Online',
+      shortDescription:
+        'Plateforme SaaS citoyenne de lutte contre les fraudes numériques en Afrique de l’Ouest (T-Money, Moov Money au Togo).',
+      description:
+        'CyberSafe Online est une plateforme SaaS citoyenne conçue pour sensibiliser et protéger les utilisateurs contre les fraudes et arnaques numériques en Afrique de l’Ouest, notamment au Togo (fraudes Mobile Money : T-Money et Moov Money). Développée en TypeScript sous licence MIT, elle combine contenus pédagogiques, outils d’analyse et parcours de protection pensés pour un public non technique.',
+      objective:
+        'Former et protéger les citoyens face aux fraudes Mobile Money et aux arnaques numériques, avec une interface simple et déployable.',
+      technologies: ['TypeScript', 'React', 'SaaS', 'Mobile Money Security', 'Sensibilisation', 'Vercel'],
+      status: 'development',
+      statusLabel: 'En développement',
+      category: 'awareness',
+      githubUrl: 'https://github.com/Igor9944/CyberSafe-Online-',
+      demoUrl: 'https://cybersafe-online.vercel.app',
+      screenshots: ['/images/projects/cybersafe-online-1.jpg'],
+      featured: true,
+      startDate: '2026',
+      endDate: undefined,
+      highlights: [
+        'Lutte contre les fraudes Mobile Money (T-Money, Moov Money)',
+        'Parcours de sensibilisation pour utilisateurs non techniques',
+        'Plateforme SaaS déployée sur Vercel',
+        'Licence MIT et architecture TypeScript',
+      ],
+      challenges: [
+        'Rendre la cybersécurité accessible à un large public',
+        'Adapter les scénarios de fraude au marché ouest-africain',
+        'Concilier pédagogie et outils d’analyse',
+      ],
+      learnings: [
+        'Security awareness et design centré utilisateur',
+        'Architecture SaaS TypeScript',
+        'Déploiement continu sur Vercel',
+      ],
+    },
+    {
+      id: 'tradelink-saas',
+      slug: 'tradelink-saas',
+      name: 'TradeLink SaaS',
+      shortDescription:
+        'Plateforme SaaS B2B V6.0 : commerce, import-export, logistique, comptabilité et collaboration, avec tests de sécurité.',
+      description:
+        'TradeLink SaaS (V6.0) est une plateforme B2B couvrant le commerce, l’import-export, la gestion, la logistique, la comptabilité et la collaboration. Frontend React/Vite/TypeScript, backend Node (tsx), persistance Prisma avec PostgreSQL/PGlite et Redis, conteneurs Docker, monitoring Prometheus et i18n. La base de tests inclut des audits de sécurité, de persistance multi-tenant, d’authentification et d’acteurs (entreprises, utilisateurs).',
+      objective:
+        'Construire un SaaS B2B multi-tenant robuste, testé et observables, de la sécurité d’authentification à la persistance des données.',
+      technologies: [
+        'TypeScript',
+        'React',
+        'Vite',
+        'Node.js',
+        'Prisma',
+        'PostgreSQL',
+        'Redis',
+        'Docker',
+        'Prometheus',
+        'Vitest',
+      ],
+      status: 'development',
+      statusLabel: 'En développement',
+      category: 'développement',
+      githubUrl: 'https://github.com/Igor9944/TradeLink-SaaS',
+      demoUrl: undefined,
+      screenshots: ['/images/projects/tradelink-1.jpg'],
+      featured: true,
+      startDate: '2026',
+      endDate: undefined,
+      highlights: [
+        'Modules commerce, import-export, logistique et comptabilité',
+        'Architecture multi-tenant avec Prisma et PostgreSQL',
+        'Suite de tests dédiée : audits sécurité, persistance, acteurs',
+        'Docker, Prometheus et gestion i18n',
+      ],
+      challenges: [
+        'Cohérence des données multi-tenant',
+        'Sécurisation de l’authentification et des acteurs',
+        'Observabilité et déploiement conteneurisé',
+      ],
+      learnings: [
+        'Ingénierie SaaS B2B de bout en bout',
+        'Stratégie de tests par lots (security, persistence, actors)',
+        'Infrastructure Docker et monitoring',
       ],
     },
     {
@@ -281,199 +349,114 @@ export const siteConfig: SiteConfig = {
       slug: 'tradevault-pro',
       name: 'TradeVault PRO',
       shortDescription:
-        'Application SaaS collaborative en production, développée avec React, TypeScript, Node.js et Supabase.',
+        'Journal de trading professionnel pour traders sérieux et challengers Prop Firm — React, TypeScript et Supabase.',
       description:
-        'TradeVault PRO est une application SaaS développée en collaboration et déployée en production. Elle utilise React, TypeScript, Node.js et Supabase, avec authentification et gestion des accès.',
+        'TradeVault PRO est un journal de trading professionnel destiné aux traders sérieux et aux challengers Prop Firm. Frontend React 18, TypeScript, Vite et Tailwind CSS v4, backend et base de données Supabase (PostgreSQL), emails transactionnels via Resend, déploiement sur Vercel. L’application couvre le journaling des trades, le suivi de performance et la gestion des accès.',
       objective:
-        'Concevoir et déployer une application SaaS fullstack avec authentification et gestion des accès.',
-      technologies: [
-        'React',
-        'TypeScript',
-        'Node.js',
-        'Supabase',
-        'SQL',
-        'Vercel',
-        'Tailwind CSS',
-      ],
+        'Offrir un journal de trading complet et fiable, avec authentification, persistance des données et suivi de performance.',
+      technologies: ['React 18', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'Supabase', 'PostgreSQL', 'Resend', 'Vercel'],
       status: 'production',
       statusLabel: 'En production',
       category: 'développement',
-      githubUrl: 'https://github.com/Igor9944/tradevault-pro',
+      githubUrl: 'https://github.com/Igor9944/Tradevault',
       demoUrl: 'https://tradevault-silk.vercel.app',
       screenshots: ['/images/projects/tradevault-1.svg'],
       featured: true,
       startDate: '2026',
       endDate: undefined,
       highlights: [
-        'Application fullstack React, TypeScript et Node.js',
-        'Supabase et SQL',
-        'Authentification et gestion des sessions',
+        'Journal de trading et suivi de performance',
+        'Authentification et persistance Supabase/PostgreSQL',
+        'Notifications email via Resend',
         'Déploiement en production sur Vercel',
       ],
       challenges: [
-        'Synchronisation frontend/backend en temps réel',
-        'Sécurisation des données financières',
-        'Déploiement et CI/CD',
+        'Intégrité des données financières saisies',
+        'Synchronisation frontend/backend fiable',
+        'Configuration multi-environnements (local/Vercel)',
       ],
       learnings: [
-        'Architecture fullstack moderne',
-        'Supabase & PostgreSQL en production',
-        'Déploiement Vercel avec variables d\'environnement',
+        'Architecture fullstack React + Supabase',
+        'PostgreSQL et sécurité des clés côté serveur',
+        'Déploiement Vercel avec variables d’environnement',
       ],
     },
     {
-      id: 'siem-lite',
-      slug: 'siem-lite',
-      name: 'SIEM Lite',
+      id: 'prospectia',
+      slug: 'prospectia',
+      name: 'PROSPECTiA',
       shortDescription:
-        'SIEM léger pour détection de menaces et corrélation d\'événements de sécurité.',
+        'CRM de prospection commerciale (ProspectAI) : FastAPI + React, rôles Admin, Commercial et Manager.',
       description:
-        'SIEM Lite est un outil de gestion d\'événements de sécurité (Security Information and Event Management) conçu pour les petites structures. Il centralise les logs de plusieurs sources (pare-feu, serveurs, postes), applique des règles de corrélation pour détecter des comportements anormaux, et génère des alertes priorisées pour l\'équipe SOC. Construit avec Python et une base SQLite pour un déploiement simple.',
+        'PROSPECTiA (ProspectAI) est un CRM de prospection commerciale construit avec FastAPI et React. Il gère les comptes et pipelines de prospection avec trois rôles (Admin, Commercial, Manager), des comptes de démonstration seedés, un frontend SPA déployé automatiquement sur GitHub Pages et une API documentée (Swagger /docs) déployée sur Render.',
       objective:
-        'Fournir un SIEM accessible, léger et déployable rapidement pour permettre aux petites organisations de détecter et répondre aux incidents de sécurité sans infrastructure lourde.',
-      technologies: ['Python', 'SQLite', 'JSON logging', 'Regex', 'MITRE ATT&CK', 'Tailwind CSS'],
+        'Automatiser et structurer la prospection commerciale avec un CRM par rôles, simple à déployer et à démontrer.',
+      technologies: ['Python', 'FastAPI', 'React', 'Vite', 'SQLite', 'GitHub Pages', 'Render', 'OpenAPI'],
       status: 'development',
       statusLabel: 'En développement',
-      category: 'cybersecurity',
-      githubUrl: 'https://github.com/Igor9944/siem-lite',
-      demoUrl: undefined,
-      screenshots: ['/images/projects/siem-lite-1.svg'],
-      featured: false,
-      startDate: '2026',
-      endDate: undefined,
-      highlights: [
-        'Collecte et centralisation de logs multi-sources',
-        'Règles de corrélation pour détection d\'anomalies',
-        'Alertes priorisées par criticité',
-        'Interface de visualisation des événements',
-        'Mapping MITRE ATT&CK',
-      ],
-      challenges: [
-        'Normalisation de formats de logs hétérogènes',
-        'Réduction des faux positifs',
-        'Performance sur gros volumes de logs',
-      ],
-      learnings: [
-        'Architecture SIEM et corrélation d\'événements',
-        'Frameworks MITRE ATT&CK',
-        'Traitement de flux de logs en temps réel',
-      ],
-    },
-    {
-      id: 'phish-scan',
-      slug: 'phish-scan',
-      name: 'PhishScan',
-      shortDescription:
-        'Outil d\'analyse de phishing : headers, URLs et pièces jointes suspectes.',
-      description:
-        'PhishScan analyse les emails suspects pour détecter les tentatives de phishing. Il examine les en-têtes email (SPF, DKIM, DMARC), extrait et vérifie les URLs contre des bases de réputation, analyse les pièces jointes, et génère un rapport de risque avec score de confiance. Destiné aux utilisateurs et aux équipes SOC pour le tri rapide d\'incidents de phishing.',
-      objective:
-        'Permettre l\'analyse rapide et automatisée d\'emails suspects pour détecter les campagnes de phishing et réduire le temps de réponse aux incidents.',
-      technologies: ['Python', 'email parsing', 'SPF/DKIM/DMARC', 'VirusTotal API', 'URLhaus', 'Rich CLI'],
-      status: 'production',
-      statusLabel: 'Terminé (GitHub)',
-      category: 'outils',
-      githubUrl: 'https://github.com/Igor9944/phish-scan',
-      demoUrl: undefined,
-      screenshots: ['/images/projects/phish-scan-1.svg'],
+      category: 'développement',
+      githubUrl: 'https://github.com/Igor9944/PROSPECTiA',
+      demoUrl: 'https://igor9944.github.io/PROSPECTiA/',
+      screenshots: ['/images/projects/prospectia-1.svg'],
       featured: true,
       startDate: '2026',
       endDate: undefined,
       highlights: [
-        'Analyse des en-têtes email (SPF, DKIM, DMARC)',
-        'Vérification d\'URL contre bases de réputation',
-        'Analyse de pièces jointes suspectes',
-        'Score de risque et rapport détaillé',
-        'Interface CLI couleur pour analyste SOC',
+        'CRM de prospection avec gestion par rôles',
+        'Backend FastAPI documenté (OpenAPI/Swagger)',
+        'Frontend SPA déployé sur GitHub Pages',
+        'Comptes de démonstration seedés',
       ],
       challenges: [
-        'Parsing robuste des en-têtes email complexes',
-        'Gestion des limites d\'API de threat intelligence',
-        'Réduction des faux positifs sur légitime marketing',
+        'Séparation front statique / API distante',
+        'Gestion des permissions selon les rôles',
+        'Déploiement double (GitHub Pages + Render)',
       ],
       learnings: [
-        'Protocoles email et authentification (SPF, DKIM, DMARC)',
-        'Intégration d\'APIs de threat intelligence',
-        'Analyse forensique d\'emails de phishing',
+        'FastAPI + React en architecture découplée',
+        'Rôles et permissions applicatives',
+        'CI de déploiement GitHub Pages',
       ],
     },
     {
-      id: 'hardening-linux',
-      slug: 'hardening-linux',
-      name: 'Linux Hardening Lab',
+      id: 'prospect-ia',
+      slug: 'prospect-ia',
+      name: 'Prospect IA',
       shortDescription:
-        'Laboratoire de durcissement de systèmes Linux avec scripts d\'automatisation.',
+        'Moteur d’enrichissement et d’outreach IA : interface publique statique et backend local, Gemini optionnel.',
       description:
-        'Linux Hardening Lab est un ensemble de scripts et de configurations pour durcissement de serveurs Linux. Il applique les recommandations CIS Benchmarks, configure le pare-feu (iptables/nftables), durcit SSH, désactive les services inutiles, configure l\'audit (auditd), et automatise les mises à jour de sécurité. Inclut un checklist de vérification et des scripts de remédiation.',
+        'Prospect IA combine une interface publique React déployée sur GitHub Pages avec un backend local Express qui assure l’enrichissement des contacts et la génération de messages d’outreach. Le moteur IA (Gemini) est optionnel : sans clé API, des heuristiques prennent le relais. L’URL de l’API est configurable selon l’environnement (Pages ou proxy de développement).',
       objective:
-        'Fournir une méthode reproductible de durcissement Linux pour réduire la surface d\'attaque des serveurs et respecter les standards de sécurité.',
-      technologies: ['Bash', 'Linux (Ubuntu/Debian)', 'SSH hardening', 'iptables/nftables', 'auditd', 'CIS Benchmarks'],
-      status: 'production',
-      statusLabel: 'Terminé (GitHub)',
-      category: 'outils',
-      githubUrl: 'https://github.com/Igor9944/linux-hardening-lab',
-      demoUrl: undefined,
-      screenshots: ['/images/projects/hardening-linux-1.svg'],
-      featured: false,
+        'Expérimenter l’IA appliquée à la prospection : enrichissement de contacts et rédaction assistée, avec un fonctionnement 100 % local possible.',
+      technologies: ['TypeScript', 'React', 'Vite', 'Express', 'Google Gemini API', 'GitHub Pages'],
+      status: 'development',
+      statusLabel: 'En développement',
+      category: 'développement',
+      githubUrl: 'https://github.com/Igor9944/prospect-ia',
+      demoUrl: 'https://igor9944.github.io/prospect-ia/',
+      screenshots: ['/images/projects/prospect-ia-1.svg'],
+      featured: true,
       startDate: '2026',
       endDate: undefined,
       highlights: [
-        'Application des recommandations CIS Benchmarks',
-        'Durcissement SSH (clés, non-root, ports)',
-        'Configuration pare-feu iptables/nftables',
-        'Audit système avec auditd',
-        'Scripts de remédiation automatisés',
+        'Enrichissement de contacts et outreach assisté par IA',
+        'Backend local Express avec santé /api/health',
+        'Gemini optionnel avec repli heuristique',
+        'Frontend statique auto-déployé sur GitHub Pages',
       ],
       challenges: [
-        'Compatibilité entre différentes distributions Linux',
-        'Équilibrer sécurité et disponibilité des services',
-        'Automatisation sans casser la production',
+        'Architecture hybride front statique / backend local',
+        'Configurabilité de l’API selon l’environnement',
+        'Qualité des générations sans clé IA',
       ],
       learnings: [
-        'Durcissement système Linux (hardening)',
-        'Benchmarks de sécurité CIS',
-        'Administration Linux avancée et audit',
-      ],
-    },
-    {
-      id: 'awareness-campaign',
-      slug: 'awareness-campaign',
-      name: 'Campagne de Sensibilisation Cybersécurité',
-      shortDescription:
-        'Programme de sensibilisation à la cybersécurité pour étudiants et employés.',
-      description:
-        'Conception et déploiement d\'une campagne de sensibilisation à la cybersécurité au sein de l\'ESGIS-Togo. Ateliers pratiques, quiz interactifs, affichage numérique, et simulations de phishing pour former les utilisateurs aux bonnes pratiques de sécurité. Objectif : réduire le risque humain, premier vecteur d\'attaque.',
-      objective:
-        'Former et responsabiliser les utilisateurs face aux cybermenaces (phishing, mots de passe, ingénierie sociale) à travers un programme éducatif engageant et mesurable.',
-      technologies: ['HTML/CSS/JS', 'Quiz interactif', 'Simulations phishing', 'Affichage numérique', 'Google Forms'],
-      status: 'production',
-      statusLabel: 'Déployé',
-      category: 'awareness',
-      githubUrl: undefined,
-      demoUrl: undefined,
-      screenshots: ['/images/projects/awareness-1.svg'],
-      featured: false,
-      startDate: '2026',
-      endDate: undefined,
-      highlights: [
-        'Ateliers pratiques cybersécurité',
-        'Simulations de phishing et analyse des résultats',
-        'Quiz interactifs et évaluation des acquis',
-        'Affichage numérique de sensibilisation',
-        'Rapport d\'impact sur la réduction du risque humain',
-      ],
-      challenges: [
-        'Engager des utilisateurs non techniques',
-        'Mesurer l\'efficacité de la sensibilisation',
-        'Adapter le contenu à différents niveaux de compétence',
-      ],
-      learnings: [
-        'Sensibilisation à la sécurité (Security Awareness)',
-        'Ingénierie sociale et phishing',
-        'Pédagogie de la cybersécurité',
+        'Intégration d’APIs de modèle génératif',
+        'Pattern client statique + service local',
+        'Conception de replis heuristiques',
       ],
     },
   ],
+
   experiences: [
     {
       id: 'lead-univ-acan',
@@ -502,10 +485,7 @@ export const siteConfig: SiteConfig = {
       type: 'freelance',
       description:
         'Prestataire de services numériques indépendant : support client, gestion opérationnelle et suivi de transactions pour des services numériques et paiements en ligne.',
-      highlights: [
-        'Support client',
-        'Gestion opérationnelle et suivi de transactions',
-      ],
+      highlights: ['Support client', 'Gestion opérationnelle et suivi de transactions'],
     },
     {
       id: 'anpe-togo',
@@ -518,29 +498,21 @@ export const siteConfig: SiteConfig = {
       type: 'stage',
       description:
         'Stage étudiant en infographie à l’ANPE-Togo en 2025. Production de supports visuels selon les cahiers des charges et les délais.',
-      highlights: [
-        'Production de supports visuels',
-        'Respect des cahiers des charges et des délais',
-      ],
+      highlights: ['Production de supports visuels', 'Respect des cahiers des charges et des délais'],
     },
   ],
   engagement: {
     title: 'Engagement & Leadership',
     subtitle: 'Implication étudiante et associative',
-    description:
-      'Lead UNIV-ACAN au sein de l’Académie Numérique sur le campus ESGIS Adidogomé depuis 2026.',
+    description: 'Lead UNIV-ACAN au sein de l’Académie Numérique sur le campus ESGIS Adidogomé depuis 2026.',
     items: [
       {
         role: 'Lead UNIV-ACAN',
         organization: 'UNIV-ACAN / Académie Numérique',
         location: 'Lomé, Togo',
         period: '2026 – En cours',
-        description:
-          'Représentation et coordination des activités de l’Académie Numérique sur le campus.',
-        highlights: [
-          'Animation communautaire',
-          'Partage de connaissances autour du numérique et de la cybersécurité',
-        ],
+        description: 'Représentation et coordination des activités de l’Académie Numérique sur le campus.',
+        highlights: ['Animation communautaire', 'Partage de connaissances autour du numérique et de la cybersécurité'],
       },
     ],
   },
@@ -555,8 +527,7 @@ export const siteConfig: SiteConfig = {
         period: '2026-2027',
         location: 'Lomé, Togo',
         status: 'En cours',
-        description:
-          'Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique, en cours.',
+        description: 'Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique, en cours.',
       },
     ],
   },
@@ -568,7 +539,8 @@ export const siteConfig: SiteConfig = {
       date: 'Juillet 2026',
       image: '/certificates/cisco-it-essentials.svg',
       skills: ['Hardware', 'OS installation', 'Networking basics', 'Troubleshooting', 'Security fundamentals'],
-      description: 'Formation complète sur le matériel informatique, l\'installation des systèmes d\'exploitation, les bases du réseau, le dépannage et les fondamentaux de la sécurité.',
+      description:
+        "Formation complète sur le matériel informatique, l'installation des systèmes d'exploitation, les bases du réseau, le dépannage et les fondamentaux de la sécurité.",
     },
     {
       id: 'cisco-networking-basics',
@@ -577,7 +549,8 @@ export const siteConfig: SiteConfig = {
       date: 'Juillet 2026',
       image: '/certificates/cisco-networking-basics.svg',
       skills: ['OSI/TCP-IP', 'IP addressing', 'Routing/switching basics', 'Wireless', 'Network services'],
-      description: 'Introduction aux concepts de réseautage : modèles OSI/TCP-IP, adressage IP, bases du routage et commutation, sans fil et services réseau.',
+      description:
+        'Introduction aux concepts de réseautage : modèles OSI/TCP-IP, adressage IP, bases du routage et commutation, sans fil et services réseau.',
     },
     {
       id: 'cisco-packet-tracer',
@@ -586,7 +559,8 @@ export const siteConfig: SiteConfig = {
       date: 'Juillet 2026',
       image: '/certificates/cisco-packet-tracer.svg',
       skills: ['Network simulation', 'Device configuration', 'Protocol visualization', 'IoT basics', 'Assessment'],
-      description: 'Maîtrise de Cisco Packet Tracer pour la simulation de réseaux, configuration d\'équipements, visualisation de protocoles et bases IoT.',
+      description:
+        "Maîtrise de Cisco Packet Tracer pour la simulation de réseaux, configuration d'équipements, visualisation de protocoles et bases IoT.",
     },
     {
       id: 'cisco-intro-cyber',
@@ -595,7 +569,8 @@ export const siteConfig: SiteConfig = {
       date: 'Février 2026',
       image: '/certificates/cisco-intro-cybersecurity.svg',
       skills: ['Cybersecurity fundamentals', 'Threat landscape', 'Security controls', 'Career pathways'],
-      description: 'Couvre les bases de la cybersécurité : paysage des menaces, contrôles de sécurité, gestion des risques et parcours de carrière dans le domaine.',
+      description:
+        'Couvre les bases de la cybersécurité : paysage des menaces, contrôles de sécurité, gestion des risques et parcours de carrière dans le domaine.',
     },
     {
       id: 'cisco-intro-python',
@@ -604,7 +579,8 @@ export const siteConfig: SiteConfig = {
       date: 'Août 2025',
       image: '/certificates/cisco-intro-python.svg',
       skills: ['Syntax', 'Data structures', 'Functions', 'Modules', 'File I/O', 'Error handling'],
-      description: 'Apprentissage de la programmation Python : syntaxe, structures de données, fonctions, modules, gestion de fichiers et traitement d\'erreurs.',
+      description:
+        "Apprentissage de la programmation Python : syntaxe, structures de données, fonctions, modules, gestion de fichiers et traitement d'erreurs.",
     },
   ],
   langues: [
@@ -621,13 +597,12 @@ export const siteConfig: SiteConfig = {
     {
       name: 'Éwé',
       level: 'Langue maternelle',
-      description: 'Langue parlée couramment en famille et dans l\'entourage',
+      description: "Langue parlée couramment en famille et dans l'entourage",
     },
   ],
   contact: {
     title: 'Me contacter',
-    subtitle:
-      'À la recherche d’un stage en cybersécurité SOC / Blue Team ou en Support IT / Sécurité.',
+    subtitle: 'À la recherche d’un stage en cybersécurité SOC / Blue Team ou en Support IT / Sécurité.',
     email: contactEmail,
     phone1: '+228 71 31 85 99',
     phone2: '+228 79 77 40 10',
@@ -637,10 +612,13 @@ export const siteConfig: SiteConfig = {
   contactDescription:
     'À la recherche d’un stage au sein d’une équipe SOC / Blue Team ou en Support IT / Sécurité. N’hésitez pas à m’écrire.',
   availabilityTags: ['Stage', 'SOC / Blue Team', 'Support IT / Sécurité'],
-  privacyPolicy: 'Vos données sont utilisées uniquement pour répondre à votre message. Aucune donnée n\'est vendue ou partagée.',
-  projectsDescription: 'Une sélection de mes projets en cybersécurité, développement et support IT. Chaque projet représente un apprentissage concret.',
+  privacyPolicy:
+    "Vos données sont utilisées uniquement pour répondre à votre message. Aucune donnée n'est vendue ou partagée.",
+  projectsDescription:
+    'Une sélection de mes projets en cybersécurité, développement et support IT. Chaque projet représente un apprentissage concret.',
   experiencesDescription: 'Engagement étudiant, prestations de services numériques et expérience en infographie.',
-  certificationsDescription: 'Certifications Cisco Networking Academy validées dans le cadre de ma formation et de mon apprentissage continu.',
+  certificationsDescription:
+    'Certifications Cisco Networking Academy validées dans le cadre de ma formation et de mon apprentissage continu.',
   footer: {
     copyright: '© 2026 Dylan Igor Yao Mawuenyegan ADIGBLI. Tous droits réservés.',
     madeWith: 'Construit avec Next.js 15, Tailwind v4, Motion & passion pour la cybersécurité.',
@@ -660,15 +638,15 @@ export const navItems = [
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
-  return siteConfig.projects.find(p => p.slug === slug);
+  return siteConfig.projects.find((p) => p.slug === slug);
 }
 
 export function getFeaturedProjects(): Project[] {
-  return siteConfig.projects.filter(p => p.featured);
+  return siteConfig.projects.filter((p) => p.featured);
 }
 
 export function getProjectsByCategory(category: Project['category']): Project[] {
-  return siteConfig.projects.filter(p => p.category === category);
+  return siteConfig.projects.filter((p) => p.category === category);
 }
 
 export function getAllCategories(): (Project['category'] | 'all')[] {
@@ -676,5 +654,5 @@ export function getAllCategories(): (Project['category'] | 'all')[] {
 }
 
 export function getAllProjectSlugs(): string[] {
-  return siteConfig.projects.map(p => p.slug);
+  return siteConfig.projects.map((p) => p.slug);
 }

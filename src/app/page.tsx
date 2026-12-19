@@ -10,6 +10,9 @@ import { Langues } from '@/components/sections/Langues';
 import { Contact } from '@/components/sections/Contact';
 import { Navigation } from '@/components/layout/Navigation';
 import { Footer } from '@/components/layout/Footer';
+import { CustomCursor } from '@/components/effects/CustomCursor';
+import { SocSceneLazy } from '@/components/soc/SocSceneLazy';
+import { SocOverlay } from '@/components/soc/SocOverlay';
 
 export default function HomePage() {
   return (
@@ -18,7 +21,11 @@ export default function HomePage() {
         Aller au contenu principal
       </a>
       <Navigation />
-      <main id="main" className="min-h-screen">
+      {/* fond SOC rendu côté serveur : visible avant hydratation / sans JS */}
+      <div className="soc-backdrop" aria-hidden />
+      <SocSceneLazy />
+      <SocOverlay />
+      <main id="main" className="soc-root min-h-screen">
         <Hero />
         <About />
         <Skills />
@@ -31,6 +38,7 @@ export default function HomePage() {
         <Contact />
       </main>
       <Footer />
+      <CustomCursor />
     </>
   );
 }

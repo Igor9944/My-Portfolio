@@ -13,13 +13,17 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const buttonStyles = {
-  base: 'inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer',
+  base: 'group inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 cursor-pointer',
   variants: {
-    primary: 'bg-accent-primary text-text-inverse hover:bg-accent-primary/90 active:bg-accent-primary shadow-lg shadow-accent-primary/25 hover:shadow-accent-primary/40',
-    secondary: 'bg-bg-tertiary text-text-primary border border-border-color hover:bg-bg-card-hover hover:border-accent-primary/50',
-    outline: 'bg-transparent text-text-primary border-2 border-border-color hover:border-accent-primary hover:bg-accent-primary/10',
-    ghost: 'bg-transparent text-text-secondary hover:text-text-primary hover:bg-bg-tertiary',
-    danger: 'bg-red-600 text-white hover:bg-red-500 active:bg-red-700 shadow-lg shadow-red-600/25',
+    primary:
+      'bg-accent-primary text-text-inverse hover:bg-accent-primary/90 active:bg-accent-primary shadow-lg shadow-accent-primary/25 hover:shadow-accent-primary/45 hover:-translate-y-0.5',
+    secondary:
+      'bg-bg-tertiary text-text-primary border border-border-color hover:bg-bg-card-hover hover:border-accent-primary/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-primary/10',
+    outline:
+      'bg-transparent text-text-primary border-2 border-border-color hover:border-accent-primary hover:bg-accent-primary/10 hover:-translate-y-0.5 hover:shadow-[0_0_28px_-12px_var(--accent-primary)]',
+    ghost: 'bg-transparent text-text-secondary hover:text-text-primary hover:bg-bg-tertiary hover:-translate-y-0.5',
+    danger:
+      'bg-red-600 text-white hover:bg-red-500 active:bg-red-700 shadow-lg shadow-red-600/25 hover:-translate-y-0.5',
   },
   sizes: {
     sm: 'px-3 py-1.5 text-sm gap-1.5',
@@ -43,7 +47,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       children,
       ...props
     },
-    ref
+    ref,
   ) => {
     const isDisabled = disabled || loading;
 
@@ -55,7 +59,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           buttonStyles.variants[variant],
           buttonStyles.sizes[size],
           fullWidth && 'w-full',
-          className
+          className,
         )}
         disabled={isDisabled}
         aria-busy={loading}
@@ -69,14 +73,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             viewBox="0 0 24 24"
             aria-hidden="true"
           >
-            <circle
-              className="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              strokeWidth="4"
-            />
+            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path
               className="opacity-75"
               fill="currentColor"
@@ -84,12 +81,20 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             />
           </svg>
         )}
-        {!loading && leftIcon && <span aria-hidden="true">{leftIcon}</span>}
+        {!loading && leftIcon && (
+          <span className="inline-flex transition-transform duration-200 group-hover:scale-110" aria-hidden="true">
+            {leftIcon}
+          </span>
+        )}
         <span>{children}</span>
-        {!loading && rightIcon && <span aria-hidden="true">{rightIcon}</span>}
+        {!loading && rightIcon && (
+          <span className="inline-flex transition-transform duration-200 group-hover:scale-110" aria-hidden="true">
+            {rightIcon}
+          </span>
+        )}
       </button>
     );
-  }
+  },
 );
 
 Button.displayName = 'Button';

@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { Users, Award, Calendar, MapPin } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { SectionHeading } from '@/components/ui/reveal';
 import { siteConfig } from '@/lib/config';
 import { staggerContainer, staggerItem } from '@/lib/animations';
 
@@ -17,24 +18,17 @@ export function Engagement() {
       aria-labelledby="engagement-title"
     >
       <div className="mx-auto max-w-7xl">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Badge variant="outline" className="mb-4" size="lg">
-            <Users className="w-4 h-4 mr-2" aria-hidden="true" />
-            {subtitle}
-          </Badge>
-          <h2 id="engagement-title" className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            <span className="text-text-primary">{title}</span>
-          </h2>
-          <p className="text-lg text-text-secondary max-w-3xl mx-auto leading-relaxed">
-            {description}
-          </p>
-        </motion.div>
+        <SectionHeading
+          id="engagement-title"
+          badge={
+            <Badge variant="outline" size="lg">
+              <Users className="w-4 h-4 mr-2" aria-hidden="true" />
+              {subtitle}
+            </Badge>
+          }
+          title={title}
+          description={description}
+        />
 
         <motion.div
           initial="hidden"
@@ -45,7 +39,10 @@ export function Engagement() {
         >
           {items.map((item, index) => (
             <motion.div key={index} variants={staggerItem}>
-              <Card variant="glass" className="overflow-hidden hover:border-accent-primary/35 transition-all duration-300">
+              <Card
+                variant="glass"
+                className="overflow-hidden hover:border-accent-primary/35 transition-all duration-300"
+              >
                 <CardContent className="p-6 sm:p-8">
                   <div className="flex flex-col sm:flex-row items-start gap-5">
                     <div className="w-12 h-12 rounded-xl bg-accent-primary/10 border border-accent-primary/25 flex items-center justify-center shrink-0">
@@ -66,9 +63,7 @@ export function Engagement() {
                         </span>
                       </div>
                       <h3 className="text-xl font-bold text-text-primary mb-3">{item.organization}</h3>
-                      <p className="text-text-secondary leading-relaxed mb-5">
-                        {item.description}
-                      </p>
+                      <p className="text-text-secondary leading-relaxed mb-5">{item.description}</p>
                       <div className="space-y-2.5">
                         <h4 className="text-sm font-semibold text-text-primary flex items-center gap-2">
                           <Award className="w-4 h-4 text-accent-secondary" aria-hidden="true" />
@@ -77,7 +72,10 @@ export function Engagement() {
                         <ul className="space-y-2 text-sm text-text-secondary leading-relaxed" role="list">
                           {item.highlights.map((highlight, hIndex) => (
                             <li key={hIndex} className="flex items-start gap-3">
-                              <span className="w-1.5 h-1.5 rounded-full bg-accent-secondary shrink-0 mt-2" aria-hidden="true" />
+                              <span
+                                className="w-1.5 h-1.5 rounded-full bg-accent-secondary shrink-0 mt-2"
+                                aria-hidden="true"
+                              />
                               <span>{highlight}</span>
                             </li>
                           ))}
