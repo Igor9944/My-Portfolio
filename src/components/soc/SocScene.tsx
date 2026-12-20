@@ -10,6 +10,7 @@ import { SocParticles } from './SocParticles';
 import { SocProjectPanels } from './SocProjectPanels';
 import { SocCameraRig } from './SocCameraRig';
 import { SocProjector } from './SocProjector';
+import { SocPerfGuard } from './SocPerfGuard';
 import { socState, resetSocState, type SocQuality } from '@/lib/soc/soc-state';
 
 /**
@@ -81,7 +82,7 @@ export function SocScene() {
       {renderCanvas && (
         <div className="soc-canvas" aria-hidden>
           <Canvas
-            dpr={quality === 'high' ? [1, 1.75] : quality === 'medium' ? [1, 1.5] : 1}
+            dpr={quality === 'high' ? [1, 1.5] : quality === 'medium' ? [1, 1.35] : 1}
             camera={{ fov: 50, near: 0.1, far: 60, position: [0, 1.75, 12] }}
             gl={{
               antialias: quality === 'high',
@@ -103,6 +104,7 @@ export function SocScene() {
               <SocParticles quality={quality} />
               <SocCameraRig />
               <SocProjector />
+              <SocPerfGuard />
             </Suspense>
           </Canvas>
         </div>

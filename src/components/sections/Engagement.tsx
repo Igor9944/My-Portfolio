@@ -20,6 +20,7 @@ export function Engagement() {
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           id="engagement-title"
+          index="05"
           badge={
             <Badge variant="outline" size="lg">
               <Users className="w-4 h-4 mr-2" aria-hidden="true" />

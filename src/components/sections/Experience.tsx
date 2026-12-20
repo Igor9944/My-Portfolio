@@ -55,6 +55,7 @@ export function Experience() {
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           id="experience-title"
+          index="04"
           badge={
             <Badge variant="outline" size="lg">
               <Briefcase className="w-4 h-4 mr-2" aria-hidden="true" />

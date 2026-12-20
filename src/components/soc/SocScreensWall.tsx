@@ -13,7 +13,7 @@ import { boxGeo, matDarkMetal } from './shared';
 
 const TEX_W = 512;
 const TEX_H = 288;
-const REFRESH_MS = 125;
+const REFRESH_MS = 100;
 
 interface ScreenEntry {
   id: ScreenId;
@@ -55,10 +55,14 @@ function ScreenPlane({ entry }: { entry: ScreenEntry }) {
 
     const glow = glowRef.current;
     if (glow) {
-      const gm = glow.material as THREE.MeshBasicMaterial;
-      gm.opacity = 0.05 + boost * 0.5 + 0.02 * Math.sin(clock.elapsedTime * 2.4);
-      gm.color.set(boost > 0.02 ? '#7df9ff' : '#22d3ee');
-      glow.visible = gm.opacity > 0.02;
+      if (socState.perfLevel >= 2) {
+        glow.visible = false;
+      } else {
+        const gm = glow.material as THREE.MeshBasicMaterial;
+        gm.opacity = 0.05 + boost * 0.5 + 0.02 * Math.sin(clock.elapsedTime * 2.4);
+        gm.color.set(boost > 0.02 ? '#7df9ff' : '#22d3ee');
+        glow.visible = gm.opacity > 0.02;
+      }
     }
     const sm = screenRef.current?.material as THREE.MeshBasicMaterial | undefined;
     if (sm) {
@@ -103,29 +107,40 @@ function ScreenPlane({ entry }: { entry: ScreenEntry }) {
 
 export function SocScreensWall({ quality }: { quality: SocQuality }) {
   const entries = useMemo(() => buildScreens(quality), [quality]);
-  const lastDraw = useRef(0);
+  const nextAt = useRef<number[]>([]);
   const staticDrawn = useRef(false);
   const staticMode = useMemo(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     [],
   );
 
-  // Redraw centralisé ~8 Hz (pas par frame) — 1 draw statique en reduced-motion
+  // Redraw AMORTI : au plus UN écran redessiné par frame (temps frame stable),
+  // cadence ~10 Hz par écran échelonnée ; ralentie si perfLevel augmente.
   useFrame(({ clock }) => {
     if (staticMode && staticDrawn.current) return;
     const now = performance.now();
-    if (!staticMode && now - lastDraw.current < REFRESH_MS) return;
-    lastDraw.current = now;
+    const interval = REFRESH_MS * (1 + socState.perfLevel);
+    if (nextAt.current.length !== entries.length) {
+      // initialisation échelonnée (16 ms d'écart → un dessin par frame au démarrage)
+      nextAt.current = entries.map((_, i) => now + i * 16);
+    }
     const t = staticMode ? 9 : clock.elapsedTime;
     const boot = socBoot();
     if (staticMode) staticDrawn.current = true;
-    entries.forEach((entry, i) => {
+
+    let budget = staticMode ? entries.length : 1; //1 draw/frame (toutes en mode statique)
+    for (let i = 0; i < entries.length && budget > 0; i++) {
+      if (!staticMode && now < nextAt.current[i]) continue;
+      const entry = entries[i];
+      nextAt.current[i] = now + interval;
+      budget--;
+
       // allumage échelonné des écrans
       const screenBoot = Math.min(1, Math.max(0, boot * 2.4 - i * 0.3));
       if (screenBoot <= 0) {
         entry.mat.transparent = true;
         entry.mat.opacity = 0;
-        return;
+        continue;
       }
       entry.mat.transparent = screenBoot < 1;
       entry.mat.opacity = screenBoot;
@@ -136,7 +151,7 @@ export function SocScreensWall({ quality }: { quality: SocQuality }) {
       // dessin
       SCREEN_DRAWERS[entry.id]({ ctx: entry.ctx, w: TEX_W, h: TEX_H, t: t + i * 7 });
       entry.texture.needsUpdate = true;
-    });
+    }
   });
 
   useEffect(() => {

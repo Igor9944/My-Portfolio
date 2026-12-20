@@ -27,6 +27,7 @@ export function Langues() {
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           id="langues-title"
+          index="08"
           badge={
             <Badge variant="outline" size="lg">
               <Globe className="w-4 h-4 mr-2" aria-hidden="true" />

@@ -36,6 +36,11 @@ export function SocParticles({ quality }: { quality: SocQuality }) {
     if (count === 0) return;
     const pts = ref.current;
     if (!pts) return;
+    // coupées dès la première dégradation de performance
+    if (socState.perfLevel >= 1) {
+      pts.visible = false;
+      return;
+    }
     const boot = socBoot();
     pts.visible = boot > 0.05;
     (pts.material as THREE.PointsMaterial).opacity = 0.32 * boot;

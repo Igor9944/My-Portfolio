@@ -163,6 +163,7 @@ export function Contact() {
 
         <SectionHeading
           id="contact-title"
+          index="09"
           badge={
             <Badge variant="outline" size="lg">
               <Mail className="w-4 h-4 mr-2" aria-hidden="true" />

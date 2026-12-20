@@ -11,36 +11,25 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const badgeStyles = {
-  base: 'inline-flex items-center gap-1.5 font-medium rounded-full transition-colors',
+  base: 'inline-flex items-center gap-1.5 font-mono font-semibold uppercase tracking-[0.14em] rounded-md border transition-colors',
   variants: {
-    default: 'bg-bg-tertiary text-text-primary border border-border-color',
-    primary: 'bg-accent-primary text-text-inverse border border-accent-primary',
-    secondary: 'bg-accent-secondary text-text-inverse border border-accent-secondary',
-    success: 'bg-emerald-500 text-slate-950 border border-emerald-500',
-    warning: 'bg-amber-500 text-slate-950 border border-amber-500',
-    danger: 'bg-red-500 text-slate-950 border border-red-500',
-    outline: 'bg-transparent text-text-secondary border border-border-color',
+    default: 'bg-white/[0.05] text-text-secondary border-white/[0.1]',
+    primary: 'bg-accent-primary/15 text-accent-primary border-accent-primary/40',
+    secondary: 'bg-accent-secondary/15 text-accent-secondary border-accent-secondary/40',
+    success: 'bg-emerald-500/12 text-emerald-300 border-emerald-400/35',
+    warning: 'bg-amber-500/12 text-amber-300 border-amber-400/35',
+    danger: 'bg-red-500/14 text-red-300 border-red-400/40',
+    outline: 'bg-transparent text-text-secondary border-white/[0.14]',
   },
   sizes: {
-    sm: 'px-2 py-0.5 text-xs',
-    md: 'px-3 py-1 text-sm',
-    lg: 'px-4 py-1.5 text-base',
+    sm: 'px-2 py-0.5 text-[10px]',
+    md: 'px-2.5 py-1 text-[11px]',
+    lg: 'px-3.5 py-1.5 text-xs',
   },
 };
 
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
-  (
-    {
-      className,
-      variant = 'default',
-      size = 'md',
-      dot = false,
-      dotColor,
-      children,
-      ...props
-    },
-    ref
-  ) => {
+  ({ className, variant = 'default', size = 'md', dot = false, dotColor, children, ...props }, ref) => {
     return (
       <span
         ref={ref}
@@ -57,7 +46,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
         {children}
       </span>
     );
-  }
+  },
 );
 
 Badge.displayName = 'Badge';

@@ -183,10 +183,13 @@ interface SectionHeadingProps {
   description?: ReactNode;
   align?: 'center' | 'left';
   className?: string;
+  /** Index éditorial de la section (« 01 », « 02 »…) affiché en kicker mono */
+  index?: string;
 }
 
 /**
- * En-tête de section : badge → titre masqué → ligne qui se dessine → chapô.
+ * En-tête de section premium : kicker (index mono + badge) → titre
+ * display masqué → ligne qui se dessine → chapô resserré.
  * Chaque élément possède son propre décalage pour une révélation séquencée.
  */
 export function SectionHeading({
@@ -197,18 +200,29 @@ export function SectionHeading({
   description,
   align = 'center',
   className,
+  index,
 }: SectionHeadingProps) {
   const reduced = useReducedMotion();
   const centered = align === 'center';
 
-  const lineClass = centered ? 'w-24 sm:w-32 mx-auto mt-5 mb-6' : 'w-24 sm:w-32 mt-5 mb-6';
+  const lineClass = centered ? 'w-32 sm:w-44 mx-auto mt-5 mb-6' : 'w-32 sm:w-44 mt-5 mb-6';
 
   const gradientWords = 'bg-gradient-to-r from-accent-primary to-accent-secondary bg-clip-text text-transparent';
 
+  const kicker = (
+    <div className={cn('mb-4 flex flex-wrap items-center gap-3', centered && 'justify-center')}>
+      {index && <span className="section-index">{index}</span>}
+      {index && (
+        <span className="h-px w-10 bg-gradient-to-r from-accent-primary/70 to-transparent" aria-hidden="true" />
+      )}
+      <span className="inline-flex">{badge}</span>
+    </div>
+  );
+
   const titleContent = (() => {
     if (!highlight) return <MaskText text={title} delay={0.08} />;
-    const index = title.indexOf(highlight);
-    const before = index === -1 ? title : title.slice(0, index);
+    const idx = title.indexOf(highlight);
+    const before = idx === -1 ? title : title.slice(0, idx);
     return (
       <>
         {before.trim().length > 0 && (
@@ -226,8 +240,11 @@ export function SectionHeading({
   if (reduced) {
     return (
       <div className={cn('mb-14', centered ? 'text-center' : 'text-left', className)}>
-        <div className="inline-flex mb-4">{badge}</div>
-        <h2 id={id} className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-0 text-text-primary">
+        {kicker}
+        <h2
+          id={id}
+          className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] font-black tracking-tight mb-0 text-text-primary"
+        >
           {plainTitle}
         </h2>
         <div
@@ -238,7 +255,9 @@ export function SectionHeading({
           aria-hidden="true"
         />
         {description && (
-          <div className="text-lg text-text-secondary max-w-3xl leading-relaxed mx-auto">{description}</div>
+          <div className="text-base sm:text-lg text-text-secondary/90 max-w-2xl leading-relaxed mx-auto">
+            {description}
+          </div>
         )}
       </div>
     );
@@ -246,11 +265,14 @@ export function SectionHeading({
 
   return (
     <div className={cn('mb-14', centered ? 'text-center' : 'text-left', className)}>
-      <Reveal direction="up" delay={0} duration={0.5} amount={0.4} className="inline-flex mb-4">
-        {badge}
+      <Reveal direction="up" delay={0} duration={0.5} amount={0.4}>
+        {kicker}
       </Reveal>
 
-      <h2 id={id} className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-0 text-text-primary">
+      <h2
+        id={id}
+        className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] font-black tracking-tight mb-0 text-text-primary"
+      >
         {titleContent}
       </h2>
 
@@ -262,9 +284,9 @@ export function SectionHeading({
           delay={0.45}
           duration={0.6}
           amount={0.4}
-          className={cn('max-w-3xl', centered && 'mx-auto')}
+          className={cn('max-w-2xl', centered && 'mx-auto')}
         >
-          <div className="text-lg text-text-secondary leading-relaxed">{description}</div>
+          <div className="text-base sm:text-lg text-text-secondary/90 leading-relaxed">{description}</div>
         </Reveal>
       )}
     </div>

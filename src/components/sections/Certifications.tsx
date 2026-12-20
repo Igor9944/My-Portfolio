@@ -74,6 +74,7 @@ export function Certifications() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             id="certifications-title"
+            index="07"
             badge={
               <Badge variant="outline" size="lg">
                 <Award className="w-4 h-4 mr-2" aria-hidden="true" />
