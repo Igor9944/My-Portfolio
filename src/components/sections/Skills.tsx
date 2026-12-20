@@ -64,6 +64,7 @@ export function Skills() {
       <div className="mx-auto max-w-7xl relative z-10">
         <SectionHeading
           id="skills-title"
+          index="02"
           badge={
             <Badge variant="outline" size="lg">
               <Code className="w-4 h-4 mr-2" aria-hidden="true" />
@@ -104,7 +105,9 @@ export function Skills() {
                           <CategoryIcon className={cn('w-6 h-6', catStyle.iconClass)} aria-hidden="true" />
                         </div>
                         <div>
-                          <CardTitle className="text-xl font-display">{category.name}</CardTitle>
+                          <CardTitle className="font-display text-xl font-bold tracking-tight">
+                            {category.name}
+                          </CardTitle>
                           {category.description && (
                             <p className="text-sm text-text-secondary mt-0.5">{category.description}</p>
                           )}
@@ -127,7 +130,7 @@ export function Skills() {
                             delay={Math.min(skillIndex * 0.06, 0.3)}
                             duration={0.5}
                             amount={0.4}
-                            className="flex flex-col justify-between gap-2 p-3.5 rounded-lg bg-bg-tertiary/60 hover:bg-bg-tertiary border border-border-color/50 transition-all duration-300 hover:border-accent-primary/40 hover:shadow-[0_0_24px_-14px_var(--accent-primary)]"
+                            className="flex flex-col justify-between gap-2 rounded-md border border-white/[0.08] bg-white/[0.03] p-3.5 transition-all duration-300 hover:border-accent-primary/40 hover:bg-white/[0.06] hover:shadow-[0_0_24px_-14px_var(--accent-primary)]"
                           >
                             <div className="flex items-start justify-between gap-2">
                               <span className="font-medium text-text-primary leading-snug">{skill.name}</span>

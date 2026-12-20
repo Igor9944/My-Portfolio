@@ -27,11 +27,11 @@ const categoryLabels: Record<Project['category'] | 'all', string> = {
 const projectAccents: Record<string, string> = {
   'togo-shield': '#00d47e',
   'codealpha-sniffer': '#38bdf8',
+  'cybersafe-online': '#34d399',
+  'tradelink-saas': '#f59e0b',
   'tradevault-pro': '#8b5cf6',
-  'siem-lite': '#22d3ee',
-  'phish-scan': '#f59e0b',
-  'hardening-linux': '#34d399',
-  'awareness-campaign': '#f472b6',
+  prospectia: '#22d3ee',
+  'prospect-ia': '#f472b6',
 };
 
 const fallbackAccents = ['#00d47e', '#8b5cf6', '#38bdf8', '#f59e0b'];
@@ -59,6 +59,7 @@ export function Projects() {
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           id="projects-title"
+          index="03"
           badge={
             <Badge variant="outline" size="lg">
               <Code className="w-4 h-4 mr-2" aria-hidden="true" />
@@ -74,11 +75,7 @@ export function Projects() {
         />
 
         <Reveal direction="up" delay={0.15} amount={0.4} className="mb-10">
-          <div
-            className="flex flex-wrap items-center justify-center gap-2"
-            role="tablist"
-            aria-label="Filtrer les projets par catégorie"
-          >
+          <div className="seg-control" role="tablist" aria-label="Filtrer les projets par catégorie">
             {categories.map((category) => {
               const count =
                 category === 'all' ? projects.length : projects.filter((p) => p.category === category).length;
@@ -91,21 +88,11 @@ export function Projects() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setSelectedCategory(category)}
-                  className={cn(
-                    'inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border transition-all cursor-pointer',
-                    isActive
-                      ? 'bg-accent-primary text-text-inverse border-accent-primary shadow-md shadow-accent-primary/20'
-                      : 'bg-bg-card text-text-secondary border-border-color hover:border-accent-primary/40 hover:text-text-primary',
-                  )}
+                  className="seg-btn"
                 >
                   <span>{categoryLabels[category]}</span>
-                  <span
-                    className={cn(
-                      'text-xs px-1.5 py-0.5 rounded-full',
-                      isActive ? 'bg-black/15 text-text-inverse' : 'bg-bg-tertiary text-text-tertiary',
-                    )}
-                  >
-                    {count}
+                  <span className={cn('text-[10px] font-bold', isActive ? 'text-cyan-200' : 'opacity-60')}>
+                    {String(count).padStart(2, '0')}
                   </span>
                 </button>
               );
@@ -134,9 +121,10 @@ export function Projects() {
                   padding="none"
                   className="h-full overflow-hidden flex flex-col transition-all duration-300 group-hover:border-[color-mix(in_srgb,var(--project-accent)_45%,transparent)] group-hover:shadow-[0_20px_48px_-22px_var(--project-accent)]"
                 >
+                  <span className="accent-topline" aria-hidden="true" />
                   {project.screenshots[0] && (
                     <motion.div
-                      className="relative aspect-[16/9] overflow-hidden bg-bg-tertiary border-b border-border-color/60"
+                      className="relative aspect-[16/9] overflow-hidden bg-bg-tertiary border-b border-white/[0.08]"
                       initial={{ opacity: 0 }}
                       whileInView={{ opacity: 1 }}
                       viewport={{ once: true, amount: 0.3 }}
@@ -150,7 +138,17 @@ export function Projects() {
                           unoptimized
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
+                        <span
+                          className="absolute inset-0 bg-gradient-to-t from-[#0a0f14] via-[#0a0f14]/10 to-transparent opacity-85"
+                          aria-hidden="true"
+                        />
                       </Link>
+                      <span
+                        className="absolute top-3 right-3 rounded-md border border-white/15 bg-black/55 px-2 py-1 font-mono text-[10px] font-bold tracking-[0.18em] text-cyan-200/90"
+                        aria-hidden="true"
+                      >
+                        PRJ-{String(filteredProjects.indexOf(project) + 1).padStart(2, '0')}
+                      </span>
                     </motion.div>
                   )}
 
@@ -198,7 +196,7 @@ export function Projects() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-accent-primary transition-colors"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-text-secondary hover:text-accent-primary transition-colors"
                         >
                           <Github className="w-4 h-4" aria-hidden="true" />
                           <span>Code</span>
@@ -209,7 +207,7 @@ export function Projects() {
                           href={project.demoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-accent-secondary transition-colors"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-text-secondary hover:text-accent-secondary transition-colors"
                         >
                           <ExternalLink className="w-4 h-4" aria-hidden="true" />
                           <span>Démo</span>
@@ -218,7 +216,7 @@ export function Projects() {
                     </div>
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-primary hover:underline underline-offset-4 ml-auto"
+                      className="ml-auto inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-accent-primary hover:underline underline-offset-4"
                     >
                       <span>Détails</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />

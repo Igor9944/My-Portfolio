@@ -109,6 +109,7 @@ export function About() {
       <div className="mx-auto max-w-7xl relative">
         <SectionHeading
           id="about-title"
+          index="01"
           badge={
             <Badge variant="outline" size="lg">
               <Shield className="w-4 h-4 mr-2" aria-hidden="true" />À propos de moi
@@ -231,7 +232,7 @@ export function About() {
                     <div className={cn('w-10 h-10 rounded-xl border flex items-center justify-center mb-4', style.bg)}>
                       <Icon className={cn('w-5 h-5', style.color)} aria-hidden="true" />
                     </div>
-                    <div className="font-display text-3xl lg:text-4xl font-bold text-text-primary mb-1">
+                    <div className="font-display text-3xl lg:text-4xl font-black tracking-tight text-text-primary mb-1 tabular-nums">
                       {stat.value}
                     </div>
                     <div className="text-sm text-text-secondary">{stat.label}</div>

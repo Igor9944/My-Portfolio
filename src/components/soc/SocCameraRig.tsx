@@ -21,6 +21,7 @@ function smoothstep(t: number): number {
 
 export function SocCameraRig() {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
+  const size = useThree((s) => s.size);
   const currentLook = useRef(new THREE.Vector3(0, 2.1, -5.5));
   const fovRef = useRef(50);
 
@@ -39,7 +40,14 @@ export function SocCameraRig() {
       const u = smoothstep((p - a.p) / span);
       targetPos.set(a.w.x + (b.w.x - a.w.x) * u, a.w.y + (b.w.y - a.w.y) * u, a.w.z + (b.w.z - a.w.z) * u);
       targetLook.set(a.w.lx + (b.w.lx - a.w.lx) * u, a.w.ly + (b.w.ly - a.w.ly) * u, a.w.lz + (b.w.lz - a.w.lz) * u);
-      const targetFov = a.w.fov + (b.w.fov - a.w.fov) * u;
+      let targetFov = a.w.fov + (b.w.fov - a.w.fov) * u;
+
+      // responsive mobile/portrait : recadrage plus large pour garder
+      // la salle entière dans un viewport étroit (très soft, pas de coupure)
+      const aspect = size.width / Math.max(1, size.height);
+      if (aspect < 1.05) {
+        targetFov = Math.min(74, targetFov + (1.05 - aspect) * 24);
+      }
 
       // entrée cinématique : recul initial qui se résorbe (scène 1)
       const boot = socBoot();
@@ -49,12 +57,12 @@ export function SocCameraRig() {
         targetPos.y += (1 - bootEase) * 0.35;
       }
 
-      // parallaxe pointeur (desktop uniquement, légère)
+      // parallaxe pointeur (desktop uniquement, très douce)
       if (socState.pointerActive && !socState.reduced) {
-        targetPos.x += socState.pointerX * 0.55;
-        targetPos.y += socState.pointerY * 0.3;
-        targetLook.x += socState.pointerX * 0.9;
-        targetLook.y += socState.pointerY * 0.45;
+        targetPos.x += socState.pointerX * 0.4;
+        targetPos.y += socState.pointerY * 0.22;
+        targetLook.x += socState.pointerX * 0.68;
+        targetLook.y += socState.pointerY * 0.34;
       }
 
       // focus doux vers l'écran survolé
@@ -62,12 +70,12 @@ export function SocCameraRig() {
       if (hover) {
         const s = screenById(hover);
         tmpLook.set(s.world.x, s.world.y, -5.85);
-        targetLook.lerp(tmpLook, 0.45);
-        targetPos.x += (s.world.x - targetPos.x) * 0.12;
+        targetLook.lerp(tmpLook, 0.38);
+        targetPos.x += (s.world.x - targetPos.x) * 0.09;
       }
 
-      // inertie : suivi exponentiel, jamais saccadé
-      const k = 1 - Math.exp(-3.6 * dt);
+      // inertie douce : suivi exponentiel « très soft », jamais saccadé
+      const k = 1 - Math.exp(-2.5 * dt);
       camera.position.lerp(targetPos, k);
       currentLook.current.lerp(targetLook, k);
 

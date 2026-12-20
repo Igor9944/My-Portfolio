@@ -17,6 +17,7 @@ export function SocProjector() {
   const size = useThree((s) => s.size);
 
   useFrame(() => {
+    if (socState.quality === 'low') return; // mobile : pas de hotspots
     const els = socState.hotspotEls;
     if (els.length === 0) return;
     const w = size.width;

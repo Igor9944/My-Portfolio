@@ -81,7 +81,8 @@ function Panel({ def, index }: { def: PanelDef; index: number }) {
     () => new THREE.MeshBasicMaterial({ map: texture.tex, toneMapped: false, transparent: true, opacity: 0 }),
     [texture],
   );
-  const lastDraw = useRef(0);
+  // initialisation décalée par index → jamais7 dessins dans la même frame
+  const lastDraw = useRef(typeof performance !== 'undefined' ? performance.now() + index * 20 : 0);
   const activeRef = useRef(0);
 
   useEffect(

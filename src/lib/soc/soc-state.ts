@@ -51,6 +51,8 @@ export const socState = {
   activePanel: 0,
   /** Assombrissement scène (section expérience/certifications) 0..1 */
   dim: 0,
+  /** Dégradation progressive automatique si la cadence baisse (0 → 2) */
+  perfLevel: 0 as 0 | 1 | 2,
 };
 
 export function resetSocState(): void {
@@ -63,6 +65,7 @@ export function resetSocState(): void {
   socState.hotspotEls = [];
   socState.activePanel = 0;
   socState.dim = 0;
+  socState.perfLevel = 0;
   socState.pointerX = 0;
   socState.pointerY = 0;
   socState.pointerActive = false;

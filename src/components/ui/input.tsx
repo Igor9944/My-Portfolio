@@ -11,23 +11,11 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   rightIcon?: React.ReactNode;
 }
 
-const inputBaseStyles = 'w-full bg-bg-primary border border-border-color text-text-primary placeholder:text-text-secondary/50 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent-primary focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed';
+const inputBaseStyles =
+  'w-full bg-black/30 border border-white/[0.12] text-text-primary placeholder:text-text-secondary/40 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent-primary/45 focus:border-accent-primary/45 focus:bg-black/40 disabled:opacity-50 disabled:cursor-not-allowed';
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  (
-    {
-      className,
-      label,
-      error,
-      hint,
-      leftIcon,
-      rightIcon,
-      id,
-      type = 'text',
-      ...props
-    },
-    ref
-  ) => {
+  ({ className, label, error, hint, leftIcon, rightIcon, id, type = 'text', ...props }, ref) => {
     const inputId = id || label?.toLowerCase().replace(/\s+/g, '-');
     const errorId = error ? `${inputId}-error` : undefined;
     const hintId = hint ? `${inputId}-hint` : undefined;
@@ -35,10 +23,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label
-            htmlFor={inputId}
-            className="block text-sm font-medium text-text-primary mb-1.5"
-          >
+          <label htmlFor={inputId} className="block text-sm font-medium text-text-primary mb-1.5">
             {label}
           </label>
         )}
@@ -61,7 +46,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               rightIcon ? 'pr-10' : 'pr-4',
               'py-3',
               error && 'border-red-500 focus:ring-red-500',
-              className
+              className,
             )}
             aria-invalid={error ? 'true' : 'false'}
             aria-describedby={cn(errorId, hintId)}
@@ -82,7 +67,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               role="alert"
             >
               <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 10-2 0v6a1 1 0 102 0V5z" clipRule="evenodd" />
+                <path
+                  fillRule="evenodd"
+                  d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 10-2 0v6a1 1 0 102 0V5z"
+                  clipRule="evenodd"
+                />
               </svg>
               {error}
             </p>
@@ -95,7 +84,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 Input.displayName = 'Input';
@@ -107,17 +96,7 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 }
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  (
-    {
-      className,
-      label,
-      error,
-      hint,
-      id,
-      ...props
-    },
-    ref
-  ) => {
+  ({ className, label, error, hint, id, ...props }, ref) => {
     const textareaId = id || label?.toLowerCase().replace(/\s+/g, '-');
     const errorId = error ? `${textareaId}-error` : undefined;
     const hintId = hint ? `${textareaId}-hint` : undefined;
@@ -125,10 +104,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="w-full">
         {label && (
-          <label
-            htmlFor={textareaId}
-            className="block text-sm font-medium text-text-primary mb-1.5"
-          >
+          <label htmlFor={textareaId} className="block text-sm font-medium text-text-primary mb-1.5">
             {label}
           </label>
         )}
@@ -139,20 +115,20 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             inputBaseStyles,
             'p-4 resize-y min-h-[120px]',
             error && 'border-red-500 focus:ring-red-500',
-            className
+            className,
           )}
           aria-invalid={error ? 'true' : 'false'}
           aria-describedby={cn(errorId, hintId)}
           {...props}
         />
         {error && (
-          <p
-            id={errorId}
-            className="mt-1.5 text-sm text-red-400 flex items-center gap-1"
-            role="alert"
-          >
+          <p id={errorId} className="mt-1.5 text-sm text-red-400 flex items-center gap-1" role="alert">
             <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-              <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 10-2 0v6a1 1 0 102 0V5z" clipRule="evenodd" />
+              <path
+                fillRule="evenodd"
+                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 10-2 0v6a1 1 0 102 0V5z"
+                clipRule="evenodd"
+              />
             </svg>
             {error}
           </p>
@@ -164,7 +140,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 Textarea.displayName = 'Textarea';

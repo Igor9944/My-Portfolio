@@ -16,6 +16,7 @@ export function Formation() {
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           id="formation-title"
+          index="06"
           badge={
             <Badge variant="outline" size="lg">
               <GraduationCap className="w-4 h-4 mr-2" aria-hidden="true" />
