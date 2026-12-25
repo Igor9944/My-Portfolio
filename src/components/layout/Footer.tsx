@@ -97,7 +97,7 @@ export function Footer() {
                 'Analyse de logs',
                 'Sécurité réseau',
                 'Linux / Windows',
-                'Python / Bash',
+                'Python / Rust / Bash',
                 'Scapy / BPF / Nmap',
               ].map((label) => (
                 <Badge key={label} variant="outline" size="sm">

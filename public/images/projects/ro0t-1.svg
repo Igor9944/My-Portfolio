@@ -1,0 +1,42 @@
+<svg width="800" height="450" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f14"/>
+      <stop offset="100%" stop-color="#1b1410"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect x="44" y="38" width="712" height="374" rx="16" fill="#111820" stroke="#2d3a4d" stroke-width="1.5"/>
+  <rect x="44" y="38" width="712" height="42" rx="16" fill="#1a2330"/>
+  <circle cx="72" cy="59" r="5" fill="#ef4444"/>
+  <circle cx="90" cy="59" r="5" fill="#fbbf24"/>
+  <circle cx="108" cy="59" r="5" fill="#f97316"/>
+  <text x="400" y="64" font-family="monospace" font-size="13" fill="#94a3b8" text-anchor="middle">ro0t-cli · Security Console v0.1.6</text>
+  <text x="76" y="110" font-family="monospace" font-size="13" fill="#f97316">$ npm install -g ro0t-cli</text>
+  <text x="76" y="132" font-family="monospace" font-size="13" fill="#94a3b8">$ ro0t --version</text>
+  <text x="76" y="154" font-family="monospace" font-size="12" fill="#00d47e">ro0t-cli 0.1.6 · Rust · binaires Windows / Linux</text>
+  <rect x="76" y="172" width="398" height="210" rx="10" fill="#0a0f14" stroke="#2d3a4d"/>
+  <text x="94" y="198" font-family="monospace" font-size="12" fill="#f97316">$ ro0t console</text>
+  <text x="94" y="222" font-family="monospace" font-size="12" fill="#94a3b8">[console] 127.0.0.1 · jeton requis</text>
+  <text x="94" y="250" font-family="monospace" font-size="12" fill="#00d47e">✓ diagnostics système</text>
+  <text x="94" y="274" font-family="monospace" font-size="12" fill="#00d47e">✓ inventaire local passif</text>
+  <text x="94" y="298" font-family="monospace" font-size="12" fill="#00d47e">✓ scan limité au loopback</text>
+  <text x="94" y="322" font-family="monospace" font-size="12" fill="#94a3b8">✓ historique SQLite · rapports exportables</text>
+  <text x="94" y="358" font-family="monospace" font-size="11" fill="#fbbf24">scope : loopback uniquement · pas de scan LAN</text>
+  <rect x="494" y="172" width="222" height="210" rx="10" fill="#0a0f14" stroke="#2d3a4d"/>
+  <text x="512" y="198" font-family="monospace" font-size="12" fill="#f97316">CONSOLE — PHASE 1</text>
+  <line x1="512" y1="210" x2="698" y2="210" stroke="#2d3a4d"/>
+  <rect x="512" y="224" width="186" height="34" rx="8" fill="#111820" stroke="#2d3a4d"/>
+  <text x="526" y="245" font-family="monospace" font-size="11" fill="#e2eef8">Diagnostics</text>
+  <rect x="512" y="266" width="186" height="34" rx="8" fill="#111820" stroke="#2d3a4d"/>
+  <text x="526" y="287" font-family="monospace" font-size="11" fill="#e2eef8">Inventaire local</text>
+  <rect x="512" y="308" width="186" height="34" rx="8" fill="#111820" stroke="#2d3a4d"/>
+  <text x="526" y="329" font-family="monospace" font-size="11" fill="#e2eef8">Historique SQLite</text>
+  <text x="512" y="366" font-family="monospace" font-size="11" fill="#94a3b8">React · TypeScript · WebSocket</text>
+  <rect x="76" y="398" width="170" height="20" rx="10" fill="#f97316" fill-opacity="0.18"/>
+  <text x="161" y="412" font-family="monospace" font-size="11" fill="#fb923c" text-anchor="middle">Ro0t CLI v0.1.6 · npm</text>
+  <g>
+    <rect x="606" y="420" width="150" height="22" rx="11" fill="#0a0f14" fill-opacity="0.9" stroke="#64748b" stroke-width="1"/>
+    <text x="681" y="435" font-family="monospace" font-size="10" fill="#94a3b8" text-anchor="middle">ILLUSTRATION</text>
+  </g>
+</svg>

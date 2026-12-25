@@ -46,7 +46,7 @@ Toutes les variables sont optionnelles pour développer en local : le site fonct
 
 | Variable | Description | Défaut |
 | --- | --- | --- |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Email affiché sur le site (hero, contact, footer) | `igorrose2003@gmail.com` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Email affiché sur le site (hero, contact, footer) | `yao.adigbli@esgis.org` |
 | `CONTACT_EMAIL` | Destinataire des messages du formulaire | même valeur que `NEXT_PUBLIC_CONTACT_EMAIL` |
 | `NEXT_PUBLIC_SITE_URL` | URL canonique utilisée pour les métadonnées, le JSON-LD et le sitemap | `https://dylan-adigbli.dev` |
 | `RESEND_API_KEY` | Clé API Resend pour l’envoi réel des messages | — (formulaire en mode repli `mailto:`) |
@@ -115,4 +115,4 @@ Le formulaire envoie un `POST /api/contact` avec `{ name, email, subject, messag
 
 - GitHub : [github.com/Igor9944](https://github.com/Igor9944)
 - LinkedIn : [linkedin.com/in/dylan-adigbli](https://linkedin.com/in/dylan-adigbli)
-- Email : [igorrose2003@gmail.com](mailto:igorrose2003@gmail.com)
+- Email : [yao.adigbli@esgis.org](mailto:yao.adigbli@esgis.org)

@@ -184,7 +184,7 @@ export function Certifications() {
                 <Award className="w-8 h-8 text-accent-primary mx-auto mb-3" aria-hidden="true" />
                 <h3 className="text-lg font-semibold text-text-primary mb-2">Cisco Networking Academy</h3>
                 <p className="text-text-secondary text-sm leading-relaxed mb-4">
-                  Toutes ces certifications ont été obtenues via Cisco Networking Academy, référence mondiale en
+                  Les certificats ci-dessus ont été obtenus via Cisco Networking Academy, référence mondiale en
                   formation réseaux et cybersécurité.
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
@@ -197,6 +197,43 @@ export function Certifications() {
               </CardContent>
             </Card>
           </motion.div>
+
+          {siteConfig.linkedinCertifications.length > 0 && (
+            <motion.div
+              className="mt-8"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5 }}
+            >
+              <Card variant="bordered" className="max-w-4xl mx-auto">
+                <CardContent className="p-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-5">
+                    <div className="w-10 h-10 rounded-xl border border-accent-secondary/30 bg-accent-secondary/10 flex items-center justify-center shrink-0">
+                      <Shield className="w-5 h-5 text-accent-secondary" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-text-primary">
+                        Certifications &amp; parcours visibles sur LinkedIn
+                      </h3>
+                      <p className="text-text-secondary text-sm leading-relaxed">
+                        Parcours complémentaires en cybersécurité, réseaux, IA et développement — intitulés repris
+                        tels quels, sans date ni organisme émetteur lorsqu’ils ne sont pas confirmés.
+                      </p>
+                    </div>
+                  </div>
+                  <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5" role="list">
+                    {siteConfig.linkedinCertifications.map((title) => (
+                      <li key={title} className="flex items-start gap-2.5 text-sm text-text-secondary">
+                        <CheckCircle className="w-4 h-4 text-accent-secondary shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{title}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </motion.div>
+          )}
         </div>
       </section>
 

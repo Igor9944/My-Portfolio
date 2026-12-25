@@ -26,6 +26,7 @@ const categoryLabels: Record<Project['category'] | 'all', string> = {
 /** Identité chromatique propre à chaque projet (halo, bordure, trait lumineux). */
 const projectAccents: Record<string, string> = {
   'togo-shield': '#00d47e',
+  'ro0t-cli': '#f97316',
   'codealpha-sniffer': '#38bdf8',
   'cybersafe-online': '#34d399',
   'tradelink-saas': '#f59e0b',

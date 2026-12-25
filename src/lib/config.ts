@@ -2,13 +2,13 @@ import type { SiteConfig, SkillCategory, Project, Experience, Certification, Lan
 
 export type { Project, SkillCategory, Experience, Certification, Language, SiteConfig };
 
-const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'igorrose2003@gmail.com';
+const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'yao.adigbli@esgis.org';
 
 export const siteConfig: SiteConfig = {
   name: 'Dylan Igor Yao Mawuenyegan ADIGBLI',
   title: 'Stagiaire Cybersécurité · SOC / Blue Team · Support IT',
   description:
-    "Étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l'ESGIS-Togo (campus Adidogomé), et Lead UNIV-ACAN. Orienté défense des systèmes, analyse réseau, détection des menaces et support IT. Recherche un stage en SOC / Blue Team ou Support IT / Sécurité.",
+    "Étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l'ESGIS-Togo (campus Adidogomé), année 2026-2027 en cours, et Lead UNIV-ACAN. Orienté défense des systèmes, analyse réseau, détection du phishing et support IT. Développe des projets pratiques en Python, Rust et technologies web, notamment des outils d'analyse réseau et une plateforme de détection de contenus suspects. Recherche un stage en SOC / Blue Team ou Support IT / Sécurité.",
   email: contactEmail,
   phone1: '+228 71 31 85 99',
   phone2: '+228 79 77 40 10',
@@ -23,7 +23,7 @@ export const siteConfig: SiteConfig = {
     name: 'Dylan ADIGBLI',
     animatedTitles: ['Stagiaire Cybersécurité', 'SOC / Blue Team', 'Support IT'],
     description:
-      "Étudiant en Licence 3 Informatique à l'ESGIS-Togo et Lead UNIV-ACAN. J’oriente mon parcours vers la défense des systèmes, l’analyse réseau, la détection des menaces et le support IT.",
+      "Étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l'ESGIS-Togo (campus Adidogomé), année 2026-2027 en cours, et Lead UNIV-ACAN. J'oriente mon parcours vers la défense des systèmes, l'analyse réseau, la détection du phishing et le support IT.",
     avatar: '/images/dylan-adigbli.jpg',
     availability: 'available',
     ctaPrimary: { label: 'Découvrir mon parcours', href: '#about' },
@@ -34,13 +34,13 @@ export const siteConfig: SiteConfig = {
     title: 'À propos',
     subtitle: 'Mon parcours professionnel',
     description: [
-      "Étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l'ESGIS-Togo (campus Adidogomé), et Lead UNIV-ACAN. Mon parcours est orienté vers la défense des systèmes, l'analyse réseau, la détection des menaces et le support IT.",
-      'J’ai réalisé des projets en Python/FastAPI et Scapy, ainsi qu’en administration Linux/Windows. Je recherche un stage au sein d’une équipe SOC / Blue Team ou en Support IT / Sécurité.',
+      "Étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l'ESGIS-Togo (campus Adidogomé), année 2026-2027 en cours, et Lead UNIV-ACAN. Mon parcours est orienté vers la défense des systèmes, l'analyse réseau, la détection du phishing et le support IT.",
+      "Je développe des projets pratiques en Python, Rust et technologies web — outils d'analyse réseau, plateforme de détection de contenus suspects, applications web — ainsi que des projets d'administration Linux/Windows. Je recherche un stage au sein d'une équipe SOC / Blue Team ou en Support IT / Sécurité.",
       "En tant que Lead UNIV-ACAN, je contribue à la coordination des activités de l'Académie Numérique sur le campus et au partage de connaissances autour du numérique et de la cybersécurité.",
     ],
     stats: [
-      { label: 'Projets réalisés', value: '7' },
-      { label: 'Certifications Cisco', value: '5' },
+      { label: 'Projets réalisés', value: '8' },
+      { label: 'Certifications & parcours', value: '21' },
       { label: 'Domaines de compétence', value: '3' },
       { label: 'Langues parlées', value: '3' },
     ],
@@ -53,11 +53,12 @@ export const siteConfig: SiteConfig = {
       location: 'Lomé, Togo',
     },
     orientation:
-      'Je recherche un stage au sein d’une équipe SOC / Blue Team ou en Support IT / Sécurité, afin de contribuer à la défense des systèmes, à l’analyse réseau et à la détection des menaces.',
+      "Je recherche un stage au sein d'une équipe SOC / Blue Team ou en Support IT / Sécurité, avec un intérêt particulier pour la surveillance, l'analyse réseau, l'identification de contenus suspects, l'administration des environnements Linux/Windows et l'amélioration de la sécurité des systèmes.",
     motivations: [
       'Contribuer à la défense des systèmes d’information',
-      'Analyser le trafic réseau et détecter les menaces',
+      'Analyser le trafic réseau et identifier les contenus suspects',
       'Apporter un support IT utile aux utilisateurs',
+      'Administrer et sécuriser les environnements Linux/Windows',
       'Partager les connaissances autour du numérique et de la cybersécurité',
     ],
   },
@@ -72,12 +73,13 @@ export const siteConfig: SiteConfig = {
         name: 'Cybersécurité & SOC',
         icon: 'shield',
         color: 'var(--accent-primary)',
-        description: 'Analyse du trafic réseau, détection de phishing, Threat Intelligence et analyse de logs.',
+        description:
+          'Analyse du trafic réseau, capture de paquets, analyse de logs, détection de phishing, Threat Intelligence (VirusTotal, URLhaus), Nmap, Scapy, filtres BPF et notions de réponse aux incidents.',
         skills: [
           {
             name: 'Analyse du trafic réseau',
             level: 'pratique',
-            description: 'Scapy, filtres BPF et analyse de paquets',
+            description: 'Capture de paquets, Scapy et filtres BPF',
           },
           {
             name: 'Détection de phishing & Threat Intelligence',
@@ -95,6 +97,11 @@ export const siteConfig: SiteConfig = {
             description: 'Exploration et analyse réseau',
           },
           {
+            name: 'Wireshark & Wazuh',
+            level: 'notions',
+            description: 'Analyse de trafic et supervision de sécurité (notions)',
+          },
+          {
             name: 'Réponse aux incidents',
             level: 'notions',
             description: 'Premières étapes d’analyse et de traitement des incidents',
@@ -106,12 +113,17 @@ export const siteConfig: SiteConfig = {
         name: 'Réseaux, Systèmes & Support IT',
         icon: 'network',
         color: 'var(--accent-secondary)',
-        description: 'TCP/IP, administration Linux et Windows Server, et support utilisateur.',
+        description: 'TCP/IP, Linux (Kali, Ubuntu), Windows / Windows Server, PowerShell, Bash, SSH, Cisco Packet Tracer et support utilisateur.',
         skills: [
           {
             name: 'Administration Linux & Windows Server',
             level: 'pratique',
             description: 'Administration système et gestion des environnements',
+          },
+          {
+            name: 'Kali Linux, Ubuntu & VirtualBox',
+            level: 'pratique',
+            description: 'Environnements d’analyse et de test virtualisés',
           },
           {
             name: 'TCP/IP',
@@ -140,12 +152,17 @@ export const siteConfig: SiteConfig = {
         name: 'Développement & Données',
         icon: 'code',
         color: '#8b5cf6',
-        description: 'Développement applicatif, bases de données et outils de collaboration.',
+        description: 'Python (FastAPI, Scapy), Rust, JavaScript/TypeScript, React, Node.js, bases de données et outils de collaboration.',
         skills: [
           {
             name: 'Python, FastAPI & Scapy',
             level: 'pratique',
             description: 'Développement d’applications et analyse réseau',
+          },
+          {
+            name: 'Rust',
+            level: 'pratique',
+            description: 'Outil d’audit réseau Ro0t CLI et releases natives Windows/Linux',
           },
           {
             name: 'JavaScript & TypeScript',
@@ -198,7 +215,7 @@ export const siteConfig: SiteConfig = {
       statusLabel: 'En production',
       category: 'cybersecurity',
       githubUrl: 'https://github.com/Igor9944/TOGO-SHIELD',
-      demoUrl: 'https://togo-shield.vercel.app',
+      demoUrl: 'https://togo-shield-web.vercel.app',
       screenshots: ['/images/projects/togo-shield-1.svg'],
       featured: true,
       startDate: '2026',
@@ -223,6 +240,43 @@ export const siteConfig: SiteConfig = {
       ],
     },
     {
+      id: 'ro0t-cli',
+      slug: 'ro0t-cli',
+      name: 'Ro0t CLI / Ro0t Security Console',
+      shortDescription:
+        'Outil d’audit réseau en Rust distribué via npm et releases natives Windows/Linux, avec console web locale protégée par jeton.',
+      description:
+        "Ro0t CLI est un outil d’audit réseau développé en Rust, distribué via npm (ro0t-cli) et des releases natives Windows/Linux. La version documentée (v0.1.6) propose des diagnostics, un inventaire local passif, des scans limités au loopback, un historique SQLite et des rapports exportables ; la console web locale (Phase 1) est protégée par jeton. Les scans distants/LAN et l’IA dans la console ne sont pas présentés comme disponibles.",
+      objective:
+        'Fournir un outil d’audit réseau en Rust simple à installer (npm, binaires natifs) avec une console de supervision locale sécurisée.',
+      technologies: ['Rust', 'React', 'TypeScript', 'SQLite', 'WebSocket', 'npm', 'GitHub Actions'],
+      status: 'production',
+      statusLabel: 'v0.1.6 publié · Console Phase 1',
+      category: 'outils',
+      githubUrl: 'https://github.com/Igor9944/Ro0t_h4ck',
+      demoUrl: 'https://www.npmjs.com/package/ro0t-cli',
+      screenshots: ['/images/projects/ro0t-1.svg'],
+      featured: true,
+      startDate: '2026',
+      endDate: undefined,
+      highlights: [
+        'Outil d’audit réseau en Rust, distribué via npm et releases natives Windows/Linux',
+        'Diagnostics, inventaire local passif et scans limités au loopback',
+        'Historique SQLite et rapports exportables',
+        'Console web locale (Phase 1) protégée par jeton',
+      ],
+      challenges: [
+        'Publier des binaires natifs Windows/Linux via npm et GitHub Releases',
+        'Garder les scans limités au loopback et protéger la console par jeton',
+        'Documenter honnêtement les limites : pas de scans LAN, pas d’IA dans la console',
+      ],
+      learnings: [
+        'Développement système et réseau en Rust',
+        'Distribution npm et releases natives (Windows/Linux)',
+        'Conception d’une console locale React/TypeScript + SQLite',
+      ],
+    },
+    {
       id: 'codealpha-sniffer',
       slug: 'codealpha-sniffer',
       name: 'CodeAlpha Basic Network Sniffer',
@@ -234,7 +288,7 @@ export const siteConfig: SiteConfig = {
         'Pratiquer la capture et l’analyse de paquets réseau et isoler des flux avec des filtres BPF, dans un cadre éthique et autorisé.',
       technologies: ['Python', 'Scapy', 'IPv4', 'IPv6', 'ARP', 'TCP', 'UDP', 'ICMP', 'DNS', 'Filtres BPF'],
       status: 'production',
-      statusLabel: 'Terminé (GitHub)',
+      statusLabel: 'Projet réalisé',
       category: 'outils',
       githubUrl: 'https://github.com/Igor9944/CodeAlpha_BasicNetworkSniffer',
       demoUrl: undefined,
@@ -264,12 +318,12 @@ export const siteConfig: SiteConfig = {
       slug: 'cybersafe-online',
       name: 'CyberSafe Online',
       shortDescription:
-        'Plateforme SaaS citoyenne de lutte contre les fraudes numériques en Afrique de l’Ouest (T-Money, Moov Money au Togo).',
+        'Plateforme de sensibilisation et de prévention des fraudes numériques (T-Money, Moov Money), avec analyse de liens/QR et assistant IA envisagé.',
       description:
-        'CyberSafe Online est une plateforme SaaS citoyenne conçue pour sensibiliser et protéger les utilisateurs contre les fraudes et arnaques numériques en Afrique de l’Ouest, notamment au Togo (fraudes Mobile Money : T-Money et Moov Money). Développée en TypeScript sous licence MIT, elle combine contenus pédagogiques, outils d’analyse et parcours de protection pensés pour un public non technique.',
+        "CyberSafe Online est une plateforme de sensibilisation et de prévention des fraudes numériques en Afrique de l’Ouest, notamment les arnaques Mobile Money (T-Money et Moov Money) au Togo. Développée en TypeScript (React, TanStack) sous licence MIT, elle combine contenus pédagogiques et outils d’analyse pensés pour un public non technique ; l’analyse de liens/QR et un assistant IA (Gemini/Gemma, VirusTotal) sont envisagés.",
       objective:
         'Former et protéger les citoyens face aux fraudes Mobile Money et aux arnaques numériques, avec une interface simple et déployable.',
-      technologies: ['TypeScript', 'React', 'SaaS', 'Mobile Money Security', 'Sensibilisation', 'Vercel'],
+      technologies: ['TypeScript', 'React', 'TanStack', 'Gemini/Gemma', 'VirusTotal', 'Vercel'],
       status: 'development',
       statusLabel: 'En développement',
       category: 'awareness',
@@ -281,9 +335,9 @@ export const siteConfig: SiteConfig = {
       endDate: undefined,
       highlights: [
         'Lutte contre les fraudes Mobile Money (T-Money, Moov Money)',
+        'Analyse de liens/QR et assistant IA envisagés (Gemini/Gemma, VirusTotal)',
         'Parcours de sensibilisation pour utilisateurs non techniques',
-        'Plateforme SaaS déployée sur Vercel',
-        'Licence MIT et architecture TypeScript',
+        'Plateforme déployée sur Vercel',
       ],
       challenges: [
         'Rendre la cybersécurité accessible à un large public',
@@ -301,23 +355,12 @@ export const siteConfig: SiteConfig = {
       slug: 'tradelink-saas',
       name: 'TradeLink SaaS',
       shortDescription:
-        'Plateforme SaaS B2B V6.0 : commerce, import-export, logistique, comptabilité et collaboration, avec tests de sécurité.',
+        'Plateforme B2B multi-tenant : commerce, import-export, logistique, comptabilité et collaboration, avec tests de sécurité, de persistance et de gestion des acteurs.',
       description:
-        'TradeLink SaaS (V6.0) est une plateforme B2B couvrant le commerce, l’import-export, la gestion, la logistique, la comptabilité et la collaboration. Frontend React/Vite/TypeScript, backend Node (tsx), persistance Prisma avec PostgreSQL/PGlite et Redis, conteneurs Docker, monitoring Prometheus et i18n. La base de tests inclut des audits de sécurité, de persistance multi-tenant, d’authentification et d’acteurs (entreprises, utilisateurs).',
+        'TradeLink SaaS est une plateforme B2B multi-tenant couvrant le commerce, l’import-export, la logistique, la comptabilité et la collaboration. Frontend React/TypeScript, backend Node.js, persistance Prisma avec PostgreSQL et Redis, conteneurs Docker et monitoring Prometheus. La documentation du dépôt mentionne des tests de sécurité, de persistance multi-tenant et de gestion des acteurs (entreprises, utilisateurs).',
       objective:
         'Construire un SaaS B2B multi-tenant robuste, testé et observables, de la sécurité d’authentification à la persistance des données.',
-      technologies: [
-        'TypeScript',
-        'React',
-        'Vite',
-        'Node.js',
-        'Prisma',
-        'PostgreSQL',
-        'Redis',
-        'Docker',
-        'Prometheus',
-        'Vitest',
-      ],
+      technologies: ['React', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL', 'Redis', 'Docker', 'Prometheus'],
       status: 'development',
       statusLabel: 'En développement',
       category: 'développement',
@@ -328,10 +371,10 @@ export const siteConfig: SiteConfig = {
       startDate: '2026',
       endDate: undefined,
       highlights: [
-        'Modules commerce, import-export, logistique et comptabilité',
-        'Architecture multi-tenant avec Prisma et PostgreSQL',
-        'Suite de tests dédiée : audits sécurité, persistance, acteurs',
-        'Docker, Prometheus et gestion i18n',
+        'Modules commerce, import-export, logistique, comptabilité et collaboration',
+        'Architecture B2B multi-tenant avec Prisma, PostgreSQL et Redis',
+        'Documentation du dépôt mentionnant tests de sécurité, persistance et gestion des acteurs',
+        'Conteneurs Docker et monitoring Prometheus',
       ],
       challenges: [
         'Cohérence des données multi-tenant',
@@ -356,7 +399,7 @@ export const siteConfig: SiteConfig = {
         'Offrir un journal de trading complet et fiable, avec authentification, persistance des données et suivi de performance.',
       technologies: ['React 18', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'Supabase', 'PostgreSQL', 'Resend', 'Vercel'],
       status: 'production',
-      statusLabel: 'En production',
+      statusLabel: 'Projet déployé',
       category: 'développement',
       githubUrl: 'https://github.com/Igor9944/Tradevault',
       demoUrl: 'https://tradevault-silk.vercel.app',
@@ -386,12 +429,12 @@ export const siteConfig: SiteConfig = {
       slug: 'prospectia',
       name: 'PROSPECTiA',
       shortDescription:
-        'CRM de prospection commerciale (ProspectAI) : FastAPI + React, rôles Admin, Commercial et Manager.',
+        'CRM de prospection commerciale avec rôles Admin, Commercial et Manager, API documentée et frontend déployé sur GitHub Pages.',
       description:
-        'PROSPECTiA (ProspectAI) est un CRM de prospection commerciale construit avec FastAPI et React. Il gère les comptes et pipelines de prospection avec trois rôles (Admin, Commercial, Manager), des comptes de démonstration seedés, un frontend SPA déployé automatiquement sur GitHub Pages et une API documentée (Swagger /docs) déployée sur Render.',
+        'PROSPECTiA (ProspectAI) est un CRM de prospection commerciale construit avec FastAPI et React. Il gère les comptes et pipelines de prospection avec trois rôles (Admin, Commercial, Manager), des comptes de démonstration seedés, une persistance SQLite/PostgreSQL, un frontend SPA déployé automatiquement sur GitHub Pages et une API documentée (Swagger /docs) déployée sur Render.',
       objective:
         'Automatiser et structurer la prospection commerciale avec un CRM par rôles, simple à déployer et à démontrer.',
-      technologies: ['Python', 'FastAPI', 'React', 'Vite', 'SQLite', 'GitHub Pages', 'Render', 'OpenAPI'],
+      technologies: ['Python', 'FastAPI', 'React', 'Vite', 'SQLite', 'PostgreSQL', 'OpenAPI', 'GitHub Pages', 'Render'],
       status: 'development',
       statusLabel: 'En développement',
       category: 'développement',
@@ -459,9 +502,26 @@ export const siteConfig: SiteConfig = {
 
   experiences: [
     {
+      id: 'codealpha',
+      role: 'Stagiaire cybersécurité (programme étudiant)',
+      organization: 'CodeAlpha',
+      location: 'À distance',
+      startDate: '2026',
+      endDate: '2026',
+      current: false,
+      type: 'stage',
+      description:
+        'Stage étudiant en cybersécurité dans le cadre du programme CodeAlpha (2026, Task 1 — projet pédagogique) : développement d’un analyseur de paquets réseau en Python et Scapy. Capture et affichage de résumés IPv4, IPv6, ARP, TCP, UDP, ICMP et DNS, avec filtres BPF et limitation du nombre de paquets.',
+      highlights: [
+        'Analyseur de paquets réseau en Python et Scapy',
+        'Résumés IPv4, IPv6, ARP, TCP, UDP, ICMP et DNS',
+        'Filtres BPF et limitation du nombre de paquets',
+      ],
+    },
+    {
       id: 'lead-univ-acan',
       role: 'Lead UNIV-ACAN',
-      organization: 'UNIV-ACAN / Académie Numérique',
+      organization: 'UNIV-ACAN — Académie Numérique, campus ESGIS Adidogomé',
       location: 'Lomé, Togo',
       startDate: '2026',
       endDate: undefined,
@@ -476,7 +536,7 @@ export const siteConfig: SiteConfig = {
     },
     {
       id: 'independant',
-      role: 'Prestataire indépendant',
+      role: 'Prestataire de services numériques',
       organization: 'Indépendant',
       location: 'Lomé, Togo',
       startDate: undefined,
@@ -489,7 +549,7 @@ export const siteConfig: SiteConfig = {
     },
     {
       id: 'anpe-togo',
-      role: 'Infographiste Stagiaire',
+      role: 'Stagiaire en infographie',
       organization: 'ANPE-Togo',
       location: 'Lomé, Togo',
       startDate: '2025',
@@ -508,10 +568,11 @@ export const siteConfig: SiteConfig = {
     items: [
       {
         role: 'Lead UNIV-ACAN',
-        organization: 'UNIV-ACAN / Académie Numérique',
+        organization: 'UNIV-ACAN — Académie Numérique, campus ESGIS Adidogomé',
         location: 'Lomé, Togo',
         period: '2026 – En cours',
-        description: 'Représentation et coordination des activités de l’Académie Numérique sur le campus.',
+        description:
+          'Représentation et coordination des activités de l’Académie Numérique sur le campus ; animation de la communauté étudiante et partage de connaissances autour du numérique et de la cybersécurité.',
         highlights: ['Animation communautaire', 'Partage de connaissances autour du numérique et de la cybersécurité'],
       },
     ],
@@ -527,7 +588,8 @@ export const siteConfig: SiteConfig = {
         period: '2026-2027',
         location: 'Lomé, Togo',
         status: 'En cours',
-        description: 'Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique, en cours.',
+        description:
+          'Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique (2026-2027, en cours). Diplôme de fin de Licence non encore obtenu.',
       },
     ],
   },
@@ -583,6 +645,26 @@ export const siteConfig: SiteConfig = {
         "Apprentissage de la programmation Python : syntaxe, structures de données, fonctions, modules, gestion de fichiers et traitement d'erreurs.",
     },
   ],
+  // Parcours complémentaires visibles sur LinkedIn (intitulés repris du CV 2027).
+  // Dates et organismes émetteurs non renseignés lorsqu'ils ne sont pas confirmés.
+  linkedinCertifications: [
+    "Parcours professionnel d'analyste en cybersécurité et défense",
+    'Introduction to Penetration Testing',
+    'Introduction to Virtual Machines',
+    'Introduction to OSINT',
+    'Introduction to PowerShell',
+    'Introduction à la Cyber Security (HP)',
+    'Mental Health in Cybersecurity',
+    'CCNA: Introduction to Networks',
+    'Introduction to Modern AI : AI for Professionals (HP)',
+    'Prompt Like an Engineer : AI Power User Launchpad',
+    'Claude Academy: AI Fluency Framework and Foundations',
+    'Claude Academy: Introduction to Claude Cowork',
+    'La pensée critique à l’ère de l’IA : Planification stratégique à l’ère de l’IA',
+    'Digital Awareness : Apply AI: Update Your Resume',
+    'Réseautage professionnel pour l’évolution de carrière',
+    'Introduction to C# : guide d’orientation OPSWAT My OPSWAT Portal',
+  ],
   langues: [
     {
       name: 'Français',
@@ -616,9 +698,10 @@ export const siteConfig: SiteConfig = {
     "Vos données sont utilisées uniquement pour répondre à votre message. Aucune donnée n'est vendue ou partagée.",
   projectsDescription:
     'Une sélection de mes projets en cybersécurité, développement et support IT. Chaque projet représente un apprentissage concret.',
-  experiencesDescription: 'Engagement étudiant, prestations de services numériques et expérience en infographie.',
+  experiencesDescription:
+    'Stage cybersécurité (CodeAlpha), engagement étudiant, prestations de services numériques et expérience en infographie.',
   certificationsDescription:
-    'Certifications Cisco Networking Academy validées dans le cadre de ma formation et de mon apprentissage continu.',
+    'Certifications Cisco Networking Academy et parcours complémentaires visibles sur LinkedIn, dans le cadre de ma formation et de mon apprentissage continu.',
   footer: {
     copyright: '© 2026 Dylan Igor Yao Mawuenyegan ADIGBLI. Tous droits réservés.',
     madeWith: 'Construit avec Next.js 15, Tailwind v4, Motion & passion pour la cybersécurité.',

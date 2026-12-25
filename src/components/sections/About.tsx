@@ -74,7 +74,7 @@ const focusAreas = [
   {
     icon: Code2,
     title: 'Automatisation & Scripting',
-    description: 'Python, Bash, outils de sécurité personnalisés',
+    description: 'Python, Rust, Bash, outils de sécurité personnalisés',
     iconClass: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20',
   },
   {
@@ -86,7 +86,7 @@ const focusAreas = [
   {
     icon: BookOpen,
     title: 'Veille & Apprentissage Continu',
-    description: 'Certifications Cisco Networking Academy et Threat Intelligence',
+    description: 'Certifications Cisco Networking Academy, parcours LinkedIn et Threat Intelligence',
     iconClass: 'text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/20',
   },
   {

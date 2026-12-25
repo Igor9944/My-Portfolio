@@ -151,6 +151,7 @@ export interface SiteConfig {
     items: FormationItem[];
   };
   certifications: Certification[];
+  linkedinCertifications: string[];
   certificationsDescription?: string;
   langues: Language[];
   contact: {

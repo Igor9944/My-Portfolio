@@ -76,7 +76,7 @@ function updateDerived(): void {
     const rect = projectsEl.getBoundingClientRect();
     const vh = window.innerHeight;
     const prog = Math.min(1, Math.max(0, (vh * 0.8 - rect.top) / Math.max(1, rect.height * 0.85)));
-    socState.activePanel = Math.min(6, Math.floor(prog * 7));
+    socState.activePanel = Math.min(7, Math.floor(prog * 8));
   }
 
   // scène continue (0..7) : pilote le HUD et l'ambiance de la salle

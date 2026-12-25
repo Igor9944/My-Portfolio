@@ -19,13 +19,14 @@ interface PanelDef {
 }
 
 const PANELS: PanelDef[] = [
-  { name: 'TOGO-SHIELD', tag: 'Anti-phishing', accent: '#00d47e', y: 2.9, z: -4.6 },
-  { name: 'CodeAlpha Sniffer', tag: 'Réseau · Python', accent: '#38bdf8', y: 2.1, z: -3.4 },
-  { name: 'CyberSafe Online', tag: 'Anti-fraude', accent: '#34d399', y: 3.0, z: -2.0 },
-  { name: 'TradeLink SaaS', tag: 'B2B · SaaS', accent: '#f59e0b', y: 2.2, z: -0.6 },
-  { name: 'TradeVault PRO', tag: 'Trading · SaaS', accent: '#8b5cf6', y: 3.0, z: 0.8 },
-  { name: 'PROSPECTiA', tag: 'CRM · FastAPI', accent: '#22d3ee', y: 2.2, z: 2.2 },
-  { name: 'Prospect IA', tag: 'IA · Outreach', accent: '#f472b6', y: 3.0, z: 3.6 },
+  { name: 'TOGO-SHIELD', tag: 'Anti-phishing', accent: '#00d47e', y: 2.9, z: -4.8 },
+  { name: 'Ro0t CLI', tag: 'Rust · Audit réseau', accent: '#f97316', y: 2.1, z: -3.6 },
+  { name: 'CodeAlpha Sniffer', tag: 'Réseau · Python', accent: '#38bdf8', y: 3.0, z: -2.4 },
+  { name: 'CyberSafe Online', tag: 'Anti-fraude', accent: '#34d399', y: 2.2, z: -1.2 },
+  { name: 'TradeLink SaaS', tag: 'B2B · SaaS', accent: '#f59e0b', y: 3.0, z: 0.0 },
+  { name: 'TradeVault PRO', tag: 'Trading · SaaS', accent: '#8b5cf6', y: 2.2, z: 1.2 },
+  { name: 'PROSPECTiA', tag: 'CRM · FastAPI', accent: '#22d3ee', y: 3.0, z: 2.4 },
+  { name: 'Prospect IA', tag: 'IA · Outreach', accent: '#f472b6', y: 2.2, z: 3.6 },
 ];
 
 const TEX_W = 384;

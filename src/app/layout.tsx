@@ -31,7 +31,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://dylan-adigbli.dev';
 
 const siteTitle = 'Dylan Igor Yao Mawuenyegan ADIGBLI | Cybersécurité SOC / Blue Team | Support IT';
 const siteDescription =
-  "Étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l’ESGIS-Togo et Lead UNIV-ACAN. Recherche un stage en SOC / Blue Team ou Support IT / Sécurité.";
+  "Étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l’ESGIS-Togo (2026-2027) et Lead UNIV-ACAN. Orienté défense des systèmes, analyse réseau, détection du phishing et support IT. Recherche un stage en SOC / Blue Team ou Support IT / Sécurité.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -49,9 +49,13 @@ export const metadata: Metadata = {
     'détection de phishing',
     'Threat Intelligence',
     'Python',
+    'Rust',
     'Scapy',
     'FastAPI',
+    'Wireshark',
+    'Wazuh',
     'Cisco Packet Tracer',
+    'Ro0t CLI',
     'Dylan ADIGBLI',
     'ESGIS-Togo',
   ],
@@ -71,7 +75,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: 'Dylan ADIGBLI - Portfolio',
     title: siteTitle,
-    description: 'Portfolio de Dylan Igor Yao Mawuenyegan ADIGBLI, étudiant en Licence 3 Informatique à l’ESGIS-Togo et Lead UNIV-ACAN. Recherche un stage SOC / Blue Team ou Support IT / Sécurité.',
+    description: 'Portfolio de Dylan Igor Yao Mawuenyegan ADIGBLI, étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l’ESGIS-Togo (2026-2027) et Lead UNIV-ACAN. Recherche un stage SOC / Blue Team ou Support IT / Sécurité.',
     images: [
       {
         url: '/images/og-image.svg',
@@ -128,7 +132,7 @@ export default function RootLayout({
               sameAs: [
                 'https://github.com/Igor9944',
                 'https://linkedin.com/in/dylan-adigbli',
-                'mailto:igorrose2003@gmail.com',
+                'mailto:yao.adigbli@esgis.org',
               ],
               jobTitle: 'Stagiaire Cybersécurité · SOC / Blue Team · Support IT',
               worksFor: {
@@ -149,14 +153,18 @@ export default function RootLayout({
                 'Linux Administration',
                 'Windows Server Administration',
                 'Python',
+                'Rust',
                 'Scapy',
                 'FastAPI',
                 'PostgreSQL',
                 'Supabase',
                 'Bash',
                 'Nmap',
+                'Wireshark',
+                'Wazuh',
+                'SQLite',
               ],
-              description: 'Étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l’ESGIS-Togo, Lead UNIV-ACAN. À la recherche d’un stage en SOC / Blue Team ou Support IT / Sécurité.',
+              description: 'Étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l’ESGIS-Togo (2026-2027), Lead UNIV-ACAN. Orienté défense des systèmes, analyse réseau, détection du phishing et support IT. À la recherche d’un stage en SOC / Blue Team ou Support IT / Sécurité.',
             }),
           }}
         />
