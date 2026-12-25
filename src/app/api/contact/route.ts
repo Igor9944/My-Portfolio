@@ -138,7 +138,8 @@ export async function POST(request: NextRequest) {
     const safeMessage = escapeHtml(message);
 
     const resendApiKey = process.env.RESEND_API_KEY;
-    const contactEmail = process.env.CONTACT_EMAIL || siteConfig.email;
+    const contactEmail = process.env.CONTACT_TO_EMAIL || process.env.CONTACT_EMAIL || siteConfig.email;
+    const fromEmail = process.env.CONTACT_FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>';
 
     if (resendApiKey) {
       try {
@@ -149,7 +150,7 @@ export async function POST(request: NextRequest) {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            from: 'Portfolio Contact <onboarding@resend.dev>',
+            from: fromEmail,
             to: [contactEmail],
             subject: '[Portfolio] ' + subject,
             html: '\n              <!DOCTYPE html>\n              <html>\n                <head>\n                  <meta charset="utf-8">\n                  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n                </head>\n                <body style="font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, sans-serif; line-height: 1.6; color: #1a1a1a; max-width: 600px; margin: 0 auto; padding: 20px;">\n                  <div style="background: linear-gradient(135deg, #00d47e 0%, #00b8d4 100%); padding: 30px; border-radius: 12px 12px 0 0;">\n                    <h1 style="color: white; margin: 0; font-size: 24px;">Nouveau message du portfolio</h1>\n                  </div>\n                  <div style="background: #f8fafc; padding: 30px; border-radius: 0 0 12px 12px; border: 1px solid #e2e8f0; border-top: none;">\n                    <div style="margin-bottom: 20px;">\n                      <label style="display: block; font-weight: 600; color: #475569; margin-bottom: 4px;">Nom</label>\n                      <p style="margin: 0; color: #1a1a1a;">' + safeName + '</p>\n                    </div>\n                    <div style="margin-bottom: 20px;">\n                      <label style="display: block; font-weight: 600; color: #475569; margin-bottom: 4px;">Email</label>\n                      <p style="margin: 0; color: #1a1a1a;"><a href="mailto:' + safeEmail + '" style="color: #00a862; text-decoration: none;">' + safeEmail + '</a></p>\n                    </div>\n                    <div style="margin-bottom: 20px;">\n                      <label style="display: block; font-weight: 600; color: #475569; margin-bottom: 4px;">Sujet</label>\n                      <p style="margin: 0; color: #1a1a1a;">' + safeSubject + '</p>\n                    </div>\n                    <div>\n                      <label style="display: block; font-weight: 600; color: #475569; margin-bottom: 4px;">Message</label>\n                      <div style="background: white; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; white-space: pre-wrap; color: #1a1a1a;">' + safeMessage + '</div>\n                    </div>\n                    <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;">\n                    <p style="margin: 0; font-size: 12px; color: #64748b;">\n                      Ce message a été envoyé depuis le formulaire de contact du portfolio de Dylan ADIGBLI.\n                    </p>\n                  </div>\n                </body>\n              </html>\n            ',
