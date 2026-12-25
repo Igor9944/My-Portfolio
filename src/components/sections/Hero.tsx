@@ -12,7 +12,7 @@ import type { ScreenId } from '@/lib/soc/soc-screens';
 
 /**
  * Scène 1 — Entrée du SOC : panneau d'identité sur la salle 3D.
- * DYLAN ADIGBLI · CYBERSECURITY | SOC / BLUE TEAM | FULL STACK DEVELOPER
+ * DYLAN ADIGBLI · CYBERSECURITY | SOC / BLUE TEAM | SUPPORT IT
  * + intro courte + 2 CTA + accès direct aux 6 écrans (sans WebGL).
  */
 
@@ -81,17 +81,17 @@ export function Hero() {
 
             {/* identité */}
             <MaskText
-              text="DYLAN ADIGBLI"
+              text={siteConfig.hero.name.toUpperCase()}
               className="font-display text-5xl leading-[0.95] font-black tracking-tight text-foreground sm:text-6xl lg:text-7xl"
               delay={0.15}
               stagger={0.08}
               wordClassName="inline-block"
             />
 
-            {/* ligne SOC / BLUE TEAM / FULL STACK */}
+            {/* ligne SOC / BLUE TEAM / SUPPORT IT */}
             <Reveal direction="up" delay={0.5}>
               <p className="mt-4 font-mono text-xs font-semibold tracking-[0.22em] text-cyan-300/90 sm:text-sm">
-                CYBERSECURITY | SOC / BLUE TEAM | FULL STACK DEVELOPER
+                CYBERSECURITY | SOC / BLUE TEAM | SUPPORT IT
               </p>
             </Reveal>
 
@@ -117,7 +117,7 @@ export function Hero() {
                   className="inline-flex items-center justify-center gap-2.5 rounded-lg border-2 border-border-color px-7 py-3.5 text-lg font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-primary hover:bg-accent-primary/10 hover:shadow-[0_0_28px_-12px_var(--accent-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
                 >
                   <FileText className="h-4 w-4" aria-hidden />
-                  Consulter mon CV
+                  {siteConfig.hero.ctaSecondary.label}
                 </a>
               </div>
             </Reveal>

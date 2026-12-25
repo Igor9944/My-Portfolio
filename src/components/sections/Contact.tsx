@@ -291,6 +291,7 @@ export function Contact() {
                       <Input
                         id="name"
                         placeholder="Votre nom complet"
+                        autoComplete="name"
                         {...register('name')}
                         error={errors.name?.message}
                         leftIcon={<MessageSquare className="w-4 h-4" aria-hidden="true" />}
@@ -308,6 +309,7 @@ export function Contact() {
                         id="email"
                         type="email"
                         placeholder="votre@email.com"
+                        autoComplete="email"
                         {...register('email')}
                         error={errors.email?.message}
                         leftIcon={<Mail className="w-4 h-4" aria-hidden="true" />}
@@ -326,6 +328,7 @@ export function Contact() {
                     <Input
                       id="subject"
                       placeholder="Objet de votre message"
+                      autoComplete="off"
                       {...register('subject')}
                       error={errors.subject?.message}
                       leftIcon={<FileText className="w-4 h-4" aria-hidden="true" />}

@@ -27,10 +27,19 @@ const jetbrainsMono = JetBrains_Mono({
   preload: true,
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://dylan-adigbli.dev';
+
+const siteTitle = 'Dylan Igor Yao Mawuenyegan ADIGBLI | Cybersécurité SOC / Blue Team | Support IT';
+const siteDescription =
+  "Étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l’ESGIS-Togo et Lead UNIV-ACAN. Recherche un stage en SOC / Blue Team ou Support IT / Sécurité.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://dylan-adigbli.dev'),
-  title: 'Dylan Igor Yao Mawuenyegan ADIGBLI | Cybersécurité SOC / Blue Team | Support IT',
-  description: "Étudiant en Licence 3 Informatique, Réseaux et Télécommunications / Sécurité Informatique à l’ESGIS-Togo et Lead UNIV-ACAN. Recherche un stage en SOC / Blue Team ou Support IT / Sécurité.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: siteTitle,
+    template: '%s | Dylan ADIGBLI',
+  },
+  description: siteDescription,
   keywords: [
     'cybersécurité',
     'SOC',
@@ -59,9 +68,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
-    url: 'https://dylan-adigbli.dev',
+    url: siteUrl,
     siteName: 'Dylan ADIGBLI - Portfolio',
-    title: 'Dylan Igor Yao Mawuenyegan ADIGBLI | Cybersécurité SOC / Blue Team | Support IT',
+    title: siteTitle,
     description: 'Portfolio de Dylan Igor Yao Mawuenyegan ADIGBLI, étudiant en Licence 3 Informatique à l’ESGIS-Togo et Lead UNIV-ACAN. Recherche un stage SOC / Blue Team ou Support IT / Sécurité.',
     images: [
       {
@@ -85,10 +94,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0f14' },
-  ],
+  themeColor: '#0a0f14',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -102,20 +108,23 @@ export default function RootLayout({
   const fontVariables = `${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`;
 
   return (
-    <html lang="fr" className={`${fontVariables} scroll-smooth`} suppressHydrationWarning>
+    <html lang="fr" className={`${fontVariables} dark scroll-smooth`}>
       <head>
         <link rel="dns-prefetch" href="https://github.com" />
         <link rel="dns-prefetch" href="https://linkedin.com" />
+        <noscript>
+          {/* les primitives d'animation rendent leur état initial masqué côté serveur */}
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <script
           type="application/ld+json"
-          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'Person',
               name: 'Dylan ADIGBLI',
-              url: 'https://dylan-adigbli.dev',
-              image: 'https://dylan-adigbli.dev/images/dylan-adigbli.jpg',
+              url: siteUrl,
+              image: `${siteUrl}/images/dylan-adigbli.jpg`,
               sameAs: [
                 'https://github.com/Igor9944',
                 'https://linkedin.com/in/dylan-adigbli',

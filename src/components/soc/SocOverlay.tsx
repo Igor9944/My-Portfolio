@@ -170,7 +170,7 @@ export function SocOverlay() {
     <>
       <ScrollDriver />
       <PointerDriver />
-      <div className="soc-hotspot-layer" aria-label="Écrans interactifs du SOC">
+      <div className="soc-hotspot-layer" role="group" aria-label="Écrans interactifs du SOC">
         {SOC_SCREENS.map((s, i) => (
           <button
             key={s.id}

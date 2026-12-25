@@ -6,7 +6,6 @@ import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Menu, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { ThemeToggle } from './ThemeToggle';
 import { navItems } from '@/lib/config';
 import { cn, scrollToSection } from '@/lib/utils';
 import { useScrollProgress } from '@/hooks/useScrollReveal';
@@ -141,8 +140,6 @@ export function Navigation() {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <ThemeToggle />
-
               <Button
                 variant="primary"
                 size="sm"
@@ -280,14 +277,10 @@ function MobileMenu({
             </ul>
 
             <div className="mt-8 pt-6 border-t border-border-color">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-text-secondary">Thème d'affichage</span>
-                <ThemeToggle />
-              </div>
               <Button
                 variant="primary"
                 size="md"
-                className="mt-4 w-full"
+                className="w-full"
                 onClick={() => onNavClick('#contact')}
                 leftIcon={<Mail className="w-4 h-4" />}
               >

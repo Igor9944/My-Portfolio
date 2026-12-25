@@ -18,6 +18,8 @@
   --color-text-tertiary: var(--text-tertiary);
   --color-text-muted: var(--text-muted);
   --color-text-inverse: var(--text-inverse);
+  --color-foreground: var(--text-primary);
+  --color-muted-foreground: var(--text-secondary);
 
   --color-border-color: var(--border-color);
   --color-border-hover: var(--border-hover);
