@@ -33,7 +33,7 @@ export function Footer() {
               href="/"
               className="group inline-flex items-center gap-2 font-semibold text-xl text-text-primary mb-4"
             >
-              <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-accent-primary/15 border border-accent-primary/30 text-accent-primary font-mono text-sm font-bold transition-all duration-200 group-hover:border-accent-primary/60 group-hover:bg-accent-primary/20 group-hover:shadow-[0_0_20px_-6px_var(--accent-primary)]">
+              <span className="logo-mark flex items-center justify-center w-8 h-8 rounded-lg bg-accent-primary/15 border border-accent-primary/30 text-accent-primary font-mono text-sm font-bold transition-all duration-200 group-hover:border-accent-primary/60 group-hover:bg-accent-primary/20 group-hover:shadow-[0_0_20px_-6px_var(--accent-primary)] group-active:scale-95">
                 DA
               </span>
               <span className="font-display transition-colors group-hover:text-accent-primary">Dylan ADIGBLI</span>
@@ -49,7 +49,7 @@ export function Footer() {
                 className={cn(
                   'flex items-center justify-center w-10 h-10 rounded-lg border border-border-color bg-white/[0.02]',
                   'text-text-secondary hover:text-accent-primary hover:border-accent-primary/50 hover:-translate-y-0.5',
-                  'hover:shadow-[0_0_20px_-8px_var(--accent-primary)] transition-all duration-200'
+                  'hover:shadow-[0_0_20px_-8px_var(--accent-primary)] transition-all duration-200 active:scale-90'
                 )}
                 aria-label="GitHub"
               >
@@ -62,7 +62,7 @@ export function Footer() {
                 className={cn(
                   'flex items-center justify-center w-10 h-10 rounded-lg border border-border-color bg-white/[0.02]',
                   'text-text-secondary hover:text-accent-secondary hover:border-accent-secondary/50 hover:-translate-y-0.5',
-                  'hover:shadow-[0_0_20px_-8px_var(--accent-secondary)] transition-all duration-200'
+                  'hover:shadow-[0_0_20px_-8px_var(--accent-secondary)] transition-all duration-200 active:scale-90'
                 )}
                 aria-label="LinkedIn"
               >
@@ -73,7 +73,7 @@ export function Footer() {
                 className={cn(
                   'flex items-center justify-center w-10 h-10 rounded-lg border border-border-color bg-white/[0.02]',
                   'text-text-secondary hover:text-accent-primary hover:border-accent-primary/50 hover:-translate-y-0.5',
-                  'hover:shadow-[0_0_20px_-8px_var(--accent-primary)] transition-all duration-200'
+                  'hover:shadow-[0_0_20px_-8px_var(--accent-primary)] transition-all duration-200 active:scale-90'
                 )}
                 aria-label="Email"
               >

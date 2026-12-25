@@ -124,7 +124,7 @@ export function Certifications() {
                               alt={`${cert.name} - Certificat`}
                               fill
                               unoptimized
-                              className="object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.04]"
+                              className="logo-media object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.04]"
                             />
                           </div>
                         ) : (
@@ -218,7 +218,7 @@ export function Certifications() {
               <Card variant="bordered" className="max-w-5xl mx-auto">
                 <CardContent className="p-4 sm:p-5">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
-                    <div className="w-9 h-9 rounded-lg border border-accent-secondary/30 bg-accent-secondary/10 flex items-center justify-center shrink-0">
+                    <div className="card-icon w-9 h-9 rounded-lg border border-accent-secondary/30 bg-accent-secondary/10 flex items-center justify-center shrink-0">
                       <Shield className="w-4 h-4 text-accent-secondary" aria-hidden="true" />
                     </div>
                     <div>

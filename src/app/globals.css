@@ -968,16 +968,148 @@
 
 .reactive-card:hover .card-icon,
 .reactive-card:focus-within .card-icon {
+  animation: none;
   transform: translateY(-2px) rotate(-6deg) scale(1.08);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reactive-card .card-icon {
-    transition: none;
-  }
+/* ═══════════════════════════════════════════════════════════
+   MOTION ICÔNES & LOGOS — vivante sans survol (mobile/tactile)
+   et conservée en prefers-reduced-motion
+   ═══════════════════════════════════════════════════════════ */
 
-  .reactive-card:hover .card-icon,
-  .reactive-card:focus-within .card-icon {
-    transform: none;
+/* Logo DA : lueur qui respire + reflet qui balaie le monogramme */
+.logo-mark {
+  position: relative;
+  overflow: hidden;
+  animation: logo-glow 3.8s ease-in-out infinite;
+}
+
+.logo-mark::after {
+  content: '';
+  position: absolute;
+  inset: -35% -65%;
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.45) 50%, transparent 58%);
+  transform: translateX(-130%);
+  animation: logo-sheen 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes logo-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent-primary) 28%, transparent));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent-primary) 72%, transparent));
+  }
+}
+
+@keyframes logo-sheen {
+  0%,
+  62% {
+    transform: translateX(-130%);
+  }
+  86%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* Icônes de cartes : petite danse périodique, sans nécessiter de survol */
+div.card-icon,
+span.card-icon {
+  animation: icon-idle 5.6s ease-in-out infinite;
+}
+
+@keyframes icon-idle {
+  0%,
+  58%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  66% {
+    transform: translateY(-2px) rotate(-5deg) scale(1.04);
+  }
+  74% {
+    transform: translateY(0) rotate(3deg);
+  }
+  82% {
+    transform: translateY(-1px) rotate(-2deg);
+  }
+  90% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* Décalage des icônes dans les grilles et listes */
+.grid > :nth-child(2) .card-icon,
+.space-y-4 > :nth-child(2) .card-icon,
+.space-y-5 > :nth-child(2) .card-icon,
+.space-y-8 > :nth-child(2) .card-icon {
+  animation-delay: -1.2s;
+}
+
+.grid > :nth-child(3) .card-icon,
+.space-y-4 > :nth-child(3) .card-icon,
+.space-y-5 > :nth-child(3) .card-icon,
+.space-y-8 > :nth-child(3) .card-icon {
+  animation-delay: -2.4s;
+}
+
+.grid > :nth-child(4) .card-icon,
+.space-y-4 > :nth-child(4) .card-icon,
+.space-y-5 > :nth-child(4) .card-icon,
+.space-y-8 > :nth-child(4) .card-icon {
+  animation-delay: -3.6s;
+}
+
+/* Réaction au toucher : les icônes rebondissent aussi au tap */
+@media (hover: none) {
+  .reactive-card:active .card-icon {
+    animation: none;
+    transform: translateY(-2px) rotate(-6deg) scale(1.1);
+  }
+}
+
+/* Aperçus projets & logos certifications : respiration lente */
+.logo-media {
+  animation: media-breathe 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes media-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+/* En mode « réduire les animations », la règle globale de @layer base coupe
+   tout mouvement : on réautorise explicitement la petite vie des icônes et logos. */
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    .logo-mark {
+      animation-duration: 4.8s !important;
+      animation-iteration-count: infinite !important;
+    }
+
+    .logo-mark::after {
+      animation-duration: 6.5s !important;
+      animation-iteration-count: infinite !important;
+    }
+
+    div.card-icon,
+    span.card-icon {
+      animation-duration: 7.5s !important;
+      animation-iteration-count: infinite !important;
+    }
+
+    .logo-media {
+      animation-duration: 12s !important;
+      animation-iteration-count: infinite !important;
+    }
   }
 }

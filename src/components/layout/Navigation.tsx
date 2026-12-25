@@ -104,7 +104,7 @@ export function Navigation() {
               }}
               className="group flex items-center gap-2 font-semibold text-lg text-text-primary shrink-0"
             >
-              <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-accent-primary/15 border border-accent-primary/30 text-accent-primary font-mono text-sm font-bold transition-all duration-200 group-hover:border-accent-primary/60 group-hover:bg-accent-primary/20 group-hover:shadow-[0_0_20px_-6px_var(--accent-primary)]">
+              <span className="logo-mark flex items-center justify-center w-8 h-8 rounded-lg bg-accent-primary/15 border border-accent-primary/30 text-accent-primary font-mono text-sm font-bold transition-all duration-200 group-hover:border-accent-primary/60 group-hover:bg-accent-primary/20 group-hover:shadow-[0_0_20px_-6px_var(--accent-primary)] group-active:scale-95">
                 DA
               </span>
               <span className="hidden sm:inline xl:inline lg:hidden font-display tracking-tight whitespace-nowrap transition-colors group-hover:text-accent-primary">
@@ -249,7 +249,9 @@ function MobileMenu({
         <div className="flex h-full flex-col">
           <div className="flex h-16 items-center justify-between px-4 border-b border-border-color">
             <span className="flex items-center gap-2 font-display font-semibold text-text-primary">
-              <span className="h-px w-5 bg-accent-primary" aria-hidden="true" />
+              <span className="logo-mark flex h-7 w-7 items-center justify-center rounded-md border border-accent-primary/30 bg-accent-primary/15 font-mono text-[11px] font-bold text-accent-primary">
+                DA
+              </span>
               Navigation
             </span>
             <Button
@@ -320,7 +322,7 @@ function MobileMenu({
                     target={href.startsWith('http') ? '_blank' : undefined}
                     rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                     aria-label={label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.12] text-text-secondary transition-all duration-200 hover:border-accent-primary/50 hover:text-accent-primary hover:shadow-[0_0_18px_-8px_var(--accent-primary)]"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.12] text-text-secondary transition-all duration-200 hover:border-accent-primary/50 hover:text-accent-primary hover:shadow-[0_0_18px_-8px_var(--accent-primary)] active:scale-90"
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </a>

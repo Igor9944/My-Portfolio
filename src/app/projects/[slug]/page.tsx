@@ -143,7 +143,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="animate-fade-in mb-10">
               <div className="flex flex-wrap items-center gap-3 mb-4">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-accent-primary/25 bg-accent-primary/10">
+                <span className="card-icon flex h-9 w-9 items-center justify-center rounded-lg border border-accent-primary/25 bg-accent-primary/10">
                   <ProjectIcon category={project.category} />
                 </span>
                 <Badge variant="outline" size="sm">
@@ -170,14 +170,14 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                       alt={`Aperçu de ${project.name}`}
                       fill
                       unoptimized
-                      className="object-cover"
+                      className="logo-media object-cover"
                     />
                   </div>
                 )}
 
                 <section aria-labelledby="objectif-title" className="space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-accent-primary/10 border border-accent-primary/20 flex items-center justify-center shrink-0">
+                    <div className="card-icon w-10 h-10 rounded-lg bg-accent-primary/10 border border-accent-primary/20 flex items-center justify-center shrink-0">
                       <Lightbulb className="w-5 h-5 text-accent-primary" aria-hidden="true" />
                     </div>
                     <h2 id="objectif-title" className="text-2xl font-display font-bold text-text-primary">
@@ -194,7 +194,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
                 <section aria-labelledby="stack-title" className="space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-accent-primary/10 border border-accent-primary/20 flex items-center justify-center shrink-0">
+                    <div className="card-icon w-10 h-10 rounded-lg bg-accent-primary/10 border border-accent-primary/20 flex items-center justify-center shrink-0">
                       <Code2 className="w-5 h-5 text-accent-primary" aria-hidden="true" />
                     </div>
                     <h2 id="stack-title" className="text-2xl font-display font-bold text-text-primary">
@@ -215,7 +215,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                     <Separator />
                     <section aria-labelledby="highlights-title" className="space-y-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-accent-primary/10 border border-accent-primary/20 flex items-center justify-center shrink-0">
+                        <div className="card-icon w-10 h-10 rounded-lg bg-accent-primary/10 border border-accent-primary/20 flex items-center justify-center shrink-0">
                           <CheckCircle className="w-5 h-5 text-accent-primary" aria-hidden="true" />
                         </div>
                         <h2 id="highlights-title" className="text-2xl font-display font-bold text-text-primary">
@@ -239,7 +239,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                     <Separator />
                     <section aria-labelledby="challenges-title" className="space-y-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
+                        <div className="card-icon w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
                           <AlertTriangle className="w-5 h-5 text-amber-500 dark:text-amber-400" aria-hidden="true" />
                         </div>
                         <h2 id="challenges-title" className="text-2xl font-display font-bold text-text-primary">
@@ -263,7 +263,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                     <Separator />
                     <section aria-labelledby="learnings-title" className="space-y-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                        <div className="card-icon w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
                           <Brain className="w-5 h-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                         </div>
                         <h2 id="learnings-title" className="text-2xl font-display font-bold text-text-primary">

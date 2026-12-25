@@ -146,7 +146,7 @@ export function Projects({ showHeading = true }: { showHeading?: boolean } = {})
                           alt={`Aperçu du projet ${project.name}`}
                           fill
                           unoptimized
-                          className="object-cover transition-transform duration-500 group-hover/img:scale-105"
+                          className="logo-media object-cover transition-transform duration-500 group-hover/img:scale-105"
                         />
                         <span
                           className="absolute inset-0 bg-gradient-to-t from-[#0a0f14] via-[#0a0f14]/10 to-transparent opacity-85"

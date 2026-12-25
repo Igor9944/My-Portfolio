@@ -21,7 +21,7 @@ function ConsoleButton({ id, label }: { id: ScreenId; label: string }) {
     <button
       type="button"
       onClick={() => socState.openScreen?.(id)}
-      className="rounded-full border border-cyan-400/25 bg-cyan-400/5 px-3 py-1.5 font-mono text-[11px] text-cyan-200/90 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-300/60 hover:bg-cyan-400/15 hover:text-cyan-100 hover:shadow-[0_0_18px_-8px_rgba(34,211,238,0.9)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+      className="rounded-full border border-cyan-400/25 bg-cyan-400/5 px-3 py-1.5 font-mono text-[11px] text-cyan-200/90 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-300/60 hover:bg-cyan-400/15 hover:text-cyan-100 hover:shadow-[0_0_18px_-8px_rgba(34,211,238,0.9)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 active:scale-95"
     >
       {label}
     </button>
@@ -169,7 +169,7 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="rounded-full border border-white/15 bg-white/[0.02] p-2.5 text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                  className="rounded-full border border-white/15 bg-white/[0.02] p-2.5 text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 active:scale-95"
                 >
                   <Github className="h-5 w-5" aria-hidden />
                 </a>
@@ -178,14 +178,14 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="rounded-full border border-white/15 bg-white/[0.02] p-2.5 text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                  className="rounded-full border border-white/15 bg-white/[0.02] p-2.5 text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 active:scale-95"
                 >
                   <Linkedin className="h-5 w-5" aria-hidden />
                 </a>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
                   aria-label="Email"
-                  className="rounded-full border border-white/15 bg-white/[0.02] p-2.5 text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                  className="rounded-full border border-white/15 bg-white/[0.02] p-2.5 text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 active:scale-95"
                 >
                   <Mail className="h-5 w-5" aria-hidden />
                 </a>

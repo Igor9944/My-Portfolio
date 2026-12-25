@@ -82,13 +82,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           </svg>
         )}
         {!loading && leftIcon && (
-          <span className="inline-flex transition-transform duration-200 group-hover:scale-110" aria-hidden="true">
+          <span className="inline-flex transition-transform duration-200 group-hover:scale-110 group-active:scale-90" aria-hidden="true">
             {leftIcon}
           </span>
         )}
         <span>{children}</span>
         {!loading && rightIcon && (
-          <span className="inline-flex transition-transform duration-200 group-hover:scale-110" aria-hidden="true">
+          <span className="inline-flex transition-transform duration-200 group-hover:scale-110 group-active:scale-90" aria-hidden="true">
             {rightIcon}
           </span>
         )}
