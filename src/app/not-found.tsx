@@ -40,14 +40,14 @@ export default function NotFound() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-primary px-6 py-3 text-sm font-semibold text-text-inverse transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_28px_-10px_var(--accent-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-[color-mix(in_srgb,var(--accent-primary)_88%,white)] to-accent-primary px-6 py-3 text-sm font-semibold text-text-inverse shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_28px_-12px_var(--accent-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden />
               Retour à l’accueil
             </Link>
             <Link
               href="/projects"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-border-color px-6 py-3 text-sm font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-primary hover:bg-accent-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-border-color bg-white/[0.02] px-6 py-3 text-sm font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-primary hover:bg-accent-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
             >
               <FolderKanban className="h-4 w-4" aria-hidden />
               Voir les projets

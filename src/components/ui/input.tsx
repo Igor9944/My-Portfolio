@@ -12,7 +12,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 const inputBaseStyles =
-  'w-full bg-black/30 border border-white/[0.12] text-text-primary placeholder:text-text-secondary/40 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent-primary/45 focus:border-accent-primary/45 focus:bg-black/40 disabled:opacity-50 disabled:cursor-not-allowed';
+  'w-full bg-black/35 border border-white/[0.12] text-text-primary placeholder:text-text-secondary/40 rounded-lg shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)] transition-all duration-200 hover:border-white/[0.2] focus:outline-none focus:ring-2 focus:ring-accent-primary/45 focus:border-accent-primary/55 focus:bg-black/45 disabled:opacity-50 disabled:cursor-not-allowed';
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, label, error, hint, leftIcon, rightIcon, id, type = 'text', ...props }, ref) => {

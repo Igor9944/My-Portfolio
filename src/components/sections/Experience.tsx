@@ -53,7 +53,7 @@ export function Experience() {
   });
 
   return (
-    <section id="experience" className="py-20 lg:py-32 px-4 sm:px-6 lg:px-8" aria-labelledby="experience-title">
+    <section id="experience" className="overflow-x-clip py-20 lg:py-32 px-4 sm:px-6 lg:px-8" aria-labelledby="experience-title">
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           id="experience-title"

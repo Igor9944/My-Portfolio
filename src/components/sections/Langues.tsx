@@ -51,7 +51,7 @@ export function Langues() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
           variants={staggerContainer}
-          className="grid sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto"
+          className="grid sm:grid-cols-3 gap-4 max-w-4xl mx-auto"
         >
           {langues.map((lang) => (
             <motion.div
@@ -63,13 +63,25 @@ export function Langues() {
               <ReactiveCard intensity={6}>
                 <Card variant="glass" className="h-full">
                   <CardContent className="p-5 text-center flex flex-col items-center">
-                    <div className="card-icon w-11 h-11 rounded-full flex items-center justify-center mb-3 bg-accent-primary/10 border border-accent-primary/25">
-                      <Globe className="w-5 h-5 text-accent-primary" aria-hidden="true" />
+                    <div
+                      className="card-icon w-11 h-11 rounded-full flex items-center justify-center mb-3 border"
+                      style={{
+                        color: 'var(--project-accent)',
+                        backgroundColor: 'color-mix(in srgb, var(--project-accent) 12%, transparent)',
+                        borderColor: 'color-mix(in srgb, var(--project-accent) 30%, transparent)',
+                      }}
+                    >
+                      <Globe className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <h3 className="text-base font-bold text-text-primary mb-1.5">{lang.name}</h3>
+                    <h3 className="font-display text-base font-bold tracking-tight text-text-primary mb-2">
+                      {lang.name}
+                    </h3>
                     <Badge
                       variant="outline"
-                      className={cn(levelStyles[lang.level] || 'border-border-color text-text-secondary')}
+                      className={cn(
+                        'whitespace-nowrap tracking-[0.1em]',
+                        levelStyles[lang.level] || 'border-border-color text-text-secondary',
+                      )}
                       size="sm"
                     >
                       {lang.level}

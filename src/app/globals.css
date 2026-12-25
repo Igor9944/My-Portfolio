@@ -183,6 +183,11 @@
     top: 1rem;
     transform: translateY(0);
   }
+
+  /* Ancres natives (#section) : laisse respirer le header fixe */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
 }
 
 @utility glass {

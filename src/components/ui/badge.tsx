@@ -19,7 +19,7 @@ const badgeStyles = {
     success: 'bg-emerald-500/12 text-emerald-300 border-emerald-400/35',
     warning: 'bg-amber-500/12 text-amber-300 border-amber-400/35',
     danger: 'bg-red-500/14 text-red-300 border-red-400/40',
-    outline: 'bg-transparent text-text-secondary border-white/[0.14]',
+    outline: 'bg-white/[0.03] text-text-secondary border-white/[0.14] backdrop-blur-sm',
   },
   sizes: {
     sm: 'px-2 py-0.5 text-[10px]',

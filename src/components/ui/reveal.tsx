@@ -99,7 +99,7 @@ export function MaskText({ text, className, wordClassName, delay = 0, stagger = 
   const words = text.split(/\s+/).filter(Boolean);
 
   if (reduced) {
-    return <span className={className}>{text}</span>;
+    return <span className={cn(className, wordClassName)}>{text}</span>;
   }
 
   return (
@@ -183,6 +183,8 @@ interface SectionHeadingProps {
   description?: ReactNode;
   align?: 'center' | 'left';
   className?: string;
+  /** Largeur / alignement du bloc de description (défaut : max-w-2xl). */
+  descriptionClassName?: string;
   /** Index éditorial de la section (« 01 », « 02 »…) affiché en kicker mono */
   index?: string;
 }
@@ -200,6 +202,7 @@ export function SectionHeading({
   description,
   align = 'center',
   className,
+  descriptionClassName,
   index,
 }: SectionHeadingProps) {
   const reduced = useReducedMotion();
@@ -243,7 +246,7 @@ export function SectionHeading({
         {kicker}
         <h2
           id={id}
-          className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] font-black tracking-tight mb-0 text-text-primary"
+          className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] font-black tracking-tight mb-0 text-balance text-text-primary"
         >
           {plainTitle}
         </h2>
@@ -255,7 +258,13 @@ export function SectionHeading({
           aria-hidden="true"
         />
         {description && (
-          <div className="text-base sm:text-lg text-text-secondary/90 max-w-2xl leading-relaxed mx-auto">
+          <div
+            className={cn(
+              'text-pretty text-base sm:text-lg text-text-secondary/90 max-w-2xl leading-relaxed',
+              centered && 'mx-auto',
+              descriptionClassName,
+            )}
+          >
             {description}
           </div>
         )}
@@ -271,7 +280,7 @@ export function SectionHeading({
 
       <h2
         id={id}
-        className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] font-black tracking-tight mb-0 text-text-primary"
+        className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] font-black tracking-tight mb-0 text-balance text-text-primary"
       >
         {titleContent}
       </h2>
@@ -284,9 +293,13 @@ export function SectionHeading({
           delay={0.45}
           duration={0.6}
           amount={0.4}
-          className={cn('max-w-2xl', centered && 'mx-auto')}
+          className={cn(
+            'text-pretty text-base sm:text-lg text-text-secondary/90 max-w-2xl leading-relaxed',
+            centered && 'mx-auto',
+            descriptionClassName,
+          )}
         >
-          <div className="text-base sm:text-lg text-text-secondary/90 leading-relaxed">{description}</div>
+          {description}
         </Reveal>
       )}
     </div>

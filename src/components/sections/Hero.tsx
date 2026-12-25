@@ -21,7 +21,7 @@ function ConsoleButton({ id, label }: { id: ScreenId; label: string }) {
     <button
       type="button"
       onClick={() => socState.openScreen?.(id)}
-      className="rounded-full border border-cyan-400/25 bg-cyan-400/5 px-3 py-1.5 font-mono text-[11px] text-cyan-200/90 transition-all duration-200 hover:border-cyan-300/60 hover:bg-cyan-400/15 hover:text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+      className="rounded-full border border-cyan-400/25 bg-cyan-400/5 px-3 py-1.5 font-mono text-[11px] text-cyan-200/90 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-300/60 hover:bg-cyan-400/15 hover:text-cyan-100 hover:shadow-[0_0_18px_-8px_rgba(34,211,238,0.9)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
     >
       {label}
     </button>
@@ -34,6 +34,10 @@ export function Hero() {
   const heroOpacity = useMotionValue(1);
   const heroY = useMotionValue(0);
   const hintOpacity = useMotionValue(1);
+
+  const nameParts = siteConfig.hero.name.trim().split(/\s+/);
+  const nameFirst = nameParts.length > 1 ? nameParts.slice(0, -1).join(' ') : nameParts[0];
+  const nameLast = nameParts.length > 1 ? nameParts[nameParts.length - 1] : '';
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -73,24 +77,38 @@ export function Hero() {
           >
             {/* badge disponibilité */}
             <Reveal direction="up" delay={0.05}>
-              <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" aria-hidden />
+              <span className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300 backdrop-blur-sm">
+                <span className="relative flex h-2 w-2" aria-hidden>
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                </span>
                 {siteConfig.availability}
               </span>
             </Reveal>
 
             {/* identité */}
-            <MaskText
-              text={siteConfig.hero.name.toUpperCase()}
-              className="font-display text-5xl leading-[0.95] font-black tracking-tight text-foreground sm:text-6xl lg:text-7xl"
-              delay={0.15}
-              stagger={0.08}
-              wordClassName="inline-block"
-            />
+            <h1 className="font-display text-5xl leading-[0.95] font-black tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+              <MaskText text={nameFirst.toUpperCase()} delay={0.15} stagger={0.08} wordClassName="inline-block" />
+              {nameLast && (
+                <>
+                  {' '}
+                  <MaskText
+                    text={nameLast.toUpperCase()}
+                    delay={0.28}
+                    stagger={0.08}
+                    wordClassName="inline-block bg-gradient-to-r from-accent-primary via-emerald-300 to-accent-secondary bg-clip-text pb-[0.08em] -mb-[0.08em] text-transparent"
+                  />
+                </>
+              )}
+            </h1>
 
             {/* ligne SOC / BLUE TEAM / SUPPORT IT */}
             <Reveal direction="up" delay={0.5}>
-              <p className="mt-4 font-mono text-xs font-semibold tracking-[0.22em] text-cyan-300/90 sm:text-sm">
+              <p className="mt-5 flex items-center gap-2.5 font-mono text-xs font-semibold tracking-[0.22em] text-cyan-300/90 sm:text-sm">
+                <span
+                  className="hidden h-px w-8 shrink-0 bg-gradient-to-r from-accent-primary to-accent-secondary sm:block"
+                  aria-hidden
+                />
                 CYBERSECURITY | SOC / BLUE TEAM | SUPPORT IT
               </p>
             </Reveal>
@@ -105,18 +123,21 @@ export function Hero() {
             {/* CTA — accès direct au contenu */}
             <Reveal direction="up" delay={0.75}>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button size="lg" onClick={() => scrollToSection('projects')}>
+                <Button
+                  size="lg"
+                  onClick={() => scrollToSection('projects')}
+                  rightIcon={<ArrowDown className="h-[18px] w-[18px]" />}
+                >
                   Explorer mes projets
-                  <ArrowDown className="ml-2 h-4 w-4" aria-hidden />
                 </Button>
                 <a
                   href={siteConfig.hero.ctaSecondary.href}
                   download
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 rounded-lg border-2 border-border-color px-7 py-3.5 text-lg font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-primary hover:bg-accent-primary/10 hover:shadow-[0_0_28px_-12px_var(--accent-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-lg border-2 border-border-color bg-white/[0.02] px-7 py-3.5 text-lg font-medium text-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-primary hover:bg-accent-primary/10 hover:shadow-[0_0_28px_-12px_var(--accent-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
                 >
-                  <FileText className="h-4 w-4" aria-hidden />
+                  <FileText className="h-[18px] w-[18px]" aria-hidden />
                   {siteConfig.hero.ctaSecondary.label}
                 </a>
               </div>
@@ -148,7 +169,7 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="rounded-full border border-white/15 p-2.5 text-muted-foreground transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                  className="rounded-full border border-white/15 bg-white/[0.02] p-2.5 text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
                 >
                   <Github className="h-5 w-5" aria-hidden />
                 </a>
@@ -157,14 +178,14 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="rounded-full border border-white/15 p-2.5 text-muted-foreground transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                  className="rounded-full border border-white/15 bg-white/[0.02] p-2.5 text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
                 >
                   <Linkedin className="h-5 w-5" aria-hidden />
                 </a>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
                   aria-label="Email"
-                  className="rounded-full border border-white/15 p-2.5 text-muted-foreground transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                  className="rounded-full border border-white/15 bg-white/[0.02] p-2.5 text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:border-cyan-400/50 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
                 >
                   <Mail className="h-5 w-5" aria-hidden />
                 </a>

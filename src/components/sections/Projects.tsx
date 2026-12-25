@@ -47,7 +47,7 @@ function accentFor(slug: string): string {
   return fallbackAccents[hash % fallbackAccents.length];
 }
 
-export function Projects() {
+export function Projects({ showHeading = true }: { showHeading?: boolean } = {}) {
   const [selectedCategory, setSelectedCategory] = useState<Project['category'] | 'all'>('all');
 
   const categories = getAllCategories();
@@ -56,24 +56,33 @@ export function Projects() {
     selectedCategory === 'all' ? projects : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <section id="projects" className="py-20 lg:py-32 px-4 sm:px-6 lg:px-8" aria-labelledby="projects-title">
+    <section
+      id="projects"
+      className={cn(
+        'px-4 sm:px-6 lg:px-8',
+        showHeading ? 'py-20 lg:py-32' : 'pb-20 pt-10 lg:pb-32 lg:pt-14',
+      )}
+      aria-labelledby={showHeading ? 'projects-title' : undefined}
+    >
       <div className="mx-auto max-w-7xl">
-        <SectionHeading
-          id="projects-title"
-          index="03"
-          badge={
-            <Badge variant="outline" size="lg">
-              <Code className="w-4 h-4 mr-2" aria-hidden="true" />
-              Projets &amp; Réalisations
-            </Badge>
-          }
-          title="Mes Projets"
-          highlight="Projets"
-          description={
-            siteConfig.projectsDescription ||
-            'Sélection de réalisations en cybersécurité, réseaux et développement — avec code source et fiches détaillées.'
-          }
-        />
+        {showHeading && (
+          <SectionHeading
+            id="projects-title"
+            index="03"
+            badge={
+              <Badge variant="outline" size="lg">
+                <Code className="w-4 h-4 mr-2" aria-hidden="true" />
+                Projets &amp; Réalisations
+              </Badge>
+            }
+            title="Mes Projets"
+            highlight="Projets"
+            description={
+              siteConfig.projectsDescription ||
+              'Sélection de réalisations en cybersécurité, réseaux et développement — avec code source et fiches détaillées.'
+            }
+          />
+        )}
 
         <Reveal direction="up" delay={0.15} amount={0.4} className="mb-10">
           <div className="seg-control" role="tablist" aria-label="Filtrer les projets par catégorie">
@@ -222,7 +231,7 @@ export function Projects() {
                     </div>
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="ml-auto inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-accent-primary hover:underline underline-offset-4"
+                      className="ml-auto inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--project-accent)] hover:underline underline-offset-4"
                     >
                       <span>Détails</span>
                       <ArrowRight

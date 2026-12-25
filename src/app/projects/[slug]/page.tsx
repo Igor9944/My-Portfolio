@@ -118,8 +118,15 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       </a>
       <Navigation />
 
-      <article className="min-h-screen bg-bg-primary pt-16">
-        <div className="border-b border-border-color bg-bg-secondary/60">
+      <article className="relative min-h-screen overflow-x-clip bg-bg-primary pt-16">
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-[480px] overflow-hidden"
+          aria-hidden="true"
+        >
+          <div className="absolute -top-36 left-[16%] h-80 w-80 rounded-full bg-accent-primary/[0.10] blur-3xl" />
+          <div className="absolute -top-24 right-[10%] h-72 w-72 rounded-full bg-accent-secondary/[0.08] blur-3xl" />
+        </div>
+        <div className="relative border-b border-border-color bg-bg-secondary/60 backdrop-blur-sm">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Link
               href="/projects"
@@ -132,22 +139,24 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
         </div>
 
-        <main id="main-content" className="py-12 lg:py-16">
+        <main id="main-content" className="relative py-12 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="animate-fade-in mb-10">
               <div className="flex flex-wrap items-center gap-3 mb-4">
-                <ProjectIcon category={project.category} />
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-accent-primary/25 bg-accent-primary/10">
+                  <ProjectIcon category={project.category} />
+                </span>
                 <Badge variant="outline" size="sm">
                   {categoryLabels[project.category]}
                 </Badge>
                 <StatusBadge status={project.status} label={project.statusLabel} />
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-4">
+              <h1 className="mb-4 text-balance font-display text-3xl font-black tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
                 {project.name}
               </h1>
 
-              <p className="text-lg sm:text-xl text-text-secondary max-w-3xl leading-relaxed">
+              <p className="max-w-3xl text-pretty text-lg leading-relaxed text-text-secondary sm:text-xl">
                 {project.shortDescription}
               </p>
             </div>

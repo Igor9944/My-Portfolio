@@ -130,12 +130,20 @@ export function About() {
           title="Qui suis-je ? Parcours & Vision"
           highlight="Parcours & Vision"
           description={
-            <div className="space-y-4 text-base sm:text-lg">
-              {siteConfig.about.description.map((paragraph, i) => (
-                <p key={i}>{paragraph}</p>
-              ))}
+            <div className="text-left">
+              <p className="text-base leading-relaxed text-text-primary/90 sm:text-lg">
+                {siteConfig.about.description[0]}
+              </p>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-8">
+                {siteConfig.about.description.slice(1).map((paragraph, i) => (
+                  <p key={i} className="text-sm leading-relaxed text-text-secondary/90 sm:text-[15px]">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </div>
           }
+          descriptionClassName="max-w-4xl"
         />
 
         <motion.div
@@ -198,7 +206,7 @@ export function About() {
           <motion.div variants={staggerItem} className="lg:col-span-7 flex flex-col justify-center">
             <div className="space-y-6">
               <div>
-                <h3 className="text-xl font-semibold text-text-primary mb-2">
+                <h3 className="font-display text-xl font-bold tracking-tight text-text-primary mb-2">
                   {siteConfig.about.education.institution}
                 </h3>
                 <p className="text-text-secondary">
@@ -211,13 +219,13 @@ export function About() {
 
               <div>
                 <DrawnRule className="mb-6" />
-                <h3 className="text-xl font-semibold text-text-primary mb-2">Orientation professionnelle</h3>
+                <h3 className="font-display text-xl font-bold tracking-tight text-text-primary mb-2">Orientation professionnelle</h3>
                 <p className="text-text-secondary leading-relaxed">{siteConfig.about.orientation}</p>
               </div>
 
               <div>
                 <DrawnRule className="mb-6" />
-                <h3 className="text-xl font-semibold text-text-primary mb-3">Ce qui me motive</h3>
+                <h3 className="font-display text-xl font-bold tracking-tight text-text-primary mb-3">Ce qui me motive</h3>
                 <ul className="space-y-2.5 text-text-secondary">
                   {siteConfig.about.motivations.map((motivation, index) => (
                     <li key={index} className="flex items-start gap-3">

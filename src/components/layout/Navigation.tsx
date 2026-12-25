@@ -4,9 +4,9 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Menu, Mail } from 'lucide-react';
+import { X, Menu, Mail, Github, Linkedin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { navItems } from '@/lib/config';
+import { navItems, siteConfig } from '@/lib/config';
 import { cn, scrollToSection } from '@/lib/utils';
 import { useScrollProgress } from '@/hooks/useScrollReveal';
 
@@ -84,8 +84,8 @@ export function Navigation() {
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
           scrolled
-            ? 'bg-bg-primary/90 backdrop-blur-md border-b border-border-color shadow-lg shadow-black/5 dark:shadow-black/25'
-            : 'bg-bg-primary/40 backdrop-blur-sm border-b border-transparent'
+            ? 'bg-bg-primary/85 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_12px_32px_-20px_rgba(0,0,0,0.9)]'
+            : 'bg-bg-primary/40 backdrop-blur-md border-b border-transparent'
         )}
         role="banner"
       >
@@ -102,12 +102,12 @@ export function Navigation() {
                   scrollToSection('#hero');
                 }
               }}
-              className="flex items-center gap-2 font-semibold text-lg text-text-primary hover:opacity-80 transition-opacity shrink-0"
+              className="group flex items-center gap-2 font-semibold text-lg text-text-primary shrink-0"
             >
-              <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-accent-primary/15 border border-accent-primary/30 text-accent-primary font-mono text-sm font-bold">
+              <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-accent-primary/15 border border-accent-primary/30 text-accent-primary font-mono text-sm font-bold transition-all duration-200 group-hover:border-accent-primary/60 group-hover:bg-accent-primary/20 group-hover:shadow-[0_0_20px_-6px_var(--accent-primary)]">
                 DA
               </span>
-              <span className="hidden sm:inline xl:inline lg:hidden font-display tracking-tight whitespace-nowrap">
+              <span className="hidden sm:inline xl:inline lg:hidden font-display tracking-tight whitespace-nowrap transition-colors group-hover:text-accent-primary">
                 Dylan ADIGBLI
               </span>
             </Link>
@@ -121,8 +121,8 @@ export function Navigation() {
                   className={cn(
                     'relative py-2 px-2 xl:px-2.5 text-xs xl:text-sm font-medium transition-colors rounded-md whitespace-nowrap cursor-pointer',
                     activeSection === item.href
-                      ? 'text-accent-primary bg-accent-primary/10'
-                      : 'text-text-secondary hover:text-text-primary hover:bg-bg-tertiary/60'
+                      ? 'text-accent-primary bg-accent-primary/[0.08]'
+                      : 'text-text-secondary hover:text-text-primary hover:bg-white/[0.05]'
                   )}
                   aria-current={activeSection === item.href ? 'page' : undefined}
                 >
@@ -130,7 +130,7 @@ export function Navigation() {
                   {activeSection === item.href && (
                     <motion.span
                       layoutId="nav-active-indicator"
-                      className="absolute bottom-0.5 left-2 right-2 h-0.5 rounded-full bg-accent-primary"
+                      className="absolute bottom-0.5 left-2 right-2 h-0.5 rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary shadow-[0_0_10px_rgba(0,212,126,0.65)]"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       aria-hidden="true"
                     />
@@ -169,7 +169,7 @@ export function Navigation() {
           aria-hidden="true"
         >
           <div
-            className="h-full bg-gradient-to-r from-accent-primary to-accent-secondary transition-[width] duration-150 ease-out"
+            className="h-full bg-gradient-to-r from-accent-primary via-emerald-400 to-accent-secondary shadow-[0_0_10px_rgba(0,212,126,0.6)] transition-[width] duration-150 ease-out"
             style={{ width: `${Math.round(scrollProgress * 100)}%` }}
           />
         </div>
@@ -213,7 +213,12 @@ function MobileMenu({
     };
   }, [onClose]);
 
-  const mobileItems = [...navItems, { label: 'Contact', href: '#contact' }];
+  const mobileItems = navItems;
+  const socialLinks = [
+    { href: siteConfig.social.github, label: 'GitHub', Icon: Github },
+    { href: siteConfig.social.linkedin, label: 'LinkedIn', Icon: Linkedin },
+    { href: siteConfig.social.email, label: 'Email', Icon: Mail },
+  ];
 
   return (
     <motion.div
@@ -235,7 +240,7 @@ function MobileMenu({
         exit={{ opacity: 0 }}
       />
       <motion.aside
-        className="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-bg-secondary border-l border-border-color shadow-2xl"
+        className="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-bg-secondary border-l border-white/[0.08] shadow-[0_0_60px_-10px_rgba(0,0,0,0.9)]"
         initial={{ x: '100%' }}
         animate={{ x: 0 }}
         exit={{ x: '100%' }}
@@ -243,12 +248,16 @@ function MobileMenu({
       >
         <div className="flex h-full flex-col">
           <div className="flex h-16 items-center justify-between px-4 border-b border-border-color">
-            <span className="font-semibold text-text-primary font-display">Navigation</span>
+            <span className="flex items-center gap-2 font-display font-semibold text-text-primary">
+              <span className="h-px w-5 bg-accent-primary" aria-hidden="true" />
+              Navigation
+            </span>
             <Button
               variant="ghost"
               size="sm"
               onClick={onClose}
               aria-label="Fermer le menu"
+              className="rounded-full w-9 h-9 p-0"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </Button>
@@ -256,27 +265,44 @@ function MobileMenu({
 
           <nav className="flex-1 py-4 px-4 overflow-y-auto" aria-label="Navigation mobile">
             <ul className="space-y-1" role="list">
-              {mobileItems.map(item => (
-                <li key={item.href}>
-                  <Button
-                    variant={activeSection === item.href ? 'primary' : 'ghost'}
-                    size="md"
-                    className={cn(
-                      'w-full justify-start px-4 py-3 text-base',
-                      activeSection === item.href
-                        ? 'text-text-inverse'
-                        : 'text-text-primary hover:bg-bg-tertiary'
-                    )}
-                    onClick={() => onNavClick(item.href)}
-                    aria-current={activeSection === item.href ? 'page' : undefined}
-                  >
-                    {item.label}
-                  </Button>
-                </li>
-              ))}
+              {mobileItems.map((item, index) => {
+                const isActive = activeSection === item.href;
+                return (
+                  <li key={item.href}>
+                    <button
+                      type="button"
+                      className={cn(
+                        'flex w-full items-center gap-3 rounded-lg border px-4 py-3 text-left text-base font-medium transition-all duration-200',
+                        isActive
+                          ? 'border-accent-primary/35 bg-accent-primary/10 text-accent-primary'
+                          : 'border-transparent text-text-primary hover:border-white/[0.08] hover:bg-white/[0.04]',
+                      )}
+                      onClick={() => onNavClick(item.href)}
+                      aria-current={isActive ? 'page' : undefined}
+                    >
+                      <span
+                        className={cn(
+                          'font-mono text-[10px] font-bold tracking-[0.18em]',
+                          isActive ? 'text-accent-primary' : 'text-text-tertiary',
+                        )}
+                        aria-hidden="true"
+                      >
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span
+                          className="ml-auto h-1.5 w-1.5 rounded-full bg-accent-primary shadow-[0_0_10px_var(--accent-primary)]"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
 
-            <div className="mt-8 pt-6 border-t border-border-color">
+            <div className="mt-8 pt-6 border-t border-border-color space-y-4">
               <Button
                 variant="primary"
                 size="md"
@@ -286,11 +312,25 @@ function MobileMenu({
               >
                 Me contacter
               </Button>
+              <div className="flex items-center justify-center gap-2">
+                {socialLinks.map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    aria-label={label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.12] text-text-secondary transition-all duration-200 hover:border-accent-primary/50 hover:text-accent-primary hover:shadow-[0_0_18px_-8px_var(--accent-primary)]"
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </div>
           </nav>
 
           <div className="px-4 py-4 border-t border-border-color">
-            <p className="text-xs text-text-secondary text-center">
+            <p className="text-center font-mono text-[10px] uppercase tracking-[0.18em] text-text-tertiary">
               Dylan ADIGBLI · Portfolio Cybersécurité
             </p>
           </div>

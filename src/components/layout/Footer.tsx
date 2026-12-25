@@ -3,8 +3,11 @@
 import Link from 'next/link';
 import { Github, Linkedin, Mail, Phone, MapPin, Code2, Shield } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { BackToTop } from '@/components/ui/back-to-top';
 import { siteConfig, navItems } from '@/lib/config';
 import { cn } from '@/lib/utils';
+
+const columnHeading = 'mb-4 flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-text-tertiary';
 
 export function Footer() {
   const footerLinks = [
@@ -14,18 +17,26 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-border-color bg-bg-secondary/60" role="contentinfo">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <footer className="relative overflow-hidden border-t border-border-color bg-bg-secondary/70" role="contentinfo">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-primary/60 to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -top-28 left-1/2 h-56 w-[44rem] max-w-full -translate-x-1/2 rounded-full bg-accent-primary/[0.06] blur-3xl"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           <div>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 font-semibold text-xl text-text-primary mb-4"
+              className="group inline-flex items-center gap-2 font-semibold text-xl text-text-primary mb-4"
             >
-              <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-accent-primary/15 border border-accent-primary/30 text-accent-primary font-mono text-sm font-bold">
+              <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-accent-primary/15 border border-accent-primary/30 text-accent-primary font-mono text-sm font-bold transition-all duration-200 group-hover:border-accent-primary/60 group-hover:bg-accent-primary/20 group-hover:shadow-[0_0_20px_-6px_var(--accent-primary)]">
                 DA
               </span>
-              <span className="font-display">Dylan ADIGBLI</span>
+              <span className="font-display transition-colors group-hover:text-accent-primary">Dylan ADIGBLI</span>
             </Link>
             <p className="text-text-secondary text-sm leading-relaxed mb-6">
               {siteConfig.description}
@@ -36,9 +47,9 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                  'flex items-center justify-center w-10 h-10 rounded-lg border border-border-color',
-                  'text-text-secondary hover:text-accent-primary hover:border-accent-primary/50',
-                  'transition-all duration-200'
+                  'flex items-center justify-center w-10 h-10 rounded-lg border border-border-color bg-white/[0.02]',
+                  'text-text-secondary hover:text-accent-primary hover:border-accent-primary/50 hover:-translate-y-0.5',
+                  'hover:shadow-[0_0_20px_-8px_var(--accent-primary)] transition-all duration-200'
                 )}
                 aria-label="GitHub"
               >
@@ -49,9 +60,9 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                  'flex items-center justify-center w-10 h-10 rounded-lg border border-border-color',
-                  'text-text-secondary hover:text-accent-secondary hover:border-accent-secondary/50',
-                  'transition-all duration-200'
+                  'flex items-center justify-center w-10 h-10 rounded-lg border border-border-color bg-white/[0.02]',
+                  'text-text-secondary hover:text-accent-secondary hover:border-accent-secondary/50 hover:-translate-y-0.5',
+                  'hover:shadow-[0_0_20px_-8px_var(--accent-secondary)] transition-all duration-200'
                 )}
                 aria-label="LinkedIn"
               >
@@ -60,9 +71,9 @@ export function Footer() {
               <a
                 href={siteConfig.social.email}
                 className={cn(
-                  'flex items-center justify-center w-10 h-10 rounded-lg border border-border-color',
-                  'text-text-secondary hover:text-accent-primary hover:border-accent-primary/50',
-                  'transition-all duration-200'
+                  'flex items-center justify-center w-10 h-10 rounded-lg border border-border-color bg-white/[0.02]',
+                  'text-text-secondary hover:text-accent-primary hover:border-accent-primary/50 hover:-translate-y-0.5',
+                  'hover:shadow-[0_0_20px_-8px_var(--accent-primary)] transition-all duration-200'
                 )}
                 aria-label="Email"
               >
@@ -72,14 +83,17 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold text-text-primary mb-4">Navigation</h3>
+            <h3 className={columnHeading}>
+              <span className="h-px w-4 bg-accent-primary/80" aria-hidden="true" />
+              Navigation
+            </h3>
             <nav aria-label="Navigation du pied de page">
               <ul className="grid grid-cols-2 gap-x-4 gap-y-2" role="list">
                 {footerLinks.map(item => (
                   <li key={item.href}>
                     <Link
                       href={item.href.startsWith('#') ? `/${item.href}` : item.href}
-                      className="text-sm text-text-secondary hover:text-accent-primary transition-colors"
+                      className="text-sm text-text-secondary hover:text-accent-primary hover:underline underline-offset-4 transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -90,7 +104,10 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold text-text-primary mb-4">Compétences clés</h3>
+            <h3 className={columnHeading}>
+              <span className="h-px w-4 bg-accent-primary/80" aria-hidden="true" />
+              Compétences clés
+            </h3>
             <div className="flex flex-wrap gap-2">
               {[
                 'SOC / Blue Team',
@@ -108,7 +125,10 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold text-text-primary mb-4">Contact</h3>
+            <h3 className={columnHeading}>
+              <span className="h-px w-4 bg-accent-primary/80" aria-hidden="true" />
+              Contact
+            </h3>
             <address className="not-italic space-y-3 text-sm text-text-secondary">
               <a
                 href={siteConfig.social.email}
@@ -137,14 +157,15 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-border-color">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-            <p className="text-sm text-text-secondary">
-              {siteConfig.footer.copyright}
-            </p>
-            <p className="text-sm text-text-secondary inline-flex items-center gap-2">
-              <Code2 className="w-4 h-4 text-accent-primary shrink-0" aria-hidden="true" />
-              {siteConfig.footer.madeWith}
-            </p>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+            <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-5 text-sm text-text-secondary">
+              <p>{siteConfig.footer.copyright}</p>
+              <p className="inline-flex items-center gap-2">
+                <Code2 className="w-4 h-4 text-accent-primary shrink-0" aria-hidden="true" />
+                {siteConfig.footer.madeWith}
+              </p>
+            </div>
+            <BackToTop />
           </div>
         </div>
       </div>
