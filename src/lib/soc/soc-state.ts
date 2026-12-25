@@ -53,6 +53,12 @@ export const socState = {
   dim: 0,
   /** Dégradation progressive automatique si la cadence baisse (0 → 2) */
   perfLevel: 0 as 0 | 1 | 2,
+  /** Vitesse de scroll instantanée (progression / seconde), décroît seule */
+  scrollVel: 0,
+  /** Position continue sur le chemin caméra (0..7) — pilote le HUD et l'ambiance */
+  sceneFloat: 0,
+  /** Niveau d'alerte simulée (0..1), actif près de l'écran Threat Intelligence */
+  alert: 0,
 };
 
 export function resetSocState(): void {
@@ -69,6 +75,9 @@ export function resetSocState(): void {
   socState.pointerX = 0;
   socState.pointerY = 0;
   socState.pointerActive = false;
+  socState.scrollVel = 0;
+  socState.sceneFloat = 0;
+  socState.alert = 0;
 }
 
 /**

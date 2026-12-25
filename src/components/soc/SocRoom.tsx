@@ -88,6 +88,30 @@ export function SocRoom() {
         </mesh>
       ))}
 
+      {/* Poutres de plafond */}
+      {[-5.2, -2.0, 1.2, 4.4].map((z) => (
+        <mesh
+          key={z}
+          position={[0, ROOM.height - 0.14, z]}
+          scale={[ROOM.width, 0.16, 0.22]}
+          material={matDarkMetal}
+          geometry={boxGeo}
+        />
+      ))}
+
+      {/* Pilastres le long des murs latéraux */}
+      {[-1, 1].map((s) =>
+        [-4.6, -2.2, 0.2, 2.6, 5.0].map((z) => (
+          <mesh
+            key={`${s}-${z}`}
+            position={[s * (ROOM.width / 2 - 0.04), ROOM.height / 2, z]}
+            scale={[0.12, ROOM.height, 0.24]}
+            material={matAccent}
+            geometry={boxGeo}
+          />
+        )),
+      )}
+
       {/* Consoles latérales (habillage technique) */}
       {[-1, 1].map((s) => (
         <mesh key={s} position={[s * (ROOM.width / 2 - 0.35), 0.5, -2.2]} rotation-y={s * -0.35} material={matAccent}>

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { SOC_SCREENS, type ScreenId } from '@/lib/soc/soc-screens';
 import { socState, RAW_WAYPOINTS } from '@/lib/soc/soc-state';
 import { SocScreenModal } from './SocScreenModal';
+import { SocHud } from './SocHud';
 
 /**
  * Couche d'interaction SOC (hors canvas) :
@@ -77,15 +78,40 @@ function updateDerived(): void {
     const prog = Math.min(1, Math.max(0, (vh * 0.8 - rect.top) / Math.max(1, rect.height * 0.85)));
     socState.activePanel = Math.min(6, Math.floor(prog * 7));
   }
+
+  // scène continue (0..7) : pilote le HUD et l'ambiance de la salle
+  let seg = 0;
+  while (seg < path.length - 2 && path[seg + 1].p <= p) seg++;
+  const a = path[seg];
+  const b = path[seg + 1];
+  const uSeg = Math.min(1, Math.max(0, (p - a.p) / Math.max(1e-5, b.p - a.p)));
+  socState.sceneFloat = seg + uSeg;
+
+  // alerte simulée autour de l'écran Threat Intelligence (scène 3)
+  const dThreat = Math.abs(socState.sceneFloat - 3);
+  let alert = Math.max(0, 1 - dThreat / 0.85);
+  if (socState.hoverScreen === 'threat') alert = Math.max(alert, 0.75);
+  socState.alert = alert;
 }
 
 function ScrollDriver() {
   useEffect(() => {
     let raf = 0;
+    let lastP = socState.progress;
+    let lastT = 0;
     const tick = () => {
       raf = 0;
       const docH = document.documentElement.scrollHeight - window.innerHeight;
-      socState.progress = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+      const p = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+      const now = performance.now();
+      if (lastT > 0 && !socState.reduced) {
+        const dt = Math.min(0.12, Math.max(0.008, (now - lastT) / 1000));
+        const v = Math.min(6, Math.max(-6, (p - lastP) / dt));
+        if (Math.abs(v) > Math.abs(socState.scrollVel)) socState.scrollVel = v;
+      }
+      lastP = p;
+      lastT = now;
+      socState.progress = p;
       updateDerived();
     };
     const onScroll = () => {
@@ -93,6 +119,8 @@ function ScrollDriver() {
     };
     const onResize = () => {
       measureCameraPath();
+      lastP = socState.progress;
+      lastT = 0;
       tick();
     };
 
@@ -107,6 +135,7 @@ function ScrollDriver() {
       if (raf) cancelAnimationFrame(raf);
       clearTimeout(t1);
       clearTimeout(t2);
+      socState.scrollVel = 0;
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
     };
@@ -197,6 +226,7 @@ export function SocOverlay() {
           </button>
         ))}
       </div>
+      <SocHud />
       <SocScreenModal id={open} onClose={() => setOpen(null)} />
     </>
   );

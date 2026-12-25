@@ -144,6 +144,10 @@ export function SocWorkstations() {
       <ServerRack x={-7.1} z={-3.6} rot={0.18} seed={4} />
       <ServerRack x={7.1} z={-4.8} rot={-0.18} seed={2} />
       <ServerRack x={7.1} z={-3.6} rot={-0.18} seed={5} />
+      {/* Baies supplémentaires le long du mur gauche */}
+      {[0.2, 1.4, 2.6, 3.8].map((z, i) => (
+        <ServerRack key={`left-${z}`} x={-7.42} z={z} rot={Math.PI / 2} seed={7 + i} />
+      ))}
       <NetworkGear x={-6.6} z={-1.4} />
       <NetworkGear x={6.6} z={-1.4} />
       {/* marquage sol zone projets (subtil) */}

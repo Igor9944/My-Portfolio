@@ -11,6 +11,10 @@ import { SocProjectPanels } from './SocProjectPanels';
 import { SocCameraRig } from './SocCameraRig';
 import { SocProjector } from './SocProjector';
 import { SocPerfGuard } from './SocPerfGuard';
+import { SocHoloCore } from './SocHoloCore';
+import { SocDataStreams } from './SocDataStreams';
+import { SocScanners } from './SocScanners';
+import { SocSignage } from './SocSignage';
 import { socState, resetSocState, type SocQuality } from '@/lib/soc/soc-state';
 
 /**
@@ -98,8 +102,12 @@ export function SocScene() {
             <Suspense fallback={null}>
               <SocLighting />
               <SocRoom />
+              <SocSignage quality={quality} />
               <SocScreensWall quality={quality} />
+              <SocHoloCore quality={quality} />
               <SocWorkstations />
+              <SocDataStreams quality={quality} />
+              <SocScanners quality={quality} />
               <SocProjectPanels />
               <SocParticles quality={quality} />
               <SocCameraRig />

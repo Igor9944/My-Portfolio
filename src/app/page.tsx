@@ -24,6 +24,7 @@ export default function HomePage() {
       {/* fond SOC rendu côté serveur : visible avant hydratation / sans JS */}
       <div className="soc-backdrop" aria-hidden />
       <SocSceneLazy />
+      <div className="soc-vignette" aria-hidden />
       <SocOverlay />
       <main id="main" className="soc-root min-h-screen">
         <Hero />

@@ -6,7 +6,7 @@ Le site met en scène un **SOC (Security Operations Center) en 3D** dans lequel 
 
 ## Fonctionnalités
 
-- **Scène SOC 3D immersive** (`@react-three/fiber` + `three`) : salle de supervision, mur d’écrans animés, postes de travail, panneaux projets et caméra pilotée par le scroll.
+- **Scène SOC 3D immersive** (`@react-three/fiber` + `three`) : salle de supervision, mur d’écrans animés, postes de travail, baies serveurs, panneaux projets et caméra spline pilotée par le scroll. Au centre, un cœur holographique (radar balayé, globe wireframe, anneaux orbitaux, faisceau de projection) relié aux équipements par des flux de données au sol ; scanners suspendus, bandeaux d’alerte, ticker défilant et panneaux muraux (niveau de menace, santé système) réagissent à la progression — l’ambiance passe en alerte près de l’écran Threat Intelligence. Un HUD discret affiche la scène courante et la progression.
 - **Écrans interactifs** : 6 écrans (Dashboard, Réseau, Menaces, Alertes, Terminal, Analytics) avec vue détaillée HTML accessible, utilisable sans WebGL et sur mobile.
 - **Contenu complet** : Hero, À propos, Compétences, Projets, Expérience, Engagement, Formation, Certifications, Langues, Contact.
 - **Projets filtrables** par catégorie et pages de détail générées statiquement (`/projects/[slug]`) avec objectifs, stack, points forts, défis et apprentissages.
