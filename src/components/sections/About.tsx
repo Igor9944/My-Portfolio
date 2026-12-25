@@ -14,12 +14,14 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { ReactiveCard } from '@/components/ui/reactive-card';
 import { Badge } from '@/components/ui/badge';
 import { Avatar } from '@/components/ui/avatar';
 import { SectionHeading, Reveal, StaggerGroup, StaggerItem, Parallax } from '@/components/ui/reveal';
 import { siteConfig } from '@/lib/config';
 import { cn } from '@/lib/utils';
 import { staggerContainer, staggerItem } from '@/lib/animations';
+import type { CSSProperties } from 'react';
 
 /** Ligne décorative qui se dessine à l'entrée dans le champ de vision. */
 function DrawnRule({ className }: { className?: string }) {
@@ -40,21 +42,25 @@ const statStyles = [
     icon: Shield,
     color: 'text-accent-primary',
     bg: 'bg-accent-primary/10 border-accent-primary/20',
+    accent: '#00d47e',
   },
   {
     icon: GraduationCap,
     color: 'text-accent-secondary',
     bg: 'bg-accent-secondary/10 border-accent-secondary/20',
+    accent: '#00b8d4',
   },
   {
     icon: Target,
     color: 'text-amber-600 dark:text-amber-400',
     bg: 'bg-amber-500/10 border-amber-500/20',
+    accent: '#f59e0b',
   },
   {
     icon: Lightbulb,
     color: 'text-emerald-600 dark:text-emerald-400',
     bg: 'bg-emerald-500/10 border-emerald-500/20',
+    accent: '#34d399',
   },
 ];
 
@@ -64,36 +70,42 @@ const focusAreas = [
     title: 'SOC & Blue Team',
     description: 'Surveillance, détection et réponse aux incidents de sécurité',
     iconClass: 'text-accent-primary bg-accent-primary/10 border-accent-primary/20',
+    accent: '#00d47e',
   },
   {
     icon: Network,
     title: 'Analyse Réseau & Logs',
     description: 'Scapy, filtres BPF, Nmap et analyse de journaux',
     iconClass: 'text-accent-secondary bg-accent-secondary/10 border-accent-secondary/20',
+    accent: '#00b8d4',
   },
   {
     icon: Code2,
     title: 'Automatisation & Scripting',
     description: 'Python, Rust, Bash, outils de sécurité personnalisés',
     iconClass: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20',
+    accent: '#f59e0b',
   },
   {
     icon: Layers,
     title: 'Infrastructure & Systèmes',
     description: 'TCP/IP, administration Linux et Windows Server, support utilisateur',
     iconClass: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    accent: '#34d399',
   },
   {
     icon: BookOpen,
     title: 'Veille & Apprentissage Continu',
     description: 'Certifications Cisco Networking Academy, parcours LinkedIn et Threat Intelligence',
     iconClass: 'text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/20',
+    accent: '#a78bfa',
   },
   {
     icon: GraduationCap,
     title: 'Formation & Partage',
     description: 'Animation communautaire, leadership étudiant et partage de connaissances',
     iconClass: 'text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20',
+    accent: '#fb7185',
   },
 ];
 
@@ -134,49 +146,53 @@ export function About() {
           variants={staggerContainer}
         >
           <motion.div variants={staggerItem} className="lg:col-span-5">
-            <Card variant="glass" className="overflow-hidden border-border-color">
-              <CardContent className="p-6 sm:p-8">
-                <div className="flex flex-col items-center text-center">
-                  <div className="relative mb-5">
-                    <Avatar
-                      src={siteConfig.hero.avatar}
-                      alt={siteConfig.hero.name}
-                      name={siteConfig.hero.name}
-                      size="2xl"
-                      shape="circle"
-                      status="online"
-                      statusPosition="bottom-right"
-                    />
-                    <div
-                      className="absolute -inset-3 bg-gradient-to-br from-accent-primary/20 to-accent-secondary/20 rounded-full blur-xl -z-10"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-text-primary">{siteConfig.hero.name}</h3>
-                  <p className="text-sm font-medium text-accent-primary mt-1">{siteConfig.title}</p>
-                  <div className="flex items-center gap-1.5 text-xs text-text-tertiary mt-2">
-                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{siteConfig.location}</span>
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-6 border-t border-border-color space-y-3 text-sm">
-                  <div className="flex items-start gap-3">
-                    <GraduationCap className="w-4 h-4 text-accent-secondary shrink-0 mt-0.5" aria-hidden="true" />
-                    <div>
-                      <p className="font-medium text-text-primary">{siteConfig.about.education.institution}</p>
-                      <p className="text-xs text-text-secondary">
-                        {siteConfig.about.education.degree} · {siteConfig.about.education.period}
-                      </p>
+            <div style={{ '--project-accent': '#00d47e' } as CSSProperties} className="h-full">
+              <ReactiveCard intensity={4}>
+                <Card variant="glass" className="h-full overflow-hidden border-border-color">
+                  <CardContent className="p-5 sm:p-6">
+                    <div className="flex flex-col items-center text-center">
+                      <div className="relative mb-4">
+                        <Avatar
+                          src={siteConfig.hero.avatar}
+                          alt={siteConfig.hero.name}
+                          name={siteConfig.hero.name}
+                          size="2xl"
+                          shape="circle"
+                          status="online"
+                          statusPosition="bottom-right"
+                        />
+                        <div
+                          className="absolute -inset-3 bg-gradient-to-br from-accent-primary/20 to-accent-secondary/20 rounded-full blur-xl -z-10"
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <h3 className="font-display text-lg font-bold text-text-primary">{siteConfig.hero.name}</h3>
+                      <p className="text-sm font-medium text-accent-primary mt-1">{siteConfig.title}</p>
+                      <div className="flex items-center gap-1.5 text-xs text-text-tertiary mt-1.5">
+                        <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>{siteConfig.location}</span>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-accent-primary shrink-0 mt-0.5" aria-hidden="true" />
-                    <p className="text-xs text-text-secondary leading-relaxed">{siteConfig.availability}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+
+                    <div className="mt-5 pt-5 border-t border-border-color space-y-3 text-sm">
+                      <div className="flex items-start gap-3">
+                        <GraduationCap className="card-icon w-4 h-4 text-accent-secondary shrink-0 mt-0.5" aria-hidden="true" />
+                        <div>
+                          <p className="font-medium text-text-primary">{siteConfig.about.education.institution}</p>
+                          <p className="text-xs text-text-secondary">
+                            {siteConfig.about.education.degree} · {siteConfig.about.education.period}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <CheckCircle2 className="card-icon w-4 h-4 text-accent-primary shrink-0 mt-0.5" aria-hidden="true" />
+                        <p className="text-xs text-text-secondary leading-relaxed">{siteConfig.availability}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </ReactiveCard>
+            </div>
           </motion.div>
 
           <motion.div variants={staggerItem} className="lg:col-span-7 flex flex-col justify-center">
@@ -216,7 +232,7 @@ export function About() {
         </motion.div>
 
         <motion.div
-          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
@@ -226,51 +242,63 @@ export function About() {
             const style = statStyles[index % statStyles.length];
             const Icon = style.icon;
             return (
-              <motion.div key={stat.label} variants={staggerItem}>
-                <Card variant="glass" className="h-full transition-all duration-300 hover:border-accent-primary/40">
-                  <CardContent className="p-6">
-                    <div className={cn('w-10 h-10 rounded-xl border flex items-center justify-center mb-4', style.bg)}>
-                      <Icon className={cn('w-5 h-5', style.color)} aria-hidden="true" />
-                    </div>
-                    <div className="font-display text-3xl lg:text-4xl font-black tracking-tight text-text-primary mb-1 tabular-nums">
-                      {stat.value}
-                    </div>
-                    <div className="text-sm text-text-secondary">{stat.label}</div>
-                  </CardContent>
-                </Card>
+              <motion.div
+                key={stat.label}
+                variants={staggerItem}
+                style={{ '--project-accent': style.accent } as CSSProperties}
+              >
+                <ReactiveCard intensity={5}>
+                  <Card variant="glass" className="h-full">
+                    <CardContent className="p-4">
+                      <div
+                        className={cn(
+                          'card-icon w-9 h-9 rounded-lg border flex items-center justify-center mb-3',
+                          style.bg,
+                        )}
+                      >
+                        <Icon className={cn('w-4 h-4', style.color)} aria-hidden="true" />
+                      </div>
+                      <div className="font-display text-2xl lg:text-3xl font-black tracking-tight text-text-primary mb-0.5 tabular-nums">
+                        {stat.value}
+                      </div>
+                      <div className="text-xs sm:text-sm text-text-secondary leading-snug">{stat.label}</div>
+                    </CardContent>
+                  </Card>
+                </ReactiveCard>
               </motion.div>
             );
           })}
         </motion.div>
 
-        <Reveal direction="up" className="mt-16">
-          <h3 className="font-display text-2xl font-bold text-text-primary text-center mb-10">
+        <Reveal direction="up" className="mt-14">
+          <h3 className="font-display text-xl sm:text-2xl font-bold text-text-primary text-center mb-8">
             Domaines d'expertise &amp; Focus
           </h3>
-          <StaggerGroup className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" amount={0.1}>
+          <StaggerGroup className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4" amount={0.1}>
             {focusAreas.map((area) => (
-              <StaggerItem key={area.title}>
-                <Card
-                  variant="bordered"
-                  className="h-full group transition-all duration-300 hover:border-accent-primary/50 hover:shadow-lg hover:shadow-accent-primary/10 hover:-translate-y-1"
-                >
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4">
-                      <div
-                        className={cn(
-                          'w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-0.5',
-                          area.iconClass,
-                        )}
-                      >
-                        <area.icon className="w-5 h-5" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-text-primary mb-1">{area.title}</h4>
-                        <p className="text-sm text-text-secondary leading-relaxed">{area.description}</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+              <StaggerItem key={area.title} className="h-full">
+                <div style={{ '--project-accent': area.accent } as CSSProperties} className="h-full">
+                  <ReactiveCard intensity={5}>
+                    <Card variant="glass" className="h-full">
+                      <CardContent className="p-4">
+                        <div className="flex items-start gap-3">
+                          <div
+                            className={cn(
+                              'card-icon w-9 h-9 rounded-lg border flex items-center justify-center shrink-0',
+                              area.iconClass,
+                            )}
+                          >
+                            <area.icon className="w-4 h-4" aria-hidden="true" />
+                          </div>
+                          <div className="min-w-0">
+                            <h4 className="text-sm font-semibold text-text-primary mb-0.5">{area.title}</h4>
+                            <p className="text-xs text-text-secondary leading-relaxed">{area.description}</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </ReactiveCard>
+                </div>
               </StaggerItem>
             ))}
           </StaggerGroup>

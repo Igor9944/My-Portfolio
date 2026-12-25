@@ -18,6 +18,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input, Textarea } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ReactiveCard } from '@/components/ui/reactive-card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/components/ui/toast';
@@ -29,6 +30,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { contactFormSchema, type ContactFormData } from '@/lib/validations';
 import { useState } from 'react';
+import type { CSSProperties } from 'react';
 
 export function Contact() {
   const { addToast } = useToast();
@@ -188,89 +190,93 @@ export function Contact() {
         </Reveal>
 
         <motion.div
-          className="grid lg:grid-cols-2 gap-8 lg:gap-12"
+          className="grid lg:grid-cols-2 gap-6 lg:gap-10"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
           variants={staggerContainer}
         >
-          <motion.div variants={staggerItem}>
-            <Card variant="glass" className="h-full">
-              <CardContent className="p-6 sm:p-8">
-                <h3 className="font-display text-2xl font-bold text-text-primary mb-6">Informations de contact</h3>
-                <div className="space-y-5" role="list" aria-label="Moyens de contact">
-                  {contactInfo.map((item) => (
-                    <div key={item.label} className="group flex items-start gap-4" role="listitem">
-                      <div
-                        className={cn(
-                          'w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:shadow-[0_0_20px_-6px_currentColor]',
-                          item.iconBoxClass,
-                        )}
-                      >
-                        <item.icon className="w-5 h-5" aria-hidden="true" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-medium text-text-primary">{item.label}</span>
-                          {item.href && (
-                            <a
-                              href={item.href}
-                              target={item.href.startsWith('http') ? '_blank' : undefined}
-                              rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                              className="inline-flex items-center gap-1 text-xs font-medium text-accent-primary hover:underline"
-                            >
-                              Ouvrir
-                              <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                            </a>
+          <motion.div variants={staggerItem} style={{ '--project-accent': '#00d47e' } as CSSProperties}>
+            <ReactiveCard intensity={3}>
+              <Card variant="glass" className="h-full">
+                <CardContent className="p-5 sm:p-7">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-text-primary mb-5">
+                    Informations de contact
+                  </h3>
+                  <div className="space-y-4" role="list" aria-label="Moyens de contact">
+                    {contactInfo.map((item) => (
+                      <div key={item.label} className="flex items-start gap-3.5" role="listitem">
+                        <div
+                          className={cn(
+                            'card-icon w-10 h-10 rounded-lg border flex items-center justify-center shrink-0',
+                            item.iconBoxClass,
                           )}
+                        >
+                          <item.icon className="w-5 h-5" aria-hidden="true" />
                         </div>
-                        <p className="text-sm text-text-secondary mt-0.5 break-all">{item.value}</p>
-                        <p className="text-xs text-text-tertiary mt-0.5">{item.description}</p>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-medium text-text-primary text-sm">{item.label}</span>
+                            {item.href && (
+                              <a
+                                href={item.href}
+                                target={item.href.startsWith('http') ? '_blank' : undefined}
+                                rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                className="inline-flex items-center gap-1 text-xs font-medium text-accent-primary hover:underline"
+                              >
+                                Ouvrir
+                                <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                              </a>
+                            )}
+                          </div>
+                          <p className="text-[13px] text-text-secondary mt-0.5 break-all">{item.value}</p>
+                          <p className="text-xs text-text-tertiary mt-0.5">{item.description}</p>
+                        </div>
                       </div>
+                    ))}
+                  </div>
+
+                  <Separator className="my-6" />
+
+                  <div className="space-y-3">
+                    <h4 className="text-sm font-semibold text-text-primary flex items-center gap-2">
+                      <FileText className="w-4 h-4 text-accent-primary" aria-hidden="true" />
+                      Disponibilités
+                    </h4>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(siteConfig.availabilityTags ?? ['Stage', 'SOC / Blue Team', 'Support IT / Sécurité']).map(
+                        (tag) => (
+                          <Badge key={tag} variant="primary" size="sm">
+                            {tag}
+                          </Badge>
+                        ),
+                      )}
                     </div>
-                  ))}
-                </div>
-
-                <Separator className="my-8" />
-
-                <div className="space-y-4">
-                  <h4 className="font-semibold text-text-primary flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-accent-primary" aria-hidden="true" />
-                    Disponibilités
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {(siteConfig.availabilityTags ?? ['Stage', 'SOC / Blue Team', 'Support IT / Sécurité']).map(
-                      (tag) => (
-                        <Badge key={tag} variant="primary" size="sm">
-                          {tag}
-                        </Badge>
-                      ),
-                    )}
+                    <div className="pt-1.5">
+                      <a
+                        href={siteConfig.hero.ctaSecondary.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm font-medium text-accent-primary hover:underline underline-offset-4"
+                      >
+                        <Download className="w-4 h-4" aria-hidden="true" />
+                        <span>Télécharger mon CV (PDF)</span>
+                      </a>
+                    </div>
                   </div>
-                  <div className="pt-2">
-                    <a
-                      href={siteConfig.hero.ctaSecondary.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-medium text-accent-primary hover:underline underline-offset-4"
-                    >
-                      <Download className="w-4 h-4" aria-hidden="true" />
-                      <span>Télécharger mon CV (PDF)</span>
-                    </a>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </ReactiveCard>
           </motion.div>
 
           <motion.div variants={staggerItem}>
-            <Card variant="glass">
-              <CardHeader className="pb-4">
-                <CardTitle className="text-2xl font-display">Envoyer un message</CardTitle>
+            <Card variant="glass" className="h-full">
+              <CardHeader className="p-5 pb-3">
+                <CardTitle className="text-xl sm:text-2xl font-display">Envoyer un message</CardTitle>
                 <p className="text-text-secondary text-sm mt-1">Je réponds généralement sous 24-48h</p>
               </CardHeader>
-              <CardContent className="pt-0">
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+              <CardContent className="px-5 pb-5 pt-0">
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
                   <input
                     type="text"
                     tabIndex={-1}
@@ -405,21 +411,29 @@ export function Contact() {
           </motion.div>
         </motion.div>
 
-        <Reveal direction="up" className="mt-14 text-center">
-          <Card variant="bordered" className="max-w-2xl mx-auto">
-            <CardContent className="p-6 sm:p-8">
-              <Mail className="w-8 h-8 text-accent-primary mx-auto mb-3" aria-hidden="true" />
-              <h3 className="text-lg font-semibold text-text-primary mb-2">Préférez-vous un email direct ?</h3>
-              <p className="text-text-secondary text-sm mb-5">Vous pouvez également m'écrire directement à :</p>
-              <a
-                href={`mailto:${siteConfig.email}?subject=Contact%20depuis%20le%20portfolio`}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-accent-primary/10 border border-accent-primary/30 text-accent-primary rounded-xl font-medium hover:bg-accent-primary/20 hover:-translate-y-0.5 hover:shadow-[0_0_32px_-12px_var(--accent-primary)] transition-all break-all"
-              >
-                <Mail className="w-5 h-5 shrink-0" aria-hidden="true" />
-                {siteConfig.email}
-              </a>
-            </CardContent>
-          </Card>
+        <Reveal direction="up" className="mt-10 text-center">
+          <div style={{ '--project-accent': '#00b8d4' } as CSSProperties} className="max-w-xl mx-auto">
+            <ReactiveCard intensity={5}>
+              <Card variant="bordered">
+                <CardContent className="p-4 sm:p-5">
+                  <Mail className="w-6 h-6 text-accent-primary mx-auto mb-2" aria-hidden="true" />
+                  <h3 className="text-base font-semibold text-text-primary mb-1.5">
+                    Préférez-vous un email direct ?
+                  </h3>
+                  <p className="text-text-secondary text-xs sm:text-sm mb-4">
+                    Vous pouvez également m'écrire directement à :
+                  </p>
+                  <a
+                    href={`mailto:${siteConfig.email}?subject=Contact%20depuis%20le%20portfolio`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent-primary/10 border border-accent-primary/30 text-accent-primary rounded-xl text-sm font-medium hover:bg-accent-primary/20 hover:-translate-y-0.5 hover:shadow-[0_0_32px_-12px_var(--accent-primary)] transition-all break-all"
+                  >
+                    <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    {siteConfig.email}
+                  </a>
+                </CardContent>
+              </Card>
+            </ReactiveCard>
+          </div>
         </Reveal>
       </div>
     </section>

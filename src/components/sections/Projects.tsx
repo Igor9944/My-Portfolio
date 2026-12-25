@@ -11,7 +11,7 @@ import { SectionHeading, Reveal } from '@/components/ui/reveal';
 import { siteConfig, getAllCategories } from '@/lib/config';
 import { cn } from '@/lib/utils';
 import { staggerContainer, staggerItem } from '@/lib/animations';
-import { ProjectCard3D } from '@/components/effects/ProjectCard3D';
+import { ReactiveCard } from '@/components/ui/reactive-card';
 import type { CSSProperties } from 'react';
 import type { Project } from '@/types';
 
@@ -107,7 +107,7 @@ export function Projects() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.05 }}
           variants={staggerContainer}
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
         >
           {filteredProjects.map((project) => (
             <motion.div
@@ -116,11 +116,11 @@ export function Projects() {
               className="h-full"
               style={{ '--project-accent': accentFor(project.slug) } as CSSProperties}
             >
-              <ProjectCard3D intensity={7} className="h-full">
+              <ReactiveCard intensity={6} className="h-full">
                 <Card
                   variant="glass"
                   padding="none"
-                  className="h-full overflow-hidden flex flex-col transition-all duration-300 group-hover:border-[color-mix(in_srgb,var(--project-accent)_45%,transparent)] group-hover:shadow-[0_20px_48px_-22px_var(--project-accent)]"
+                  className="h-full overflow-hidden flex flex-col"
                 >
                   <span className="accent-topline" aria-hidden="true" />
                   {project.screenshots[0] && (
@@ -131,13 +131,13 @@ export function Projects() {
                       viewport={{ once: true, amount: 0.3 }}
                       transition={{ duration: 0.55, delay: 0.1 }}
                     >
-                      <Link href={`/projects/${project.slug}`} className="group block w-full h-full">
+                      <Link href={`/projects/${project.slug}`} className="group/img block w-full h-full">
                         <Image
                           src={project.screenshots[0]}
                           alt={`Aperçu du projet ${project.name}`}
                           fill
                           unoptimized
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="object-cover transition-transform duration-500 group-hover/img:scale-105"
                         />
                         <span
                           className="absolute inset-0 bg-gradient-to-t from-[#0a0f14] via-[#0a0f14]/10 to-transparent opacity-85"
@@ -145,7 +145,7 @@ export function Projects() {
                         />
                       </Link>
                       <span
-                        className="absolute top-3 right-3 rounded-md border border-white/15 bg-black/55 px-2 py-1 font-mono text-[10px] font-bold tracking-[0.18em] text-cyan-200/90"
+                        className="absolute top-2 right-2 rounded-md border border-white/15 bg-black/55 px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-[0.16em] text-cyan-200/90"
                         aria-hidden="true"
                       >
                         PRJ-{String(filteredProjects.indexOf(project) + 1).padStart(2, '0')}
@@ -153,53 +153,58 @@ export function Projects() {
                     </motion.div>
                   )}
 
-                  <CardHeader className="p-6 pb-3 mb-0">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <CardHeader className="p-4 pb-2.5 mb-0">
+                    <div className="flex flex-wrap items-center gap-1.5 mb-2">
                       <Badge variant="outline" size="sm">
                         {categoryLabels[project.category]}
                       </Badge>
                       <Badge variant={project.status === 'production' ? 'success' : 'primary'} size="sm">
                         {project.status === 'production' ? (
-                          <CheckCircle2 className="w-3 h-3 mr-1" aria-hidden="true" />
+                          <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
                         ) : (
-                          <Clock className="w-3 h-3 mr-1" aria-hidden="true" />
+                          <Clock className="w-3 h-3" aria-hidden="true" />
                         )}
                         {project.statusLabel}
                       </Badge>
                     </div>
-                    <CardTitle className="text-xl font-display">
-                      <Link href={`/projects/${project.slug}`} className="hover:text-accent-primary transition-colors">
+                    <CardTitle className="text-base lg:text-[1.05rem] font-display leading-snug">
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="transition-colors hover:text-[var(--project-accent)]"
+                      >
                         {project.name}
                       </Link>
                     </CardTitle>
                   </CardHeader>
 
-                  <CardContent className="px-6 pb-4 space-y-4 flex-1">
-                    <p className="text-text-secondary text-sm leading-relaxed">{project.shortDescription}</p>
+                  <CardContent className="px-4 pb-3 pt-0 space-y-3 flex-1">
+                    <p className="text-text-secondary text-xs sm:text-[13px] leading-relaxed line-clamp-3">
+                      {project.shortDescription}
+                    </p>
                     <div className="flex flex-wrap gap-1.5">
-                      {project.technologies.slice(0, 5).map((tech) => (
+                      {project.technologies.slice(0, 4).map((tech) => (
                         <Badge key={tech} variant="default" size="sm">
                           {tech}
                         </Badge>
                       ))}
-                      {project.technologies.length > 5 && (
+                      {project.technologies.length > 4 && (
                         <Badge variant="outline" size="sm">
-                          +{project.technologies.length - 5}
+                          +{project.technologies.length - 4}
                         </Badge>
                       )}
                     </div>
                   </CardContent>
 
-                  <CardFooter className="mt-0 px-6 py-4 border-t border-border-color/60 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-4">
+                  <CardFooter className="mt-0 px-4 py-3 border-t border-border-color/60 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
                       {project.githubUrl && (
                         <a
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-text-secondary hover:text-accent-primary transition-colors"
+                          className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-text-secondary hover:text-accent-primary transition-colors"
                         >
-                          <Github className="w-4 h-4" aria-hidden="true" />
+                          <Github className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Code</span>
                         </a>
                       )}
@@ -208,23 +213,26 @@ export function Projects() {
                           href={project.demoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-text-secondary hover:text-accent-secondary transition-colors"
+                          className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-text-secondary hover:text-accent-secondary transition-colors"
                         >
-                          <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Démo</span>
                         </a>
                       )}
                     </div>
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="ml-auto inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-accent-primary hover:underline underline-offset-4"
+                      className="ml-auto inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-accent-primary hover:underline underline-offset-4"
                     >
                       <span>Détails</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      <ArrowRight
+                        className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
                     </Link>
                   </CardFooter>
                 </Card>
-              </ProjectCard3D>
+              </ReactiveCard>
             </motion.div>
           ))}
         </motion.div>

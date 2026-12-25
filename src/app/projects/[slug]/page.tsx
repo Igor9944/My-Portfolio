@@ -276,11 +276,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
               <div className="space-y-6">
                 <Card variant="glass" className="lg:sticky lg:top-24">
-                  <CardHeader>
-                    <CardTitle className="text-lg font-display">Informations</CardTitle>
+                  <CardHeader className="p-5 pb-3">
+                    <CardTitle className="text-base font-display">Informations</CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-4 pt-0">
-                    <div className="space-y-3 text-sm">
+                  <CardContent className="space-y-4 p-5 pt-0">
+                    <div className="space-y-2.5 text-[13px]">
                       <div className="flex items-center gap-3 text-text-secondary">
                         <Calendar className="w-4 h-4 text-accent-primary shrink-0" aria-hidden="true" />
                         <time dateTime={project.startDate}>
@@ -300,15 +300,17 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
                     <Separator />
 
-                    <div className="space-y-3">
-                      <h3 className="text-sm font-semibold text-text-primary">Liens du projet</h3>
+                    <div className="space-y-2.5">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-text-tertiary">
+                        Liens du projet
+                      </h3>
                       <div className="flex flex-col gap-2">
                         {project.githubUrl && (
                           <a
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-3 px-4 py-3 bg-bg-tertiary rounded-lg hover:bg-bg-card-hover transition-all border border-border-color group text-sm"
+                            className="flex items-center gap-3 px-3.5 py-2.5 bg-bg-tertiary rounded-lg hover:bg-bg-card-hover hover:border-accent-primary/40 hover:translate-x-0.5 transition-all border border-border-color group text-sm"
                           >
                             <Github className="w-4 h-4 text-text-secondary group-hover:text-accent-primary transition-colors" aria-hidden="true" />
                             <span className="text-text-primary group-hover:text-accent-primary transition-colors font-medium">
@@ -322,14 +324,14 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                             href={project.demoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-3 px-4 py-3 bg-accent-primary/10 border border-accent-primary/30 rounded-lg hover:bg-accent-primary/20 transition-all text-sm"
+                            className="flex items-center gap-3 px-3.5 py-2.5 bg-accent-primary/10 border border-accent-primary/30 rounded-lg hover:bg-accent-primary/20 hover:translate-x-0.5 transition-all text-sm"
                           >
                             <ExternalLink className="w-4 h-4 text-accent-primary" aria-hidden="true" />
                             <span className="text-accent-primary font-medium">Démo en ligne</span>
                           </a>
                         )}
                         {!project.githubUrl && !project.demoUrl && (
-                          <p className="text-text-muted text-sm">
+                          <p className="text-text-muted text-xs leading-relaxed">
                             Projet déployé en contexte interne / académique (dépôt privé).
                           </p>
                         )}
@@ -341,18 +343,21 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </div>
 
             {(prevProject || nextProject) && (
-              <div className="mt-16 pt-8 border-t border-border-color">
-                <h2 className="text-xl font-display font-bold text-text-primary mb-6">Autres projets</h2>
-                <div className="grid md:grid-cols-2 gap-4">
+              <div className="mt-14 pt-7 border-t border-border-color">
+                <h2 className="text-lg font-display font-bold text-text-primary mb-4">Autres projets</h2>
+                <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
                   {prevProject && (
                     <Link
                       href={`/projects/${prevProject.slug}`}
-                      className="group flex items-center gap-4 p-4 bg-bg-card border border-border-color rounded-xl hover:border-accent-primary/50 hover:bg-bg-card-hover transition-all"
+                      className="group flex items-center gap-3.5 p-3.5 bg-bg-card border border-border-color rounded-xl hover:border-accent-primary/50 hover:bg-bg-card-hover hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-24px_var(--accent-primary)] transition-all"
                     >
-                      <ArrowLeft className="w-5 h-5 text-accent-primary shrink-0" aria-hidden="true" />
-                      <div>
-                        <p className="text-xs text-text-muted">Projet précédent</p>
-                        <p className="font-medium text-text-primary group-hover:text-accent-primary transition-colors">
+                      <ArrowLeft
+                        className="w-5 h-5 text-accent-primary shrink-0 transition-transform duration-300 group-hover:-translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                      <div className="min-w-0">
+                        <p className="text-[11px] text-text-muted">Projet précédent</p>
+                        <p className="font-medium text-sm text-text-primary group-hover:text-accent-primary transition-colors truncate">
                           {prevProject.name}
                         </p>
                       </div>
@@ -361,16 +366,16 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   {nextProject && (
                     <Link
                       href={`/projects/${nextProject.slug}`}
-                      className="group flex items-center gap-4 p-4 bg-bg-card border border-border-color rounded-xl hover:border-accent-primary/50 hover:bg-bg-card-hover transition-all justify-end md:col-start-2"
+                      className="group flex items-center gap-3.5 p-3.5 bg-bg-card border border-border-color rounded-xl hover:border-accent-primary/50 hover:bg-bg-card-hover hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-24px_var(--accent-primary)] transition-all justify-end md:col-start-2"
                     >
-                      <div className="text-right">
-                        <p className="text-xs text-text-muted">Projet suivant</p>
-                        <p className="font-medium text-text-primary group-hover:text-accent-primary transition-colors">
+                      <div className="text-right min-w-0">
+                        <p className="text-[11px] text-text-muted">Projet suivant</p>
+                        <p className="font-medium text-sm text-text-primary group-hover:text-accent-primary transition-colors truncate">
                           {nextProject.name}
                         </p>
                       </div>
                       <ArrowLeft
-                        className="w-5 h-5 text-accent-primary shrink-0 rotate-180"
+                        className="w-5 h-5 text-accent-primary shrink-0 rotate-180 transition-transform duration-300 group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </Link>

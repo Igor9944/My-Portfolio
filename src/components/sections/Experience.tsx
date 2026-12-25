@@ -4,12 +4,14 @@ import { useRef } from 'react';
 import { motion, useScroll } from 'motion/react';
 import { Briefcase, Award, Users, GraduationCap } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { ReactiveCard } from '@/components/ui/reactive-card';
 import { Badge } from '@/components/ui/badge';
 import { SectionHeading, Reveal } from '@/components/ui/reveal';
 import { siteConfig } from '@/lib/config';
 import { cn, formatDateRange } from '@/lib/utils';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import type { Experience } from '@/types';
+import type { CSSProperties } from 'react';
 
 const typeIcons: Record<Experience['type'], React.ComponentType<{ className?: string }>> = {
   internship: Briefcase,
@@ -81,7 +83,7 @@ export function Experience() {
             />
           )}
 
-          <div className="space-y-10">
+          <div className="space-y-8">
             {experiences.map((exp, index) => {
               const Icon = typeIcons[exp.type];
               const periodLabel = formatDateRange(exp.startDate, exp.endDate, exp.current);
@@ -135,7 +137,7 @@ export function Experience() {
                   <div className="lg:w-1/3 lg:pr-10 shrink-0 flex items-start gap-3 lg:flex-col lg:items-end lg:text-right pt-1">
                     <div
                       className={cn(
-                        'w-11 h-11 rounded-xl border flex items-center justify-center shrink-0',
+                        'card-icon w-10 h-10 rounded-lg border flex items-center justify-center shrink-0',
                         typeColors[exp.type],
                       )}
                     >
@@ -145,59 +147,64 @@ export function Experience() {
                       <p className="text-xs font-mono uppercase tracking-wider text-accent-primary mb-1">
                         {periodLabel}
                       </p>
-                      <p className="text-base font-semibold text-text-primary">{exp.organization}</p>
+                      <p className="text-sm font-semibold text-text-primary">{exp.organization}</p>
                       <p className="text-xs text-text-tertiary mt-0.5">{exp.location}</p>
                     </div>
                   </div>
 
-                  <div className="lg:w-2/3 lg:pl-10 flex-1">
-                    <Card variant="glass" className="h-full transition-all duration-300 hover:border-accent-primary/35">
-                      <CardContent className="p-6">
-                        <div className="flex flex-wrap items-center gap-2 mb-3">
-                          <Badge variant={typeBadgeVariants[exp.type]} size="sm">
-                            <Icon className="w-3 h-3 mr-1" aria-hidden="true" />
-                            {typeLabels[exp.type]}
-                          </Badge>
-                          {exp.current && (
-                            <Badge variant="primary" size="sm" dot>
-                              En cours
+                  <div
+                    className="lg:w-2/3 lg:pl-8 flex-1"
+                    style={{ '--project-accent': dotColor } as CSSProperties}
+                  >
+                    <ReactiveCard intensity={4} className="h-full">
+                      <Card variant="glass" className="h-full">
+                        <CardContent className="p-4 sm:p-5">
+                          <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                            <Badge variant={typeBadgeVariants[exp.type]} size="sm">
+                              <Icon className="w-3 h-3" aria-hidden="true" />
+                              {typeLabels[exp.type]}
                             </Badge>
-                          )}
-                          {exp.highlights && exp.highlights.length > 0 && (
-                            <Badge variant="secondary" size="sm">
-                              {exp.highlights.length} réalisations
-                            </Badge>
-                          )}
-                        </div>
-
-                        <h3 className="text-xl font-bold text-text-primary mb-2">{exp.role}</h3>
-
-                        <p className="text-text-secondary leading-relaxed mb-5">{exp.description}</p>
-
-                        {exp.highlights && exp.highlights.length > 0 && (
-                          <div className="space-y-3">
-                            <h4 className="text-sm font-semibold text-text-primary flex items-center gap-2">
-                              <Award className="w-4 h-4 text-accent-primary" aria-hidden="true" />
-                              Points forts & Réalisations
-                            </h4>
-                            <ul className="space-y-2" role="list">
-                              {exp.highlights.map((highlight, hIndex) => (
-                                <li
-                                  key={hIndex}
-                                  className="flex items-start gap-3 text-sm text-text-secondary leading-relaxed"
-                                >
-                                  <span
-                                    className="w-1.5 h-1.5 rounded-full bg-accent-primary shrink-0 mt-2"
-                                    aria-hidden="true"
-                                  />
-                                  <span>{highlight}</span>
-                                </li>
-                              ))}
-                            </ul>
+                            {exp.current && (
+                              <Badge variant="primary" size="sm" dot>
+                                En cours
+                              </Badge>
+                            )}
+                            {exp.highlights && exp.highlights.length > 0 && (
+                              <Badge variant="secondary" size="sm">
+                                {exp.highlights.length} réalisations
+                              </Badge>
+                            )}
                           </div>
-                        )}
-                      </CardContent>
-                    </Card>
+
+                          <h3 className="text-lg font-bold text-text-primary mb-1.5 leading-snug">{exp.role}</h3>
+
+                          <p className="text-sm text-text-secondary leading-relaxed mb-3.5">{exp.description}</p>
+
+                          {exp.highlights && exp.highlights.length > 0 && (
+                            <div className="space-y-2">
+                              <h4 className="text-xs font-semibold uppercase tracking-wider text-text-primary flex items-center gap-1.5">
+                                <Award className="w-3.5 h-3.5 text-accent-primary" aria-hidden="true" />
+                                Points forts &amp; Réalisations
+                              </h4>
+                              <ul className="space-y-1.5" role="list">
+                                {exp.highlights.map((highlight, hIndex) => (
+                                  <li
+                                    key={hIndex}
+                                    className="flex items-start gap-2.5 text-xs sm:text-[13px] text-text-secondary leading-relaxed"
+                                  >
+                                    <span
+                                      className="w-1.5 h-1.5 rounded-full bg-accent-primary shrink-0 mt-1.5"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{highlight}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </CardContent>
+                      </Card>
+                    </ReactiveCard>
                   </div>
                 </motion.div>
               );
@@ -205,34 +212,36 @@ export function Experience() {
           </div>
         </div>
 
-        <Reveal direction="up" className="mt-14 grid sm:grid-cols-2 gap-4">
-          <Card
-            variant="bordered"
-            className="text-center transition-all duration-300 hover:border-accent-primary/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-accent-primary/10"
-          >
-            <CardContent className="p-6">
-              <Users className="w-7 h-7 text-accent-primary mx-auto mb-2" aria-hidden="true" />
-              <div className="text-3xl font-bold font-display text-text-primary">
-                {experiences.filter((e) => e.type === 'leadership').length}
-              </div>
-              <div className="text-sm text-text-secondary">Rôle de leadership étudiant</div>
-            </CardContent>
-          </Card>
-          <Card
-            variant="bordered"
-            className="text-center transition-all duration-300 hover:border-accent-secondary/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-accent-secondary/10"
-          >
-            <CardContent className="p-6">
-              <Briefcase className="w-7 h-7 text-accent-secondary mx-auto mb-2" aria-hidden="true" />
-              <div className="text-3xl font-bold font-display text-text-primary">
-                {
-                  experiences.filter((e) => e.type === 'internship' || e.type === 'stage' || e.type === 'freelance')
-                    .length
-                }
-              </div>
-              <div className="text-sm text-text-secondary">Expériences professionnelles</div>
-            </CardContent>
-          </Card>
+        <Reveal direction="up" className="mt-10 grid sm:grid-cols-2 gap-3 sm:gap-4">
+          <div style={{ '--project-accent': '#00d47e' } as CSSProperties} className="h-full">
+            <ReactiveCard intensity={5}>
+              <Card variant="bordered" className="h-full text-center">
+                <CardContent className="p-4">
+                  <Users className="card-icon w-6 h-6 text-accent-primary mx-auto mb-1.5" aria-hidden="true" />
+                  <div className="text-2xl font-bold font-display text-text-primary">
+                    {experiences.filter((e) => e.type === 'leadership').length}
+                  </div>
+                  <div className="text-xs sm:text-sm text-text-secondary">Rôle de leadership étudiant</div>
+                </CardContent>
+              </Card>
+            </ReactiveCard>
+          </div>
+          <div style={{ '--project-accent': '#00b8d4' } as CSSProperties} className="h-full">
+            <ReactiveCard intensity={5}>
+              <Card variant="bordered" className="h-full text-center">
+                <CardContent className="p-4">
+                  <Briefcase className="card-icon w-6 h-6 text-accent-secondary mx-auto mb-1.5" aria-hidden="true" />
+                  <div className="text-2xl font-bold font-display text-text-primary">
+                    {
+                      experiences.filter((e) => e.type === 'internship' || e.type === 'stage' || e.type === 'freelance')
+                        .length
+                    }
+                  </div>
+                  <div className="text-xs sm:text-sm text-text-secondary">Expériences professionnelles</div>
+                </CardContent>
+              </Card>
+            </ReactiveCard>
+          </div>
         </Reveal>
       </div>
     </section>

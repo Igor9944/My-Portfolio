@@ -3,11 +3,13 @@
 import { motion } from 'motion/react';
 import { Shield, Server, Code, CheckCircle, AlertCircle, Info } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ReactiveCard } from '@/components/ui/reactive-card';
 import { Badge } from '@/components/ui/badge';
 import { SectionHeading, Reveal } from '@/components/ui/reveal';
 import { siteConfig } from '@/lib/config';
 import { cn } from '@/lib/utils';
 import { staggerContainer, staggerItem } from '@/lib/animations';
+import type { CSSProperties } from 'react';
 
 const categoryStyles: Record<
   string,
@@ -15,22 +17,26 @@ const categoryStyles: Record<
     icon: React.ComponentType<{ className?: string }>;
     boxClass: string;
     iconClass: string;
+    accent: string;
   }
 > = {
   'cybersecurity-soc': {
     icon: Shield,
     boxClass: 'bg-accent-primary/15 border-accent-primary/30',
     iconClass: 'text-accent-primary',
+    accent: '#00d47e',
   },
   'reseaux-systemes': {
     icon: Server,
     boxClass: 'bg-accent-secondary/15 border-accent-secondary/30',
     iconClass: 'text-accent-secondary',
+    accent: '#00b8d4',
   },
   'developpement-donnees': {
     icon: Code,
     boxClass: 'bg-violet-500/15 border-violet-500/30',
     iconClass: 'text-violet-600 dark:text-violet-400',
+    accent: '#a78bfa',
   },
 };
 
@@ -39,16 +45,19 @@ const levelConfig = {
     variant: 'primary' as const,
     icon: CheckCircle,
     label: 'Pratique sur projets',
+    short: 'Pratique',
   },
   intermédiaire: {
     variant: 'secondary' as const,
     icon: AlertCircle,
     label: 'Niveau intermédiaire',
+    short: 'Intermédiaire',
   },
   notions: {
     variant: 'warning' as const,
     icon: Info,
     label: 'Notions & apprentissage',
+    short: 'Notions',
   },
 };
 
@@ -79,92 +88,94 @@ export function Skills() {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.08 }}
+          viewport={{ once: true, amount: 0.05 }}
           variants={staggerContainer}
-          className="space-y-8"
+          className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 items-stretch"
         >
           {categories.map((category) => {
             const catStyle = categoryStyles[category.id] || categoryStyles['developpement-donnees'];
             const CategoryIcon = catStyle.icon;
 
             return (
-              <motion.div key={category.id} variants={staggerItem}>
-                <Card
-                  variant="glass"
-                  className="group overflow-hidden transition-all duration-300 hover:border-accent-primary/40 hover:shadow-[0_0_44px_-20px_var(--accent-primary)]"
-                >
-                  <CardHeader className="pb-4 border-b border-border-color/60">
-                    <div className="flex items-center justify-between flex-wrap gap-4">
-                      <div className="flex items-center gap-3.5">
+              <motion.div
+                key={category.id}
+                variants={staggerItem}
+                style={{ '--project-accent': catStyle.accent } as CSSProperties}
+                className="h-full"
+              >
+                <ReactiveCard intensity={5}>
+                  <Card variant="glass" padding="none" className="h-full flex flex-col">
+                    <span className="accent-topline" aria-hidden="true" />
+                    <CardHeader className="p-4 pb-3 mb-0 border-b border-border-color/60">
+                      <div className="flex items-start gap-3">
                         <div
                           className={cn(
-                            'w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-0.5',
+                            'card-icon w-10 h-10 rounded-lg border flex items-center justify-center shrink-0',
                             catStyle.boxClass,
                           )}
                         >
-                          <CategoryIcon className={cn('w-6 h-6', catStyle.iconClass)} aria-hidden="true" />
+                          <CategoryIcon className={cn('w-5 h-5', catStyle.iconClass)} aria-hidden="true" />
                         </div>
-                        <div>
-                          <CardTitle className="font-display text-xl font-bold tracking-tight">
-                            {category.name}
-                          </CardTitle>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <CardTitle className="font-display text-base font-bold tracking-tight leading-snug">
+                              {category.name}
+                            </CardTitle>
+                            <Badge variant="outline" size="sm" className="shrink-0" aria-label={`${category.skills.length} compétences`}>
+                              {category.skills.length}
+                            </Badge>
+                          </div>
                           {category.description && (
-                            <p className="text-sm text-text-secondary mt-0.5">{category.description}</p>
+                            <p className="text-[11px] text-text-secondary mt-1 leading-relaxed">
+                              {category.description}
+                            </p>
                           )}
                         </div>
                       </div>
-                      <Badge variant="outline" size="sm">
-                        {category.skills.length} compétences
-                      </Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="pt-4">
-                    <div className="grid md:grid-cols-2 gap-3">
-                      {category.skills.map((skill, skillIndex) => {
+                    </CardHeader>
+                    <CardContent className="p-3 flex-1 space-y-2">
+                      {category.skills.map((skill) => {
                         const lvl = levelConfig[skill.level];
                         const LevelIcon = lvl.icon;
 
                         return (
-                          <Reveal
+                          <div
                             key={skill.name}
-                            delay={Math.min(skillIndex * 0.06, 0.3)}
-                            duration={0.5}
-                            amount={0.4}
-                            className="flex flex-col justify-between gap-2 rounded-md border border-white/[0.08] bg-white/[0.03] p-3.5 transition-all duration-300 hover:border-accent-primary/40 hover:bg-white/[0.06] hover:shadow-[0_0_24px_-14px_var(--accent-primary)]"
+                            className="group/skill rounded-lg border border-white/[0.07] bg-white/[0.025] px-3 py-2.5 transition-all duration-200 hover:translate-x-0.5 hover:border-[color-mix(in_srgb,var(--project-accent)_42%,transparent)] hover:bg-white/[0.055]"
                           >
                             <div className="flex items-start justify-between gap-2">
-                              <span className="font-medium text-text-primary leading-snug">{skill.name}</span>
-                              <Badge variant={lvl.variant} size="sm" className="shrink-0">
-                                <LevelIcon className="w-3 h-3 mr-1" aria-hidden="true" />
-                                {lvl.label}
+                              <span className="text-[13px] font-medium text-text-primary leading-snug">
+                                {skill.name}
+                              </span>
+                              <Badge variant={lvl.variant} size="sm" className="shrink-0" title={lvl.label}>
+                                <LevelIcon className="w-3 h-3" aria-hidden="true" />
+                                {lvl.short}
                               </Badge>
                             </div>
                             {skill.description && (
-                              <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                                {skill.description}
-                              </p>
+                              <p className="text-xs text-text-secondary leading-relaxed mt-1">{skill.description}</p>
                             )}
-                          </Reveal>
+                          </div>
                         );
                       })}
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
+                </ReactiveCard>
               </motion.div>
             );
           })}
         </motion.div>
 
-        <Reveal direction="up" className="mt-12 text-center">
+        <Reveal direction="up" className="mt-8 text-center">
           <Card variant="bordered" className="max-w-3xl mx-auto">
-            <CardContent className="p-6 sm:p-8">
-              <Info className="w-6 h-6 text-accent-primary mx-auto mb-3" aria-hidden="true" />
-              <h3 className="text-lg font-semibold text-text-primary mb-2">Niveaux honnêtes & Transparence</h3>
-              <p className="text-text-secondary text-sm leading-relaxed">{siteConfig.skills.honestyNote}</p>
-              <div className="mt-5 flex flex-wrap justify-center gap-2">
+            <CardContent className="p-4 sm:p-5">
+              <Info className="w-5 h-5 text-accent-primary mx-auto mb-2" aria-hidden="true" />
+              <h3 className="text-base font-semibold text-text-primary mb-1.5">Niveaux honnêtes & Transparence</h3>
+              <p className="text-text-secondary text-xs sm:text-sm leading-relaxed">{siteConfig.skills.honestyNote}</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
                 {Object.entries(levelConfig).map(([key, config]) => (
                   <Badge key={key} variant={config.variant} size="sm">
-                    <config.icon className="w-3 h-3 mr-1" aria-hidden="true" />
+                    <config.icon className="w-3 h-3" aria-hidden="true" />
                     {config.label}
                   </Badge>
                 ))}

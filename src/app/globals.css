@@ -918,3 +918,61 @@
     display: none;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   CARTES RÉACTIVES — tilt, halo curseur, icônes espiègles
+   ═══════════════════════════════════════════════════════════ */
+
+.reactive-card {
+  --rc-accent: var(--project-accent, var(--accent-primary));
+}
+
+.reactive-card .reactive-glow {
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--rc-accent) 20%, transparent),
+    transparent 68%
+  );
+}
+
+.reactive-card .reactive-beam {
+  background: linear-gradient(90deg, transparent, var(--rc-accent), transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--rc-accent) 55%, transparent);
+}
+
+.reactive-card .premium-card {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.reactive-card:hover .premium-card,
+.reactive-card:focus-within .premium-card {
+  border-color: color-mix(in srgb, var(--rc-accent) 42%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 34px -18px var(--rc-accent),
+    0 18px 40px -26px rgba(0, 0, 0, 0.92);
+}
+
+/* Icônes de carte : petit rebond rotatif au survol */
+.reactive-card .card-icon {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reactive-card:hover .card-icon,
+.reactive-card:focus-within .card-icon {
+  transform: translateY(-2px) rotate(-6deg) scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reactive-card .card-icon {
+    transition: none;
+  }
+
+  .reactive-card:hover .card-icon,
+  .reactive-card:focus-within .card-icon {
+    transform: none;
+  }
+}

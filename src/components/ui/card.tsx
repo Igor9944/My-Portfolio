@@ -10,7 +10,7 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const cardStyles = {
-  base: 'premium-card group relative overflow-hidden rounded-lg transition-all duration-300',
+  base: 'premium-card group relative overflow-hidden rounded-xl transition-all duration-300',
   variants: {
     default:
       'bg-gradient-to-b from-white/[0.05] to-white/[0.015] border border-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_18px_40px_-28px_rgba(0,0,0,0.9)]',
